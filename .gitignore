@@ -1,0 +1,18 @@
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+~$*
+
+# Training outputs: only the runs and checkpoints behind the reported results are kept
+runs/*
+!runs/mappo_l1l2_v10_s*/
+!runs/mappo_l1l2_v11_s*/
+!runs/mappo_l1l2_v12_s*/
+runs/*/train.log
+checkpoints/*
+!checkpoints/mappo_l1l2_v10_s*/
+!checkpoints/mappo_l1l2_v12_s*/
+checkpoints/*/best_*.pt

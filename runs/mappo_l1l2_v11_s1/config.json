@@ -1,0 +1,344 @@
+{
+  "run_id": "mappo_l1l2_v11_s1",
+  "config": {
+    "run_name": "mappo_l1l2_v11",
+    "seed": 1,
+    "critic_type": "mappo",
+    "noise_sigma": 0.05,
+    "rollout_steps": 128,
+    "envs_per_group": 128,
+    "replay_fraction": 0.5,
+    "num_threads": 3,
+    "model": {
+      "hidden": 128,
+      "phi_dim": 64,
+      "peer_embed_dim": 32,
+      "init_log_std": -0.5,
+      "normalize_obs": true,
+      "min_log_std": -0.916
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "adam_eps": 1e-05,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "value_clip_eps": 0.2,
+      "vf_coef": 0.5,
+      "ent_coef_start": 0.01,
+      "ent_coef_end": 0.01,
+      "max_grad_norm": 0.5,
+      "epochs": 5,
+      "num_minibatches": 16,
+      "target_kl": 0.02,
+      "anneal_lr": true
+    },
+    "reward_scaling": true,
+    "env_kwargs": {
+      "progress_weight": 10.0,
+      "alignment_weight": 4.0,
+      "contact_bonus": 0.005,
+      "effort_penalty_weight": 0.01,
+      "success_bonus": 50.0,
+      "wall_collision_penalty": 0.6,
+      "gate_contact_on_progress": true,
+      "contact_progress_eps": 0.001,
+      "couch_mass": 20.0,
+      "position_weight": 1.0,
+      "near_goal_rot_boost": 1.0,
+      "near_goal_radius": 0.5,
+      "shape_aware_spawn": true
+    },
+    "eval": {
+      "every": 75,
+      "num_envs": 50
+    },
+    "checkpoint_every": 10,
+    "phases": [
+      {
+        "name": "2C",
+        "level": 2,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.7,
+        "max_iterations": 600,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      }
+    ],
+    "final_eval": {
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "team_sizes": [
+        2
+      ]
+    },
+    "_comment": [
+      "Run v11 (Nov 12): L2 (dividing wall), 2 agents, warm-started from run mappo_l1l2_v10.",
+      "Everything else (rewards, couch mass, spawn, PPO settings, exploration floor) is the v10 setup from configs/mappo_l1l2.json;",
+      "see that file's _comment for the history of each setting.",
+      "1. init_checkpoint: seed s starts from checkpoints/mappo_l1l2_v10_s<s>/latest.pt (weights + reward-scaler statistics).",
+      "   The optimizer and learning-rate schedule start fresh (lr 3e-4 annealed over this run's 600 iterations).",
+      "2. replay_levels [1]: the 50% L1 practice group (64 envs next to 128 L2 envs) is kept even though L1 is not",
+      "   trained in this run, so the policy keeps practising L1 (earlier L2 runs v3/v4 forgot L1).",
+      "3. One L2 phase '2C': 600 iterations, normal spawn, threshold 0.70 (the original L2 threshold), 800 steps,",
+      "   training tolerances 0.3 m / 0.3 rad. Every 75 iterations L1 is also evaluated (logged as '2C-practice').",
+      "4. final_eval covers L1 and L2 at official tolerances (0.2 m / 0.15 rad, 500 steps)."
+    ],
+    "phases_disabled_v8_rot_curriculum": [
+      {
+        "name": "2A-rot30",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 0.5236,
+          "spawn_behind_prob": 1.0
+        }
+      },
+      {
+        "name": "2A-rot60",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 1.0472,
+          "spawn_behind_prob": 0.5
+        }
+      },
+      {
+        "name": "2A-rot120",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 2.0944,
+          "spawn_behind_prob": 0.0
+        }
+      },
+      {
+        "name": "2A-rot180",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      }
+    ],
+    "phases_disabled_L2": [
+      {
+        "name": "2C",
+        "level": 2,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.7,
+        "max_iterations": 75,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      }
+    ],
+    "phases_disabled_multi_N": [
+      {
+        "name": "2A",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5
+      },
+      {
+        "name": "2B",
+        "level": 1,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.85,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5
+      },
+      {
+        "name": "2C",
+        "level": 2,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.7,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      }
+    ],
+    "phases_disabled_L3_L5": [
+      {
+        "name": "2D",
+        "level": 3,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.7,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      },
+      {
+        "name": "2E",
+        "level": 4,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.6,
+        "max_iterations": 400,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 3
+      },
+      {
+        "name": "2F",
+        "level": 5,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 1.01,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 3
+      }
+    ],
+    "final_eval_disabled_team_sizes": [
+      2,
+      3,
+      4
+    ],
+    "init_checkpoint": "checkpoints/mappo_l1l2_v10_s{seed}/latest.pt",
+    "replay_levels": [
+      1
+    ],
+    "phases_disabled_v10_L1": [
+      {
+        "name": "2A-behind",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 1.0
+        }
+      },
+      {
+        "name": "2A-mixed",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.5
+        }
+      },
+      {
+        "name": "2A",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 900,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      }
+    ]
+  },
+  "versions": {
+    "python": "3.12.7",
+    "torch": "2.15.0",
+    "vmas": "1.5.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "git_commit": "unavailable (no commits yet)"
+  },
+  "seed_convention": {
+    "train": "seed*1000 + phase*50 + group",
+    "val": "10000 + 100*level + N",
+    "hidden_test": "20000+ (unused in M2)"
+  }
+}

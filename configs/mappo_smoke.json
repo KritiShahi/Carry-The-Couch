@@ -1,0 +1,13 @@
+{
+  "run_name": "smoke",
+  "seed": 0,
+  "rollout_steps": 32,
+  "envs_per_group": 8,
+  "eval": {"every": 2, "num_envs": 8},
+  "checkpoint_every": 2,
+  "phases": [
+    {"name": "2A", "level": 1, "team_sizes": [2],    "threshold": 1.01, "max_iterations": 2, "max_steps": 100, "pos_tol": 0.3, "rot_tol": 0.3},
+    {"name": "2B", "level": 2, "team_sizes": [2, 3], "threshold": 1.01, "max_iterations": 2, "max_steps": 100, "pos_tol": 0.3, "rot_tol": 0.3}
+  ],
+  "final_eval": {"pos_tol": 0.2, "rot_tol": 0.15, "max_steps": 60, "team_sizes": [2]}
+}

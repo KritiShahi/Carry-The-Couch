@@ -1,0 +1,60 @@
+{
+  "run_id": "mappo_l1l2_v12_s0",
+  "agent_steps": 29491200,
+  "iterations": 600,
+  "wall_time_s": 5755.2,
+  "phases": [
+    {
+      "phase": "2C",
+      "level": 2,
+      "threshold": 0.7,
+      "reached_threshold": false,
+      "iterations": 600,
+      "last_eval": {
+        "2": 0.5400000214576721
+      }
+    }
+  ],
+  "best_eval_success_by_level": {
+    "2": 0.5400000214576721
+  },
+  "final_eval_official_tolerances": [
+    {
+      "level": 1,
+      "n_agents": 2,
+      "num_episodes": 50,
+      "seed": 10102,
+      "success_rate": 0.3799999952316284,
+      "mean_time_to_goal_s": 12.86842041015625,
+      "mean_initial_dist": 1.4512147903442383,
+      "mean_final_dist": 0.4141547381877899,
+      "mean_final_rot_err": 0.2502085864543915,
+      "mean_progress": 1.0370601415634155,
+      "wall_contact_rate": 0.0,
+      "deadlock_rate": 0.5400000214576721,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "noise_sigma": 0.05
+    },
+    {
+      "level": 2,
+      "n_agents": 2,
+      "num_episodes": 50,
+      "seed": 10202,
+      "success_rate": 0.20000000298023224,
+      "mean_time_to_goal_s": 19.835000610351564,
+      "mean_initial_dist": 3.444303512573242,
+      "mean_final_dist": 0.5777625441551208,
+      "mean_final_rot_err": 0.8281973004341125,
+      "mean_progress": 2.8665411472320557,
+      "wall_contact_rate": 0.9800000190734863,
+      "deadlock_rate": 0.25999999046325684,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "noise_sigma": 0.05
+    }
+  ],
+  "policy_sha256": "62feb678722523b709c43491c4f640faba3123adf5d73ae71ec6dab50c3b96c4"
+}

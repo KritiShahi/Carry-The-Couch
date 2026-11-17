@@ -1,0 +1,349 @@
+{
+  "run_id": "mappo_l1l2_v10_s2",
+  "config": {
+    "run_name": "mappo_l1l2_v10",
+    "seed": 2,
+    "critic_type": "mappo",
+    "noise_sigma": 0.05,
+    "rollout_steps": 128,
+    "envs_per_group": 128,
+    "replay_fraction": 0.5,
+    "num_threads": 3,
+    "model": {
+      "hidden": 128,
+      "phi_dim": 64,
+      "peer_embed_dim": 32,
+      "init_log_std": -0.5,
+      "normalize_obs": true,
+      "min_log_std": -0.916
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "adam_eps": 1e-05,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "value_clip_eps": 0.2,
+      "vf_coef": 0.5,
+      "ent_coef_start": 0.01,
+      "ent_coef_end": 0.01,
+      "max_grad_norm": 0.5,
+      "epochs": 5,
+      "num_minibatches": 16,
+      "target_kl": 0.02,
+      "anneal_lr": true
+    },
+    "reward_scaling": true,
+    "env_kwargs": {
+      "progress_weight": 10.0,
+      "alignment_weight": 4.0,
+      "contact_bonus": 0.005,
+      "effort_penalty_weight": 0.01,
+      "success_bonus": 50.0,
+      "wall_collision_penalty": 0.6,
+      "gate_contact_on_progress": true,
+      "contact_progress_eps": 0.001,
+      "couch_mass": 20.0,
+      "position_weight": 1.0,
+      "near_goal_rot_boost": 1.0,
+      "near_goal_radius": 0.5,
+      "shape_aware_spawn": true
+    },
+    "eval": {
+      "every": 75,
+      "num_envs": 50
+    },
+    "checkpoint_every": 10,
+    "phases": [
+      {
+        "name": "2A-behind",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 1.0
+        }
+      },
+      {
+        "name": "2A-mixed",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.5
+        }
+      },
+      {
+        "name": "2A",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 900,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      }
+    ],
+    "final_eval": {
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "team_sizes": [
+        2
+      ]
+    },
+    "_comment": [
+      "Milestone 2 re-run (Nov 11): L1 + L2 only. Derived from mappo_default.json with these changes:",
+      "1. env_kwargs.gate_contact_on_progress=true: contact bonus paid only while the couch moves >= 1 mm/step toward the goal.",
+      "2. env_kwargs.couch_mass=20.0 (was 40 kg) so pushing produces visible motion.",
+      "3. model.min_log_std=-0.916 (std floor 0.40) and ppo.ent_coef_end=0.01 (no entropy decay) so exploration does not collapse.",
+      "4. eval.every=75 (was 10); phases still evaluate on their last iteration.",
+      "5. Phases 2D-2F (L3 corridor, L4 gate, L5 L-corridor) are DISABLED: moved to 'phases_disabled_L3_L5', which train.py ignores.",
+      "   JSON has no comments, so to re-enable them move those entries back into 'phases'. Layout code for L3-L5 is untouched.",
+      "6. 2 agents only (Nov 11, for speed): old 2A (L1, N=2) + 2B (L1, N=2-4) merged into one L1 phase '2A' with 600",
+      "   iterations; 2C uses team_sizes [2]; final_eval uses team_sizes [2]. The original 2-4 agent L1/L2 phases are kept",
+      "   under 'phases_disabled_multi_N' and the original final_eval team sizes under 'final_eval_disabled_team_sizes'.",
+      "7. Nov 11 (after runs mappo_l1l2_s0-2): rotation reward env_kwargs.alignment_weight 2.0 -> 8.0;",
+      "   wall-collision penalty env_kwargs.wall_collision_penalty 0.05 -> 0.6 (per step, per wall the couch touches).",
+      "8. Speed, same training data as runs mappo_l1l2_s0-2: envs_per_group 32 -> 128 and iterations cut 4x",
+      "   (L1 600 -> 150, L2 300 -> 75); ppo.num_minibatches 4 -> 16 keeps the minibatch size (2048 samples)",
+      "   and the total number of gradient updates the same as before. Old values: envs 32, L1 600 / L2 300 iterations, 4 minibatches.",
+      "9. Run v3: alignment_weight 8.0 -> 4.0. v2 (weight 8) rotated the couch in place without moving it;",
+      "   v1 (weight 2) moved it without rotating. Wall penalty stays 0.6.",
+      "10. Run v4: L1 phase 150 -> 300 iterations (v3 was still improving at 150); replay_fraction 0.2 -> 0.5, so during",
+      "    L2 the L1 practice group is 64 envs instead of 26 (v3 lost L1 skill while training on L2).",
+      "11. Run v5: L1 ONLY. Phase 2A 300 -> 600 iterations; the L2 phase is moved to 'phases_disabled_L2' (move it back",
+      "    into 'phases' to re-enable). v4's L1 success was still rising at 300 and L2 training erased L1 skill.",
+      "12. Run v6 (fixes from the v5 stall diagnosis: agents never got behind the couch):",
+      "    a) env_kwargs.position_weight=1.0: per-agent potential reward for moving to the far side of the couch from the goal.",
+      "    b) spawn curriculum via per-phase env_kwargs: 150 its all agents spawned behind the couch, 150 its 50%, 300 its normal",
+      "       ring spawn (600 L1 iterations total, as v5). Evaluation always uses the normal ring spawn.",
+      "13. Run v7 (v6 diagnosis: many stalls at the goal position with the wrong angle):",
+      "    a) near_goal_rot_boost=1.0, near_goal_radius=0.5: rotation reward weight rises from 4 at 0.5 m to 8 at the goal.",
+      "    b) shape_aware_spawn=true: agents spawn 0.05-0.20 m outside the couch (no start-up overlap); also used in eval.",
+      "14. Run v8: rotation curriculum. Goal angle = couch angle + U(-range, +range) per phase: +/-30 deg (150 its, all",
+      "    spawned behind), +/-60 deg (150 its, 50% behind), +/-120 deg (150 its), full +/-180 deg (150 its). Same 600 L1",
+      "    iterations as v5-v7. Evaluation always uses the full +/-180 deg goal angles. v7 phases kept under",
+      "    'phases_disabled_v7_spawn_curriculum'.",
+      "15. Run v9: v7 setup (v8's rotation curriculum did worse: 10% vs 29%; its phases are kept under",
+      "    'phases_disabled_v8_rot_curriculum') with ppo.gamma 0.99 -> 0.995 (horizon ~100 -> ~200 steps, ~5 s -> ~10 s).",
+      "16. Run v10: v9 trained longer, 1,200 L1 iterations: the normal-spawn phase '2A' 300 -> 900 iterations (the two",
+      "    spawn-behind phases stay 150 + 150). v9 was still improving at iteration 600.",
+      "    The reward scaler also uses this gamma, so reward scale adjusts automatically."
+    ],
+    "phases_disabled_v8_rot_curriculum": [
+      {
+        "name": "2A-rot30",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 0.5236,
+          "spawn_behind_prob": 1.0
+        }
+      },
+      {
+        "name": "2A-rot60",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 1.0472,
+          "spawn_behind_prob": 0.5
+        }
+      },
+      {
+        "name": "2A-rot120",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "goal_rot_range": 2.0944,
+          "spawn_behind_prob": 0.0
+        }
+      },
+      {
+        "name": "2A-rot180",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      }
+    ],
+    "phases_disabled_L2": [
+      {
+        "name": "2C",
+        "level": 2,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.7,
+        "max_iterations": 75,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      }
+    ],
+    "phases_disabled_multi_N": [
+      {
+        "name": "2A",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5
+      },
+      {
+        "name": "2B",
+        "level": 1,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.85,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5
+      },
+      {
+        "name": "2C",
+        "level": 2,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.7,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      }
+    ],
+    "phases_disabled_L3_L5": [
+      {
+        "name": "2D",
+        "level": 3,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.7,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 4
+      },
+      {
+        "name": "2E",
+        "level": 4,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 0.6,
+        "max_iterations": 400,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 3
+      },
+      {
+        "name": "2F",
+        "level": 5,
+        "team_sizes": [
+          2,
+          3,
+          4
+        ],
+        "threshold": 1.01,
+        "max_iterations": 300,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 3
+      }
+    ],
+    "final_eval_disabled_team_sizes": [
+      2,
+      3,
+      4
+    ]
+  },
+  "versions": {
+    "python": "3.12.7",
+    "torch": "2.15.0",
+    "vmas": "1.5.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "git_commit": "unavailable (no commits yet)"
+  },
+  "seed_convention": {
+    "train": "seed*1000 + phase*50 + group",
+    "val": "10000 + 100*level + N",
+    "hidden_test": "20000+ (unused in M2)"
+  }
+}

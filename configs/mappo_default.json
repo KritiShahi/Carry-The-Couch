@@ -1,0 +1,28 @@
+{
+  "run_name": "mappo_ladder",
+  "seed": 0,
+  "critic_type": "mappo",
+  "noise_sigma": 0.05,
+  "rollout_steps": 128,
+  "envs_per_group": 32,
+  "replay_fraction": 0.2,
+  "num_threads": 4,
+  "model": {"hidden": 128, "phi_dim": 64, "peer_embed_dim": 32, "init_log_std": -0.5, "normalize_obs": true},
+  "ppo": {"lr": 0.0003, "gamma": 0.99, "gae_lambda": 0.95, "clip_eps": 0.2, "value_clip_eps": 0.2,
+          "vf_coef": 0.5, "ent_coef_start": 0.01, "ent_coef_end": 0.001, "max_grad_norm": 0.5,
+          "epochs": 5, "num_minibatches": 4, "target_kl": 0.02, "anneal_lr": true},
+  "reward_scaling": true,
+  "env_kwargs": {"progress_weight": 10.0, "alignment_weight": 2.0, "contact_bonus": 0.005,
+                 "effort_penalty_weight": 0.01, "success_bonus": 50.0, "wall_collision_penalty": 0.05},
+  "eval": {"every": 10, "num_envs": 50},
+  "checkpoint_every": 10,
+  "phases": [
+    {"name": "2A", "level": 1, "team_sizes": [2],       "threshold": 0.85, "max_iterations": 300, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 5},
+    {"name": "2B", "level": 1, "team_sizes": [2, 3, 4], "threshold": 0.85, "max_iterations": 300, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 5},
+    {"name": "2C", "level": 2, "team_sizes": [2, 3, 4], "threshold": 0.70, "max_iterations": 300, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 4},
+    {"name": "2D", "level": 3, "team_sizes": [2, 3, 4], "threshold": 0.70, "max_iterations": 300, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 4},
+    {"name": "2E", "level": 4, "team_sizes": [2, 3, 4], "threshold": 0.60, "max_iterations": 400, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 3},
+    {"name": "2F", "level": 5, "team_sizes": [2, 3, 4], "threshold": 1.01, "max_iterations": 300, "max_steps": 800, "pos_tol": 0.3, "rot_tol": 0.3, "epochs": 3}
+  ],
+  "final_eval": {"pos_tol": 0.2, "rot_tol": 0.15, "max_steps": 500, "team_sizes": [2, 3, 4]}
+}

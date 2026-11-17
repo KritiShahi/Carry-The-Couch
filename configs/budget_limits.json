@@ -1,0 +1,16 @@
+{
+  "c_mass": 1.5,
+  "c_force": 1.0,
+  "c_area": 20.0,
+  "c_friction": 5.0,
+  "c_sensing_sq": 2.0,
+  "total_budget": 100.0,
+  "bounds": {
+    "width": [0.2, 1.2],
+    "length": [0.2, 1.2],
+    "mass": [1.0, 15.0],
+    "push_force": [5.0, 50.0],
+    "friction_face": [0.1, 1.5],
+    "sensing_range": [0.5, 4.0]
+  }
+}

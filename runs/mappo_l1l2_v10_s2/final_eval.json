@@ -1,0 +1,62 @@
+{
+  "run_id": "mappo_l1l2_v10_s2",
+  "agent_steps": 39321600,
+  "iterations": 1200,
+  "wall_time_s": 4850.1,
+  "phases": [
+    {
+      "phase": "2A-behind",
+      "level": 1,
+      "threshold": 0.85,
+      "reached_threshold": false,
+      "iterations": 150,
+      "last_eval": {
+        "2": 0.019999999552965164
+      }
+    },
+    {
+      "phase": "2A-mixed",
+      "level": 1,
+      "threshold": 0.85,
+      "reached_threshold": false,
+      "iterations": 150,
+      "last_eval": {
+        "2": 0.10000000149011612
+      }
+    },
+    {
+      "phase": "2A",
+      "level": 1,
+      "threshold": 0.85,
+      "reached_threshold": true,
+      "iterations": 900,
+      "last_eval": {
+        "2": 0.8799999952316284
+      }
+    }
+  ],
+  "best_eval_success_by_level": {
+    "1": 0.8799999952316284
+  },
+  "final_eval_official_tolerances": [
+    {
+      "level": 1,
+      "n_agents": 2,
+      "num_episodes": 50,
+      "seed": 10102,
+      "success_rate": 0.6000000238418579,
+      "mean_time_to_goal_s": 12.841667175292969,
+      "mean_initial_dist": 1.4512147903442383,
+      "mean_final_dist": 0.26967737078666687,
+      "mean_final_rot_err": 0.41110825538635254,
+      "mean_progress": 1.1815372705459595,
+      "wall_contact_rate": 0.0,
+      "deadlock_rate": 0.2800000011920929,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "noise_sigma": 0.05
+    }
+  ],
+  "policy_sha256": "3f5b6aa08facab9cafb66b2f33d455d7d8f80cda5dd8808ef0b0514cb59e9c1d"
+}
