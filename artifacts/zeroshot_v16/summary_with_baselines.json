@@ -1,0 +1,7078 @@
+{
+ "note": "20 kg couch, solid walls, corridor_inset, L2/L5 1000 steps; test seeds 777-779 x 100 eps per cell (v16: one checkpoint per seed). waypoint = scripted planner fed hand-placed waypoints, L2/L4/L5 only.",
+ "results": [
+  {
+   "train": {
+    "success": 0.17,
+    "ci95": [
+     0.13172947235659208,
+     0.21661519144191346
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.20000000298023224,
+     0.10000000149011612,
+     0.20999999344348907
+    ]
+   },
+   "official": {
+    "success": 0.05333333333333334,
+    "ci95": [
+     0.03309162538404202,
+     0.08486983874726851
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05999999865889549,
+     0.029999999329447746,
+     0.07000000029802322
+    ]
+   },
+   "couch_moved_over_0.5m": 0.6966666579246521,
+   "median_max_couch_displacement_m": 1.9519275426864624,
+   "mean_final_rot_err_deg_official": 88.88345336914062,
+   "official_failures": {
+    "far away at time-out": 130,
+    "close (<0.5 m) but never inside position tolerance": 48,
+    "in position, angle never good enough": 48,
+    "reached position, then drifted out (overshoot)": 58
+   },
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 31
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.11333333333333333,
+    "ci95": [
+     0.082244014467736,
+     0.15420023806384625
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.12,
+     0.1,
+     0.12
+    ]
+   },
+   "train": {
+    "success": 0.3566666666666667,
+    "ci95": [
+     0.3045865042894623,
+     0.41237127897655523
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.36,
+     0.35,
+     0.36
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9900000095367432,
+   "official_failures": {
+    "far away at time-out": 118,
+    "close (<0.5 m) but never inside position tolerance": 7,
+    "in position, angle never good enough": 54,
+    "reached position, then drifted out (overshoot)": 87
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.13666666666666666,
+    "ci95": [
+     0.10236459725248649,
+     0.18015629521253473
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.17,
+     0.1,
+     0.14
+    ]
+   },
+   "train": {
+    "success": 0.24,
+    "ci95": [
+     0.1951523988530105,
+     0.29142218474581205
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.22,
+     0.23,
+     0.27
+    ]
+   },
+   "couch_moved_over_0_5m": 0.8199999928474426,
+   "official_failures": {
+    "far away at time-out": 80,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "in position, angle never good enough": 39,
+    "reached position, then drifted out (overshoot)": 138
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.19,
+    "ci95": [
+     0.14963418279656143,
+     0.23820474380203466
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.2,
+     0.22,
+     0.15
+    ]
+   },
+   "train": {
+    "success": 0.3933333333333333,
+    "ci95": [
+     0.33973815664027024,
+     0.44962577509258
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.38,
+     0.42,
+     0.38
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9733333587646484,
+   "official_failures": {
+    "far away at time-out": 82,
+    "in position, angle never good enough": 19,
+    "reached position, then drifted out (overshoot)": 140,
+    "close (<0.5 m) but never inside position tolerance": 2
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.12,
+    "ci95": [
+     0.08795033863213894,
+     0.16165866816614016
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.14,
+     0.12,
+     0.1
+    ]
+   },
+   "train": {
+    "success": 0.29,
+    "ci95": [
+     0.2415637129951771,
+     0.3437465276038718
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.3,
+     0.29,
+     0.28
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9800000190734863,
+   "official_failures": {
+    "far away at time-out": 72,
+    "close (<0.5 m) but never inside position tolerance": 6,
+    "in position, angle never good enough": 40,
+    "reached position, then drifted out (overshoot)": 146
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.11,
+    "ci95": [
+     0.07940480726853252,
+     0.1504570681297013
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.11,
+     0.1,
+     0.12
+    ]
+   },
+   "train": {
+    "success": 0.2733333333333333,
+    "ci95": [
+     0.22600476318273954,
+     0.3263935917495673
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.32,
+     0.26,
+     0.24
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "far away at time-out": 33,
+    "in position, angle never good enough": 42,
+    "reached position, then drifted out (overshoot)": 192
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.15,
+    "ci95": [
+     0.1140318876347062,
+     0.19481851336370873
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.2,
+     0.08,
+     0.17
+    ]
+   },
+   "train": {
+    "success": 0.33666666666666667,
+    "ci95": [
+     0.28555447659565275,
+     0.3919090438702742
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.39,
+     0.29,
+     0.33
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "far away at time-out": 34,
+    "in position, angle never good enough": 34,
+    "reached position, then drifted out (overshoot)": 184,
+    "close (<0.5 m) but never inside position tolerance": 3
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 1,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.19333333333333333,
+    "ci95": [
+     0.15263659272359453,
+     0.24178471100834997
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.19,
+     0.18,
+     0.21
+    ]
+   },
+   "train": {
+    "success": 0.3433333333333333,
+    "ci95": [
+     0.291887036388584,
+     0.3987412383440398
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.37,
+     0.29,
+     0.37
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 29,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "in position, angle never good enough": 20,
+    "reached position, then drifted out (overshoot)": 191
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.7133333086967468,
+   "median_max_couch_displacement_m": 1.1280760765075684,
+   "mean_final_rot_err_deg_official": 92.02285766601562,
+   "official_failures": {
+    "far away at time-out": 86,
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 211
+   },
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 208
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.013333333333333334,
+    "ci95": [
+     0.005196877684679467,
+     0.03377606084644991
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.03,
+     0.0,
+     0.01
+    ]
+   },
+   "train": {
+    "success": 0.02666666666666667,
+    "ci95": [
+     0.013572906766976815,
+     0.051729540297546284
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05,
+     0.02,
+     0.01
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 95,
+    "stuck on a wall": 201
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.006666666666666667,
+    "ci95": [
+     0.0018301100329710784,
+     0.023978074231461442
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.02
+    ]
+   },
+   "train": {
+    "success": 0.006666666666666667,
+    "ci95": [
+     0.0018301100329710784,
+     0.023978074231461442
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.02
+    ]
+   },
+   "couch_moved_over_0_5m": 0.850000003973643,
+   "official_failures": {
+    "far away at time-out": 57,
+    "stuck on a wall": 241
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.01
+    ]
+   },
+   "train": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.01
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9766666889190674,
+   "official_failures": {
+    "far away at time-out": 70,
+    "stuck on a wall": 229
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.01,
+    "ci95": [
+     0.0034065567627181124,
+     0.028984004635062833
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.02,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.02,
+    "ci95": [
+     0.009197506067771085,
+     0.042940186730055147
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.04,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 47,
+    "stuck on a wall": 250
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.006666666666666667,
+    "ci95": [
+     0.0018301100329710784,
+     0.023978074231461442
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.03,
+    "ci95": [
+     0.015861673205964575,
+     0.05602315099190695
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05,
+     0.04,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "far away at time-out": 23,
+    "stuck on a wall": 274,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.013333333333333334,
+    "ci95": [
+     0.005196877684679467,
+     0.03377606084644991
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.01,
+     0.02
+    ]
+   },
+   "train": {
+    "success": 0.02666666666666667,
+    "ci95": [
+     0.013572906766976815,
+     0.051729540297546284
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.04,
+     0.02
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 17,
+    "stuck on a wall": 276,
+    "reached position, then drifted out (overshoot)": 2,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 2,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.043333333333333335,
+    "ci95": [
+     0.025496203603204263,
+     0.07271812912806098
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05,
+     0.05,
+     0.03
+    ]
+   },
+   "train": {
+    "success": 0.07,
+    "ci95": [
+     0.04623659396060609,
+     0.10463675583744661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.08,
+     0.07,
+     0.06
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 4,
+    "reached position, then drifted out (overshoot)": 4,
+    "stuck on a wall": 279
+   }
+  },
+  {
+   "train": {
+    "success": 0.09333333333333334,
+    "ci95": [
+     0.06536379092760147,
+     0.13158619880389022
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.10999999940395355,
+     0.10999999940395355,
+     0.05999999865889549
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.3566666543483734,
+   "median_max_couch_displacement_m": 0.031725991517305374,
+   "mean_final_rot_err_deg_official": 24.20592498779297,
+   "official_failures": {
+    "far away at time-out": 193,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 105
+   },
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 216
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.12,
+    "ci95": [
+     0.08795033863213894,
+     0.16165866816614016
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.18,
+     0.08,
+     0.1
+    ]
+   },
+   "train": {
+    "success": 0.15,
+    "ci95": [
+     0.1140318876347062,
+     0.19481851336370873
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.2,
+     0.11,
+     0.14
+    ]
+   },
+   "couch_moved_over_0_5m": 0.3800000051657359,
+   "official_failures": {
+    "far away at time-out": 203,
+    "close (<0.5 m) but never inside position tolerance": 17,
+    "in position, angle never good enough": 11,
+    "reached position, then drifted out (overshoot)": 7,
+    "stuck on a wall": 26
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.016666666666666666,
+    "ci95": [
+     0.0071393720427721935,
+     0.038415943621705605
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.01,
+     0.02
+    ]
+   },
+   "couch_moved_over_0_5m": 0.4233333269755046,
+   "official_failures": {
+    "far away at time-out": 119,
+    "close (<0.5 m) but never inside position tolerance": 3,
+    "in position, angle never good enough": 56,
+    "reached position, then drifted out (overshoot)": 21,
+    "stuck on a wall": 100
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.04,
+    "ci95": [
+     0.02302709213793877,
+     0.06860486345997804
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.03,
+     0.06,
+     0.03
+    ]
+   },
+   "train": {
+    "success": 0.19666666666666666,
+    "ci95": [
+     0.15564395355751642,
+     0.2453597273077765
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.22,
+     0.18,
+     0.19
+    ]
+   },
+   "couch_moved_over_0_5m": 0.5399999817212423,
+   "official_failures": {
+    "far away at time-out": 154,
+    "close (<0.5 m) but never inside position tolerance": 22,
+    "in position, angle never good enough": 18,
+    "stuck on a wall": 93,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.13333333333333333,
+    "ci95": [
+     0.09946587636064691,
+     0.17647263897102589
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.15,
+     0.15,
+     0.1
+    ]
+   },
+   "couch_moved_over_0_5m": 0.7766666611035665,
+   "official_failures": {
+    "far away at time-out": 110,
+    "close (<0.5 m) but never inside position tolerance": 102,
+    "stuck on a wall": 88
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.01,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.043333333333333335,
+    "ci95": [
+     0.025496203603204263,
+     0.07271812912806098
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.04,
+     0.06,
+     0.03
+    ]
+   },
+   "couch_moved_over_0_5m": 0.903333326180776,
+   "official_failures": {
+    "far away at time-out": 68,
+    "stuck on a wall": 229,
+    "close (<0.5 m) but never inside position tolerance": 2
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.13,
+    "ci95": [
+     0.09657483743516235,
+     0.17278130076316203
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.13,
+     0.11,
+     0.15
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9700000087420145,
+   "official_failures": {
+    "far away at time-out": 112,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 182,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 3,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.22,
+    "ci95": [
+     0.17682672204095912,
+     0.2702535987577729
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.22,
+     0.24,
+     0.2
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9900000095367432,
+   "official_failures": {
+    "far away at time-out": 128,
+    "close (<0.5 m) but never inside position tolerance": 4,
+    "stuck on a wall": 166,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.4441664218902588,
+   "mean_final_rot_err_deg_official": 90.44608306884766,
+   "official_failures": {
+    "stuck on a wall": 300
+   },
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 206
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 4,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 300
+   }
+  },
+  {
+   "train": {
+    "success": 0.006666666666666667,
+    "ci95": [
+     0.0018301100329710784,
+     0.023978074231461442
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.009999999776482582,
+     0.0,
+     0.009999999776482582
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.5233333110809326,
+   "median_max_couch_displacement_m": 0.5261520743370056,
+   "mean_final_rot_err_deg_official": 58.28091049194336,
+   "official_failures": {
+    "far away at time-out": 105,
+    "stuck on a wall": 195
+   },
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 376
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.13666666666666666,
+    "ci95": [
+     0.10236459725248649,
+     0.18015629521253473
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.13,
+     0.13,
+     0.15
+    ]
+   },
+   "couch_moved_over_0_5m": 0.6566666762034098,
+   "official_failures": {
+    "far away at time-out": 80,
+    "stuck on a wall": 220
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.023333333333333334,
+    "ci95": [
+     0.01134751559829571,
+     0.04737255433287896
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.03,
+     0.03
+    ]
+   },
+   "train": {
+    "success": 0.07666666666666666,
+    "ci95": [
+     0.05162723750301175,
+     0.11241086656173778
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.08,
+     0.13
+    ]
+   },
+   "couch_moved_over_0_5m": 0.7133333285649618,
+   "official_failures": {
+    "far away at time-out": 66,
+    "stuck on a wall": 227
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0033333333333333335,
+    "ci95": [
+     0.0005886425761407379,
+     0.018637164554943353
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.023333333333333334,
+    "ci95": [
+     0.01134751559829571,
+     0.04737255433287896
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.03,
+     0.02,
+     0.02
+    ]
+   },
+   "couch_moved_over_0_5m": 0.7333333492279053,
+   "official_failures": {
+    "far away at time-out": 10,
+    "stuck on a wall": 289
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.016666666666666666,
+    "ci95": [
+     0.0071393720427721935,
+     0.038415943621705605
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.02,
+     0.01,
+     0.02
+    ]
+   },
+   "train": {
+    "success": 0.07666666666666666,
+    "ci95": [
+     0.05162723750301175,
+     0.11241086656173778
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.06,
+     0.08,
+     0.09
+    ]
+   },
+   "couch_moved_over_0_5m": 0.75,
+   "official_failures": {
+    "far away at time-out": 29,
+    "stuck on a wall": 266
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.03333333333333333,
+    "ci95": [
+     0.018204749873650852,
+     0.0602624514575691
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.06,
+     0.02,
+     0.02
+    ]
+   },
+   "train": {
+    "success": 0.05333333333333334,
+    "ci95": [
+     0.03309162538404202,
+     0.08486983874726851
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.06,
+     0.03,
+     0.07
+    ]
+   },
+   "couch_moved_over_0_5m": 0.7933333317438761,
+   "official_failures": {
+    "far away at time-out": 23,
+    "stuck on a wall": 267
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.043333333333333335,
+    "ci95": [
+     0.025496203603204263,
+     0.07271812912806098
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05,
+     0.02,
+     0.06
+    ]
+   },
+   "train": {
+    "success": 0.06333333333333334,
+    "ci95": [
+     0.04091655604878176,
+     0.09679203948257407
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.08,
+     0.03,
+     0.08
+    ]
+   },
+   "couch_moved_over_0_5m": 0.8499999841054281,
+   "official_failures": {
+    "far away at time-out": 8,
+    "stuck on a wall": 279
+   }
+  },
+  {
+   "controller": "heuristic",
+   "level": 5,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.043333333333333335,
+    "ci95": [
+     0.025496203603204263,
+     0.07271812912806098
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.05,
+     0.01,
+     0.07
+    ]
+   },
+   "train": {
+    "success": 0.11333333333333333,
+    "ci95": [
+     0.082244014467736,
+     0.15420023806384625
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.13,
+     0.12,
+     0.09
+    ]
+   },
+   "couch_moved_over_0_5m": 0.8699999849001566,
+   "official_failures": {
+    "stuck on a wall": 283,
+    "far away at time-out": 4
+   }
+  },
+  {
+   "train": {
+    "success": 0.73,
+    "ci95": [
+     0.6770872468075737,
+     0.7770967753934679
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7200000286102295,
+     0.800000011920929,
+     0.6700000166893005
+    ]
+   },
+   "official": {
+    "success": 0.5133333333333333,
+    "ci95": [
+     0.4569629909718754,
+     0.5693665175615182
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5099999904632568,
+     0.5799999833106995,
+     0.44999998807907104
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8010611534118652,
+   "mean_final_rot_err_deg_official": 5.089427947998047,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 47,
+    "reached position, then drifted out (overshoot)": 99
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 37
+  },
+  {
+   "train": {
+    "success": 0.8333333333333334,
+    "ci95": [
+     0.7870024256968671,
+     0.8712352876379759
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8600000143051147,
+     0.7699999809265137,
+     0.8700000047683716
+    ]
+   },
+   "official": {
+    "success": 0.4666666666666667,
+    "ci95": [
+     0.41099010312059053,
+     0.5231861255459253
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.49000000953674316,
+     0.4000000059604645,
+     0.5099999904632568
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8473862409591675,
+   "mean_final_rot_err_deg_official": 4.088102340698242,
+   "official_failures": {
+    "far away at time-out": 1,
+    "close (<0.5 m) but never inside position tolerance": 35,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 123
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 45
+  },
+  {
+   "train": {
+    "success": 0.7733333333333333,
+    "ci95": [
+     0.7226736931316665,
+     0.8170812318029047
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7699999809265137,
+     0.7900000214576721,
+     0.7599999904632568
+    ]
+   },
+   "official": {
+    "success": 0.4533333333333333,
+    "ci95": [
+     0.3979441581242692,
+     0.5099025620088528
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.47999998927116394,
+     0.4099999964237213,
+     0.4699999988079071
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8080705404281616,
+   "mean_final_rot_err_deg_official": 4.0990095138549805,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 39,
+    "reached position, then drifted out (overshoot)": 125
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 55
+  },
+  {
+   "train": {
+    "success": 0.77,
+    "ci95": [
+     0.7191436245386645,
+     0.8140289232625583
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7599999904632568,
+     0.7699999809265137,
+     0.7799999713897705
+    ]
+   },
+   "official": {
+    "success": 0.44333333333333336,
+    "ci95": [
+     0.388185929862749,
+     0.4999136588703277
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.44999998807907104,
+     0.44999998807907104,
+     0.4300000071525574
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8463972806930542,
+   "mean_final_rot_err_deg_official": 4.186530113220215,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 43,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 123
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 64
+  },
+  {
+   "train": {
+    "success": 0.8,
+    "ci95": [
+     0.7510701139033206,
+     0.8413438280980382
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8700000047683716,
+     0.75,
+     0.7799999713897705
+    ]
+   },
+   "official": {
+    "success": 0.48333333333333334,
+    "ci95": [
+     0.4273534010031743,
+     0.5397347133300835
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.47999998927116394,
+     0.47999998927116394,
+     0.49000000953674316
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8317947387695312,
+   "mean_final_rot_err_deg_official": 4.781726837158203,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 21,
+    "reached position, then drifted out (overshoot)": 134
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 72
+  },
+  {
+   "train": {
+    "success": 0.78,
+    "ci95": [
+     0.7297464012422271,
+     0.8231732779590409
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8199999928474426,
+     0.7799999713897705,
+     0.7400000095367432
+    ]
+   },
+   "official": {
+    "success": 0.48,
+    "ci95": [
+     0.4240757908015887,
+     0.5364299463983206
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5199999809265137,
+     0.4699999988079071,
+     0.44999998807907104
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8544050455093384,
+   "mean_final_rot_err_deg_official": 5.5584869384765625,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 27,
+    "reached position, then drifted out (overshoot)": 129
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 85
+  },
+  {
+   "train": {
+    "success": 0.7766666666666666,
+    "ci95": [
+     0.726207930343667,
+     0.8201293717242524
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8199999928474426,
+     0.7099999785423279,
+     0.800000011920929
+    ]
+   },
+   "official": {
+    "success": 0.5233333333333333,
+    "ci95": [
+     0.46687729355961566,
+     0.5791993463738232
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.49000000953674316,
+     0.5,
+     0.5799999833106995
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.9014732837677002,
+   "mean_final_rot_err_deg_official": 6.625613689422607,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 18,
+    "reached position, then drifted out (overshoot)": 125
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 103
+  },
+  {
+   "train": {
+    "success": 0.8433333333333334,
+    "ci95": [
+     0.7978910650197151,
+     0.8800937797151731
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7900000214576721,
+     0.8299999833106995,
+     0.9100000262260437
+    ]
+   },
+   "official": {
+    "success": 0.49666666666666665,
+    "ci95": [
+     0.440488541129282,
+     0.5529290817373694
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.38999998569488525,
+     0.5,
+     0.6000000238418579
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8943257331848145,
+   "mean_final_rot_err_deg_official": 7.434152126312256,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 14,
+    "reached position, then drifted out (overshoot)": 137
+   },
+   "controller": "planner",
+   "level": 1,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 122
+  },
+  {
+   "train": {
+    "success": 0.016666666666666666,
+    "ci95": [
+     0.0071393720427721935,
+     0.038415943621705605
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.029999999329447746,
+     0.009999999776482582,
+     0.009999999776482582
+    ]
+   },
+   "official": {
+    "success": 0.006666666666666667,
+    "ci95": [
+     0.0018301100329710784,
+     0.023978074231461442
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.009999999776482582,
+     0.0,
+     0.009999999776482582
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8818968534469604,
+   "mean_final_rot_err_deg_official": 40.5271110534668,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 297
+   },
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 271
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.09,
+    "ci95": [
+     0.06258980739496589,
+     0.12777780520317736
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.1,
+     0.08,
+     0.09
+    ]
+   },
+   "train": {
+    "success": 0.22333333333333333,
+    "ci95": [
+     0.1798706282757476,
+     0.27379206965633285
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.25,
+     0.21,
+     0.21
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 271,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.08,
+    "ci95": [
+     0.05434646978454494,
+     0.11627401141355304
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.13,
+     0.05,
+     0.06
+    ]
+   },
+   "train": {
+    "success": 0.14666666666666667,
+    "ci95": [
+     0.11110461424509804,
+     0.19116340961996847
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.21,
+     0.1,
+     0.13
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 276
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.11,
+    "ci95": [
+     0.07940480726853252,
+     0.1504570681297013
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.12,
+     0.09,
+     0.12
+    ]
+   },
+   "train": {
+    "success": 0.21666666666666667,
+    "ci95": [
+     0.173787117091094,
+     0.2667108265742896
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.27,
+     0.18,
+     0.2
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 266,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.11666666666666667,
+    "ci95": [
+     0.08509263799927805,
+     0.15793399166565264
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.11,
+     0.07,
+     0.17
+    ]
+   },
+   "train": {
+    "success": 0.22666666666666666,
+    "ci95": [
+     0.18291876819709538,
+     0.2773263068683335
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.19,
+     0.24,
+     0.25
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 265
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.16333333333333333,
+    "ci95": [
+     0.12580582169498175,
+     0.2093740878368269
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.14,
+     0.18,
+     0.17
+    ]
+   },
+   "train": {
+    "success": 0.2866666666666667,
+    "ci95": [
+     0.238445210315098,
+     0.3402826531506026
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.27,
+     0.3,
+     0.29
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 5,
+    "stuck on a wall": 245,
+    "close (<0.5 m) but never inside position tolerance": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.16333333333333333,
+    "ci95": [
+     0.12580582169498175,
+     0.2093740878368269
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.16,
+     0.18,
+     0.15
+    ]
+   },
+   "train": {
+    "success": 0.25333333333333335,
+    "ci95": [
+     0.2074489707089529,
+     0.3054551214232634
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.25,
+     0.25,
+     0.26
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 5,
+    "stuck on a wall": 246
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 2,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.19666666666666666,
+    "ci95": [
+     0.15564395355751642,
+     0.2453597273077765
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.19,
+     0.18,
+     0.22
+    ]
+   },
+   "train": {
+    "success": 0.31333333333333335,
+    "ci95": [
+     0.2634835340220707,
+     0.36790334651041734
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.36,
+     0.32
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 237,
+    "far away at time-out": 1,
+    "reached position, then drifted out (overshoot)": 3
+   }
+  },
+  {
+   "train": {
+    "success": 0.5933333333333334,
+    "ci95": [
+     0.5369073596366767,
+     0.6473992000970794
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5799999833106995,
+     0.6499999761581421,
+     0.550000011920929
+    ]
+   },
+   "official": {
+    "success": 0.2833333333333333,
+    "ci95": [
+     0.23533002872803954,
+     0.33681545760431253
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.25,
+     0.2800000011920929,
+     0.3199999928474426
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.0919384956359863,
+   "mean_final_rot_err_deg_official": 6.382890701293945,
+   "official_failures": {
+    "far away at time-out": 6,
+    "close (<0.5 m) but never inside position tolerance": 51,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 7,
+    "stuck on a wall": 150
+   },
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 265
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.7,
+    "ci95": [
+     0.6458814453011743,
+     0.7490611826997313
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.71,
+     0.7,
+     0.69
+    ]
+   },
+   "train": {
+    "success": 0.9266666666666666,
+    "ci95": [
+     0.8914679042010732,
+     0.9510763688675256
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.93,
+     0.91,
+     0.94
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "reached position, then drifted out (overshoot)": 6,
+    "stuck on a wall": 81,
+    "far away at time-out": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.6666666666666666,
+    "ci95": [
+     0.6115114164576771,
+     0.7176074402097443
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7,
+     0.65,
+     0.65
+    ]
+   },
+   "train": {
+    "success": 0.87,
+    "ci95": [
+     0.8272186992368379,
+     0.9034251625648376
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9,
+     0.82,
+     0.89
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 10,
+    "close (<0.5 m) but never inside position tolerance": 32,
+    "reached position, then drifted out (overshoot)": 9,
+    "stuck on a wall": 49
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.7566666666666667,
+    "ci95": [
+     0.7050638169697229,
+     0.8017792222981063
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.74,
+     0.71,
+     0.82
+    ]
+   },
+   "train": {
+    "success": 0.9266666666666666,
+    "ci95": [
+     0.8914679042010732,
+     0.9510763688675256
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9,
+     0.93,
+     0.95
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 2,
+    "close (<0.5 m) but never inside position tolerance": 16,
+    "reached position, then drifted out (overshoot)": 12,
+    "stuck on a wall": 43
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.81,
+    "ci95": [
+     0.7617952561979654,
+     0.8503658172034386
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.79,
+     0.84,
+     0.8
+    ]
+   },
+   "train": {
+    "success": 0.9433333333333334,
+    "ci95": [
+     0.9111333346485289,
+     0.9643228240868122
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.93,
+     0.97,
+     0.93
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 11,
+    "close (<0.5 m) but never inside position tolerance": 11,
+    "in position, angle never good enough": 2,
+    "reached position, then drifted out (overshoot)": 8,
+    "stuck on a wall": 25
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.8366666666666667,
+    "ci95": [
+     0.7906259121631731,
+     0.8741941783050182
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.83,
+     0.84,
+     0.84
+    ]
+   },
+   "train": {
+    "success": 0.9633333333333334,
+    "ci95": [
+     0.9355455130036123,
+     0.9794049085318193
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.98,
+     0.96,
+     0.95
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 12,
+    "close (<0.5 m) but never inside position tolerance": 12,
+    "reached position, then drifted out (overshoot)": 8,
+    "stuck on a wall": 17
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.8266666666666667,
+    "ci95": [
+     0.7797729263389721,
+     0.865300032729174
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.87,
+     0.82,
+     0.79
+    ]
+   },
+   "train": {
+    "success": 0.9666666666666667,
+    "ci95": [
+     0.9397375485424309,
+     0.9817952501263492
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.98,
+     0.96,
+     0.96
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 18,
+    "reached position, then drifted out (overshoot)": 8,
+    "stuck on a wall": 23,
+    "far away at time-out": 2,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 3,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.89,
+    "ci95": [
+     0.8495429318702987,
+     0.9205951927314675
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9,
+     0.88,
+     0.89
+    ]
+   },
+   "train": {
+    "success": 0.99,
+    "ci95": [
+     0.9710159953649371,
+     0.9965934432372818
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.98,
+     0.99,
+     1.0
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 6,
+    "reached position, then drifted out (overshoot)": 9,
+    "stuck on a wall": 17,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "train": {
+    "success": 0.01,
+    "ci95": [
+     0.0034065567627181124,
+     0.028984004635062833
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.009999999776482582,
+     0.009999999776482582,
+     0.009999999776482582
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.996666669845581,
+   "median_max_couch_displacement_m": 1.5758774280548096,
+   "mean_final_rot_err_deg_official": 45.311893463134766,
+   "official_failures": {
+    "far away at time-out": 1,
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "stuck on a wall": 298
+   },
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 193
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.06666666666666667,
+    "ci95": [
+     0.04356717679698387,
+     0.10072379586772039
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.09,
+     0.04,
+     0.07
+    ]
+   },
+   "train": {
+    "success": 0.68,
+    "ci95": [
+     0.6252228520235207,
+     0.7302255131772947
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.74,
+     0.63,
+     0.67
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "in position, angle never good enough": 2,
+    "stuck on a wall": 276,
+    "far away at time-out": 1,
+    "close (<0.5 m) but never inside position tolerance": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.12666666666666668,
+    "ci95": [
+     0.09369172511697449,
+     0.16908203594800147
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.14,
+     0.16,
+     0.08
+    ]
+   },
+   "train": {
+    "success": 0.6266666666666667,
+    "ci95": [
+     0.5706540867432932,
+     0.6794762443239473
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.63,
+     0.6,
+     0.65
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 6,
+    "stuck on a wall": 252,
+    "far away at time-out": 2,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.25666666666666665,
+    "ci95": [
+     0.21053255254583536,
+     0.30895391671972927
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.23,
+     0.28,
+     0.26
+    ]
+   },
+   "train": {
+    "success": 0.4633333333333333,
+    "ci95": [
+     0.40772488257071904,
+     0.5198689689624482
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.44,
+     0.56,
+     0.39
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 6,
+    "close (<0.5 m) but never inside position tolerance": 8,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 207
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.3233333333333333,
+    "ci95": [
+     0.27292452032605247,
+     0.3782094916064807
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.37,
+     0.34
+    ]
+   },
+   "train": {
+    "success": 0.6633333333333333,
+    "ci95": [
+     0.6080909561297259,
+     0.7144455234043472
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.67,
+     0.66,
+     0.66
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 8,
+    "close (<0.5 m) but never inside position tolerance": 8,
+    "stuck on a wall": 181,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 5
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.49,
+    "ci95": [
+     0.43391603364256914,
+     0.5463368349573855
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.47,
+     0.44,
+     0.56
+    ]
+   },
+   "train": {
+    "success": 0.84,
+    "ci95": [
+     0.7942554091313135,
+     0.8771470584702262
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.79,
+     0.85,
+     0.88
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 5,
+    "close (<0.5 m) but never inside position tolerance": 6,
+    "reached position, then drifted out (overshoot)": 3,
+    "stuck on a wall": 139
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.5466666666666666,
+    "ci95": [
+     0.49009743799114724,
+     0.6020558418757308
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.54,
+     0.53,
+     0.57
+    ]
+   },
+   "train": {
+    "success": 0.8766666666666667,
+    "ci95": [
+     0.8346254157811881,
+     0.9091832002871845
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.91,
+     0.86,
+     0.86
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 3,
+    "close (<0.5 m) but never inside position tolerance": 6,
+    "stuck on a wall": 126,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 4,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.5533333333333333,
+    "ci95": [
+     0.4967541991380484,
+     0.6085638349955265
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.55,
+     0.57,
+     0.54
+    ]
+   },
+   "train": {
+    "success": 0.9066666666666666,
+    "ci95": [
+     0.8684138011961098,
+     0.9346362090723985
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.89,
+     0.93,
+     0.9
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 4,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 127,
+    "far away at time-out": 1
+   }
+  },
+  {
+   "train": {
+    "success": 0.4666666666666667,
+    "ci95": [
+     0.41099010312059053,
+     0.5231861255459253
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5199999809265137,
+     0.4399999976158142,
+     0.4399999976158142
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.9300000071525574,
+   "median_max_couch_displacement_m": 4.2140021324157715,
+   "mean_final_rot_err_deg_official": 24.291696548461914,
+   "official_failures": {
+    "far away at time-out": 21,
+    "stuck on a wall": 279
+   },
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 242
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.26666666666666666,
+    "ci95": [
+     0.21980519258939787,
+     0.31942840807621214
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.3,
+     0.2,
+     0.3
+    ]
+   },
+   "train": {
+    "success": 0.78,
+    "ci95": [
+     0.7297464012422271,
+     0.8231732779590409
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.75,
+     0.79,
+     0.8
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9600000182787577,
+   "official_failures": {
+    "far away at time-out": 12,
+    "stuck on a wall": 207,
+    "close (<0.5 m) but never inside position tolerance": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.19,
+    "ci95": [
+     0.14963418279656143,
+     0.23820474380203466
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.17,
+     0.22,
+     0.18
+    ]
+   },
+   "train": {
+    "success": 0.7266666666666667,
+    "ci95": [
+     0.6736064082504327,
+     0.7739952368172605
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.68,
+     0.79,
+     0.71
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9600000182787577,
+   "official_failures": {
+    "far away at time-out": 8,
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "stuck on a wall": 234
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.28,
+    "ci95": [
+     0.23221820291536688,
+     0.3333449062836369
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.36,
+     0.21,
+     0.27
+    ]
+   },
+   "train": {
+    "success": 0.5633333333333334,
+    "ci95": [
+     0.5067581755681922,
+     0.6183069899654279
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.61,
+     0.55,
+     0.53
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9666666785875956,
+   "official_failures": {
+    "far away at time-out": 10,
+    "stuck on a wall": 205,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.31666666666666665,
+    "ci95": [
+     0.2666274830211129,
+     0.37134177464472345
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.33,
+     0.27,
+     0.35
+    ]
+   },
+   "train": {
+    "success": 0.62,
+    "ci95": [
+     0.5638833924466087,
+     0.6730821843539347
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.65,
+     0.58,
+     0.63
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "stuck on a wall": 204,
+    "far away at time-out": 1
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.5,
+    "ci95": [
+     0.4437784961119509,
+     0.556221503888049
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.45,
+     0.51,
+     0.54
+    ]
+   },
+   "train": {
+    "success": 0.7966666666666666,
+    "ci95": [
+     0.747504723102555,
+     0.8383268417654551
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8,
+     0.74,
+     0.85
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 150
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.5833333333333334,
+    "ci95": [
+     0.5268345519290606,
+     0.6377248764046503
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.59,
+     0.65,
+     0.51
+    ]
+   },
+   "train": {
+    "success": 0.8766666666666667,
+    "ci95": [
+     0.8346254157811881,
+     0.9091832002871845
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.85,
+     0.89,
+     0.89
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 125
+   }
+  },
+  {
+   "controller": "planner",
+   "level": 5,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.55,
+    "ci95": [
+     0.4934245664818429,
+     0.6053110905183835
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.56,
+     0.55,
+     0.54
+    ]
+   },
+   "train": {
+    "success": 0.8566666666666667,
+    "ci95": [
+     0.8124985303950185,
+     0.8918158228732633
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.87,
+     0.86,
+     0.84
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "stuck on a wall": 135
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.0,
+   "median_max_couch_displacement_m": 0.007293750066310167,
+   "mean_final_rot_err_deg_official": 92.375732421875,
+   "official_failures": {
+    "far away at time-out": 300
+   },
+   "controller": "random",
+   "level": 1,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 27
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 1,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.0,
+   "median_max_couch_displacement_m": 0.011007498949766159,
+   "mean_final_rot_err_deg_official": 92.74290466308594,
+   "official_failures": {
+    "far away at time-out": 300
+   },
+   "controller": "random",
+   "level": 2,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 207
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 2,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.0,
+   "median_max_couch_displacement_m": 0.012009074911475182,
+   "mean_final_rot_err_deg_official": 6.821071147918701,
+   "official_failures": {
+    "far away at time-out": 300
+   },
+   "controller": "random",
+   "level": 3,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 212
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 3,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.0,
+   "median_max_couch_displacement_m": 0.010304432362318039,
+   "mean_final_rot_err_deg_official": 89.47824096679688,
+   "official_failures": {
+    "far away at time-out": 300
+   },
+   "controller": "random",
+   "level": 4,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 86
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 4,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0.5m": 0.0,
+   "median_max_couch_displacement_m": 0.03048115223646164,
+   "mean_final_rot_err_deg_official": 90.21318054199219,
+   "official_failures": {
+    "far away at time-out": 300
+   },
+   "controller": "random",
+   "level": 5,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 351
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 300
+   }
+  },
+  {
+   "controller": "random",
+   "level": 5,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "train": {
+    "success": 0.0,
+    "ci95": [
+     0.0,
+     0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "couch_moved_over_0_5m": 0.0,
+   "official_failures": {
+    "far away at time-out": 298,
+    "stuck on a wall": 2
+   }
+  },
+  {
+   "train": {
+    "success": 0.99,
+    "ci95": [
+     0.9710159953649371,
+     0.9965934432372818
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9700000286102295,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9566666666666667,
+    "ci95": [
+     0.927281870871939,
+     0.9745037963967957
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8999999761581421,
+     0.9800000190734863,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8017587661743164,
+   "mean_final_rot_err_deg_official": 5.682943820953369,
+   "official_failures": {
+    "far away at time-out": 4,
+    "close (<0.5 m) but never inside position tolerance": 4,
+    "in position, angle never good enough": 4,
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 18
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9833333333333333,
+    "ci95": [
+     0.9615840563782944,
+     0.9928606279572277
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8128424882888794,
+   "mean_final_rot_err_deg_official": 6.210624694824219,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "in position, angle never good enough": 3,
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 20
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.8696731328964233,
+   "mean_final_rot_err_deg_official": 5.425316333770752,
+   "official_failures": {
+    "in position, angle never good enough": 2
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 22
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.913811206817627,
+   "mean_final_rot_err_deg_official": 5.5699591636657715,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 24
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 1.9785284996032715,
+   "mean_final_rot_err_deg_official": 5.769362449645996,
+   "official_failures": {},
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 30
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 2.086407423019409,
+   "mean_final_rot_err_deg_official": 5.757431983947754,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 60
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 2.129176616668701,
+   "mean_final_rot_err_deg_official": 5.761744976043701,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 94
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.99,
+    "ci95": [
+     0.9710159953649371,
+     0.9965934432372818
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 2.226374864578247,
+   "mean_final_rot_err_deg_official": 5.639472484588623,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 3
+   },
+   "controller": "v16",
+   "level": 1,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 86
+  },
+  {
+   "train": {
+    "success": 0.2733333333333333,
+    "ci95": [
+     0.22600476318273954,
+     0.3263935917495673
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.20999999344348907,
+     0.3100000023841858,
+     0.30000001192092896
+    ]
+   },
+   "official": {
+    "success": 0.25666666666666665,
+    "ci95": [
+     0.21053255254583536,
+     0.30895391671972927
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.20000000298023224,
+     0.2800000011920929,
+     0.28999999165534973
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 2.1814374923706055,
+   "mean_final_rot_err_deg_official": 23.482919692993164,
+   "official_failures": {
+    "far away at time-out": 6,
+    "stuck on a wall": 217
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 70
+  },
+  {
+   "train": {
+    "success": 0.43666666666666665,
+    "ci95": [
+     0.38169301003457207,
+     0.4932418244318077
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.4399999976158142,
+     0.33000001311302185,
+     0.5400000214576721
+    ]
+   },
+   "official": {
+    "success": 0.41333333333333333,
+    "ci95": [
+     0.35904776475728883,
+     0.469810429775652
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.4000000059604645,
+     0.3100000023841858,
+     0.5299999713897705
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 2.7715156078338623,
+   "mean_final_rot_err_deg_official": 14.346449851989746,
+   "official_failures": {
+    "stuck on a wall": 176
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 85
+  },
+  {
+   "train": {
+    "success": 0.5133333333333333,
+    "ci95": [
+     0.4569629909718754,
+     0.5693665175615182
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.41999998688697815,
+     0.550000011920929,
+     0.5699999928474426
+    ]
+   },
+   "official": {
+    "success": 0.49333333333333335,
+    "ci95": [
+     0.4372010534770382,
+     0.549634192256265
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.38999998569488525,
+     0.5299999713897705,
+     0.5600000023841858
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.205963134765625,
+   "mean_final_rot_err_deg_official": 12.772794723510742,
+   "official_failures": {
+    "stuck on a wall": 152
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 90
+  },
+  {
+   "train": {
+    "success": 0.6,
+    "ci95": [
+     0.5436355502609683,
+     0.6538357637394846
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5699999928474426,
+     0.5400000214576721,
+     0.6899999976158142
+    ]
+   },
+   "official": {
+    "success": 0.6,
+    "ci95": [
+     0.5436355502609683,
+     0.6538357637394846
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5699999928474426,
+     0.5400000214576721,
+     0.6899999976158142
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.4232115745544434,
+   "mean_final_rot_err_deg_official": 11.698533058166504,
+   "official_failures": {
+    "far away at time-out": 1,
+    "stuck on a wall": 119
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 122
+  },
+  {
+   "train": {
+    "success": 0.6766666666666666,
+    "ci95": [
+     0.6217905083935192,
+     0.7270754796739475
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.5600000023841858,
+     0.5899999737739563,
+     0.8799999952316284
+    ]
+   },
+   "official": {
+    "success": 0.6666666666666666,
+    "ci95": [
+     0.6115114164576771,
+     0.7176074402097443
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.550000011920929,
+     0.5899999737739563,
+     0.8600000143051147
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.5851471424102783,
+   "mean_final_rot_err_deg_official": 10.041499137878418,
+   "official_failures": {
+    "stuck on a wall": 100
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 133
+  },
+  {
+   "train": {
+    "success": 0.7533333333333333,
+    "ci95": [
+     0.7015536959202178,
+     0.7987069662142627
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7200000286102295,
+     0.6600000262260437,
+     0.8799999952316284
+    ]
+   },
+   "official": {
+    "success": 0.7433333333333333,
+    "ci95": [
+     0.6910460832802706,
+     0.7894674474541646
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.7099999785423279,
+     0.6499999761581421,
+     0.8700000047683716
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.7311315536499023,
+   "mean_final_rot_err_deg_official": 8.328411102294922,
+   "official_failures": {
+    "stuck on a wall": 77
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 188
+  },
+  {
+   "train": {
+    "success": 0.81,
+    "ci95": [
+     0.7617952561979654,
+     0.8503658172034386
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.75,
+     0.75,
+     0.9300000071525574
+    ]
+   },
+   "official": {
+    "success": 0.8033333333333333,
+    "ci95": [
+     0.7546402726922234,
+     0.8443560464424835
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.75,
+     0.7300000190734863,
+     0.9300000071525574
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.7573328018188477,
+   "mean_final_rot_err_deg_official": 8.104572296142578,
+   "official_failures": {
+    "stuck on a wall": 59
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 227
+  },
+  {
+   "train": {
+    "success": 0.8466666666666667,
+    "ci95": [
+     0.8015330360133669,
+     0.8830341858548697
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8199999928474426,
+     0.7900000214576721,
+     0.9300000071525574
+    ]
+   },
+   "official": {
+    "success": 0.8433333333333334,
+    "ci95": [
+     0.7978910650197151,
+     0.8800937797151731
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8199999928474426,
+     0.7799999713897705,
+     0.9300000071525574
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.8761703968048096,
+   "mean_final_rot_err_deg_official": 8.121223449707031,
+   "official_failures": {
+    "stuck on a wall": 47
+   },
+   "controller": "v16",
+   "level": 2,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 217
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.97,
+    "ci95": [
+     0.943976849008093,
+     0.9841383267940355
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9700000286102295,
+     0.9700000286102295,
+     0.9700000286102295
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.0417895317077637,
+   "mean_final_rot_err_deg_official": 2.548494815826416,
+   "official_failures": {
+    "far away at time-out": 3,
+    "close (<0.5 m) but never inside position tolerance": 5,
+    "reached position, then drifted out (overshoot)": 1
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 70
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9866666666666667,
+    "ci95": [
+     0.9662239391535502,
+     0.9948031223153205
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.067661762237549,
+   "mean_final_rot_err_deg_official": 3.377279281616211,
+   "official_failures": {
+    "stuck on a wall": 4
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 59
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9766666666666667,
+    "ci95": [
+     0.952627445667121,
+     0.9886524844017043
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.949999988079071,
+     0.9900000095367432,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.0865206718444824,
+   "mean_final_rot_err_deg_official": 4.7264509201049805,
+   "official_failures": {
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 3,
+    "stuck on a wall": 3
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 80
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.98,
+    "ci95": [
+     0.9570598132699448,
+     0.9908024939322289
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     1.0,
+     0.9800000190734863
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.181241750717163,
+   "mean_final_rot_err_deg_official": 5.318683624267578,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 4,
+    "stuck on a wall": 2
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 64
+  },
+  {
+   "train": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9633333333333334,
+    "ci95": [
+     0.9355455130036123,
+     0.9794049085318193
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     0.9800000190734863,
+     0.949999988079071
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.308988332748413,
+   "mean_final_rot_err_deg_official": 5.875677108764648,
+   "official_failures": {
+    "far away at time-out": 1,
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 7
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 124
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9766666666666667,
+    "ci95": [
+     0.952627445667121,
+     0.9886524844017043
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9399999976158142,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.4782345294952393,
+   "mean_final_rot_err_deg_official": 5.9855637550354,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 6
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 146
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.56903338432312,
+   "mean_final_rot_err_deg_official": 5.755741596221924,
+   "official_failures": {
+    "stuck on a wall": 2
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 148
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.98,
+    "ci95": [
+     0.9570598132699448,
+     0.9908024939322289
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     0.9800000190734863,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.7482571601867676,
+   "mean_final_rot_err_deg_official": 5.919795989990234,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 5
+   },
+   "controller": "v16",
+   "level": 3,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 150
+  },
+  {
+   "train": {
+    "success": 0.9666666666666667,
+    "ci95": [
+     0.9397375485424309,
+     0.9817952501263492
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9700000286102295,
+     0.949999988079071,
+     0.9800000190734863
+    ]
+   },
+   "official": {
+    "success": 0.8666666666666667,
+    "ci95": [
+     0.8235273610289742,
+     0.9005341236393531
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8100000023841858,
+     0.8999999761581421,
+     0.8899999856948853
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.6804187297821045,
+   "mean_final_rot_err_deg_official": 5.140132427215576,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 37
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 70
+  },
+  {
+   "train": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9466666666666667,
+    "ci95": [
+     0.9151301612527315,
+     0.966908374615958
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9300000071525574,
+     0.9300000071525574,
+     0.9800000190734863
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.707185745239258,
+   "mean_final_rot_err_deg_official": 5.412895679473877,
+   "official_failures": {
+    "in position, angle never good enough": 3,
+    "stuck on a wall": 13
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 71
+  },
+  {
+   "train": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "official": {
+    "success": 0.9433333333333334,
+    "ci95": [
+     0.9111333346485289,
+     0.9643228240868122
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     0.949999988079071,
+     0.9200000166893005
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.729909658432007,
+   "mean_final_rot_err_deg_official": 5.994646072387695,
+   "official_failures": {
+    "stuck on a wall": 17
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 87
+  },
+  {
+   "train": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9633333333333334,
+    "ci95": [
+     0.9355455130036123,
+     0.9794049085318193
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9399999976158142,
+     0.9900000095367432,
+     0.9599999785423279
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.805840015411377,
+   "mean_final_rot_err_deg_official": 5.717763900756836,
+   "official_failures": {
+    "stuck on a wall": 11
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 95
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9666666666666667,
+    "ci95": [
+     0.9397375485424309,
+     0.9817952501263492
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     1.0,
+     0.9399999976158142
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.8246583938598633,
+   "mean_final_rot_err_deg_official": 6.051957607269287,
+   "official_failures": {
+    "stuck on a wall": 10
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 92
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9833333333333333,
+    "ci95": [
+     0.9615840563782944,
+     0.9928606279572277
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     0.9700000286102295
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.8720757961273193,
+   "mean_final_rot_err_deg_official": 5.76824951171875,
+   "official_failures": {
+    "stuck on a wall": 5
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 134
+  },
+  {
+   "train": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "official": {
+    "success": 0.9766666666666667,
+    "ci95": [
+     0.952627445667121,
+     0.9886524844017043
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     0.9700000286102295,
+     0.9700000286102295
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.86251163482666,
+   "mean_final_rot_err_deg_official": 6.102646827697754,
+   "official_failures": {
+    "stuck on a wall": 7
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 176
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.98,
+    "ci95": [
+     0.9570598132699448,
+     0.9908024939322289
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     0.9900000095367432,
+     0.9599999785423279
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.904228448867798,
+   "mean_final_rot_err_deg_official": 5.434591293334961,
+   "official_failures": {
+    "stuck on a wall": 6
+   },
+   "controller": "v16",
+   "level": 4,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 164
+  },
+  {
+   "train": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.98,
+    "ci95": [
+     0.9570598132699448,
+     0.9908024939322289
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9599999785423279,
+     0.9800000190734863,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.136648178100586,
+   "mean_final_rot_err_deg_official": 3.863452672958374,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 5
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 126
+  },
+  {
+   "train": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.96,
+    "ci95": [
+     0.9313951365400219,
+     0.9769729078620613
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8999999761581421,
+     0.9900000095367432,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.166247367858887,
+   "mean_final_rot_err_deg_official": 4.772892475128174,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 10
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "seconds": 124
+  },
+  {
+   "train": {
+    "success": 0.9966666666666667,
+    "ci95": [
+     0.9813628354450568,
+     0.9994113574238592
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.98,
+    "ci95": [
+     0.9570598132699448,
+     0.9908024939322289
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.949999988079071,
+     0.9900000095367432,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.2076520919799805,
+   "mean_final_rot_err_deg_official": 5.1964802742004395,
+   "official_failures": {
+    "close (<0.5 m) but never inside position tolerance": 1,
+    "stuck on a wall": 5
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "seconds": 117
+  },
+  {
+   "train": {
+    "success": 0.99,
+    "ci95": [
+     0.9710159953649371,
+     0.9965934432372818
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9700000286102295,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9666666666666667,
+    "ci95": [
+     0.9397375485424309,
+     0.9817952501263492
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8999999761581421,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.318158149719238,
+   "mean_final_rot_err_deg_official": 6.192015171051025,
+   "official_failures": {
+    "far away at time-out": 1,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "reached position, then drifted out (overshoot)": 3,
+    "stuck on a wall": 4
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "seconds": 154
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.99,
+    "ci95": [
+     0.9710159953649371,
+     0.9965934432372818
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.349457263946533,
+   "mean_final_rot_err_deg_official": 5.941007137298584,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 2
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "seconds": 136
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9900000095367432,
+     1.0,
+     0.9900000095367432
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.369713306427002,
+   "mean_final_rot_err_deg_official": 5.657549858093262,
+   "official_failures": {
+    "stuck on a wall": 2
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "seconds": 222
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 0.9933333333333333,
+    "ci95": [
+     0.9760219257685385,
+     0.9981698899670288
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.9800000190734863,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.439910411834717,
+   "mean_final_rot_err_deg_official": 6.211548805236816,
+   "official_failures": {
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 1
+   },
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "seconds": 182
+  },
+  {
+   "train": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "official": {
+    "success": 1.0,
+    "ci95": [
+     0.9873565700022643,
+     0.9999999999999999
+    ],
+    "episodes": 300,
+    "per_seed": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 4.366876125335693,
+   "mean_final_rot_err_deg_official": 5.6827592849731445,
+   "official_failures": {},
+   "controller": "v16",
+   "level": 5,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "seconds": 185
+  },
+  {
+   "train": {
+    "success": 0.20666666666666667,
+    "ci95": [
+     0.16469482669421182,
+     0.25605598557112647
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.25,
+     0.17000000178813934,
+     0.20000000298023224
+    ]
+   },
+   "official": {
+    "success": 0.12333333333333334,
+    "ci95": [
+     0.09081679971281557,
+     0.1653745842188119
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.11999999731779099,
+     0.10999999940395355,
+     0.14000000059604645
+    ]
+   },
+   "couch_moved_over_0.5m": 1.0,
+   "median_max_couch_displacement_m": 3.2054505348205566,
+   "mean_final_rot_err_deg_official": 63.3626823425293,
+   "official_failures": {
+    "far away at time-out": 83,
+    "close (<0.5 m) but never inside position tolerance": 31,
+    "in position, angle never good enough": 5,
+    "reached position, then drifted out (overshoot)": 33,
+    "stuck on a wall": 111
+   },
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 195
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.18,
+    "ci95": [
+     0.1406576554702192,
+     0.2274341397283316
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.19,
+     0.18,
+     0.17
+    ]
+   },
+   "train": {
+    "success": 0.34,
+    "ci95": [
+     0.2887193090239354,
+     0.3953265885753401
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.33,
+     0.33,
+     0.36
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 109,
+    "close (<0.5 m) but never inside position tolerance": 14,
+    "in position, angle never good enough": 6,
+    "reached position, then drifted out (overshoot)": 36,
+    "stuck on a wall": 81
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.36,
+    "ci95": [
+     0.3077684186012506,
+     0.4157717417981154
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.4,
+     0.42
+    ]
+   },
+   "train": {
+    "success": 0.65,
+    "ci95": [
+     0.594438067475952,
+     0.7017689035247274
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.6,
+     0.68,
+     0.67
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 24,
+    "close (<0.5 m) but never inside position tolerance": 40,
+    "in position, angle never good enough": 3,
+    "reached position, then drifted out (overshoot)": 98,
+    "stuck on a wall": 27
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.4166666666666667,
+    "ci95": [
+     0.36227512359534986,
+     0.4731654480709394
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.34,
+     0.43,
+     0.48
+    ]
+   },
+   "train": {
+    "success": 0.6566666666666666,
+    "ci95": [
+     0.60125876165596,
+     0.708112963611416
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.63,
+     0.69,
+     0.65
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 21,
+    "close (<0.5 m) but never inside position tolerance": 22,
+    "reached position, then drifted out (overshoot)": 90,
+    "stuck on a wall": 42
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.41,
+    "ci95": [
+     0.3558229870903305,
+     0.4664528303092618
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.39,
+     0.47,
+     0.37
+    ]
+   },
+   "train": {
+    "success": 0.7166666666666667,
+    "ci95": [
+     0.6631845423956875,
+     0.7646699712719605
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.73,
+     0.75,
+     0.67
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 14,
+    "close (<0.5 m) but never inside position tolerance": 28,
+    "reached position, then drifted out (overshoot)": 111,
+    "stuck on a wall": 24
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.5633333333333334,
+    "ci95": [
+     0.5067581755681922,
+     0.6183069899654279
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.58,
+     0.6,
+     0.51
+    ]
+   },
+   "train": {
+    "success": 0.7966666666666666,
+    "ci95": [
+     0.747504723102555,
+     0.8383268417654551
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8,
+     0.82,
+     0.77
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 7,
+    "close (<0.5 m) but never inside position tolerance": 26,
+    "reached position, then drifted out (overshoot)": 88,
+    "stuck on a wall": 10
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.51,
+    "ci95": [
+     0.45366316504261445,
+     0.5660839663574307
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.54,
+     0.53,
+     0.46
+    ]
+   },
+   "train": {
+    "success": 0.7766666666666666,
+    "ci95": [
+     0.726207930343667,
+     0.8201293717242524
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.8,
+     0.74,
+     0.79
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 7,
+    "close (<0.5 m) but never inside position tolerance": 23,
+    "reached position, then drifted out (overshoot)": 112,
+    "stuck on a wall": 5
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 2,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.49,
+    "ci95": [
+     0.43391603364256914,
+     0.5463368349573855
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.46,
+     0.5,
+     0.51
+    ]
+   },
+   "train": {
+    "success": 0.7666666666666667,
+    "ci95": [
+     0.7156176619060443,
+     0.8109725087618301
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.74,
+     0.79,
+     0.77
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 8,
+    "close (<0.5 m) but never inside position tolerance": 21,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 113,
+    "stuck on a wall": 10
+   }
+  },
+  {
+   "train": {
+    "success": 0.4066666666666667,
+    "ci95": [
+     0.3526007999029206,
+     0.4630926403633234
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.47999998927116394,
+     0.33000001311302185,
+     0.4099999964237213
+    ]
+   },
+   "official": {
+    "success": 0.2733333333333333,
+    "ci95": [
+     0.22600476318273954,
+     0.3263935917495673
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.30000001192092896,
+     0.20999999344348907,
+     0.3100000023841858
+    ]
+   },
+   "couch_moved_over_0.5m": 0.8866666555404663,
+   "median_max_couch_displacement_m": 1.2673485279083252,
+   "mean_final_rot_err_deg_official": 3.1887829303741455,
+   "official_failures": {
+    "far away at time-out": 100,
+    "close (<0.5 m) but never inside position tolerance": 34,
+    "in position, angle never good enough": 1,
+    "stuck on a wall": 83
+   },
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 188
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.08666666666666667,
+    "ci95": [
+     0.05982848995477098,
+     0.12395674551002385
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.09,
+     0.07,
+     0.1
+    ]
+   },
+   "train": {
+    "success": 0.25,
+    "ci95": [
+     0.20436911491211526,
+     0.30195260008675257
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.33,
+     0.2,
+     0.22
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9200000166893005,
+   "official_failures": {
+    "far away at time-out": 132,
+    "close (<0.5 m) but never inside position tolerance": 5,
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 135,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.32,
+    "ci95": [
+     0.26977448682270544,
+     0.37477714797647943
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.32,
+     0.3,
+     0.34
+    ]
+   },
+   "train": {
+    "success": 0.36666666666666664,
+    "ci95": [
+     0.3141405831655016,
+     0.4225643315005612
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.37,
+     0.36,
+     0.37
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9433333277702332,
+   "official_failures": {
+    "far away at time-out": 128,
+    "close (<0.5 m) but never inside position tolerance": 10,
+    "reached position, then drifted out (overshoot)": 1,
+    "stuck on a wall": 65
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.19333333333333333,
+    "ci95": [
+     0.15263659272359453,
+     0.24178471100834997
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.21,
+     0.21,
+     0.16
+    ]
+   },
+   "train": {
+    "success": 0.35,
+    "ci95": [
+     0.2982310964752725,
+     0.4055619325240481
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.35,
+     0.37,
+     0.33
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9566666682561239,
+   "official_failures": {
+    "far away at time-out": 129,
+    "close (<0.5 m) but never inside position tolerance": 8,
+    "in position, angle never good enough": 2,
+    "stuck on a wall": 102,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.2,
+    "ci95": [
+     0.15865617190196185,
+     0.24892988609667954
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.19,
+     0.2,
+     0.21
+    ]
+   },
+   "train": {
+    "success": 0.31666666666666665,
+    "ci95": [
+     0.2666274830211129,
+     0.37134177464472345
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.28,
+     0.35,
+     0.32
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9733333587646484,
+   "official_failures": {
+    "far away at time-out": 157,
+    "in position, angle never good enough": 2,
+    "stuck on a wall": 73,
+    "close (<0.5 m) but never inside position tolerance": 7,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.12333333333333334,
+    "ci95": [
+     0.09081679971281557,
+     0.1653745842188119
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.11,
+     0.11,
+     0.15
+    ]
+   },
+   "train": {
+    "success": 0.2633333333333333,
+    "ci95": [
+     0.21671070808563797,
+     0.3159405154466235
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.27,
+     0.26
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "far away at time-out": 161,
+    "close (<0.5 m) but never inside position tolerance": 3,
+    "reached position, then drifted out (overshoot)": 3,
+    "stuck on a wall": 95,
+    "in position, angle never good enough": 1
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.16333333333333333,
+    "ci95": [
+     0.12580582169498175,
+     0.2093740878368269
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.18,
+     0.15,
+     0.16
+    ]
+   },
+   "train": {
+    "success": 0.27666666666666667,
+    "ci95": [
+     0.22910976871830163,
+     0.3298709633473536
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.31,
+     0.26,
+     0.26
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9933333396911621,
+   "official_failures": {
+    "far away at time-out": 159,
+    "close (<0.5 m) but never inside position tolerance": 3,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 86
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 4,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.10666666666666667,
+    "ci95": [
+     0.07657538053068277,
+     0.14670411773420264
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.12,
+     0.11,
+     0.09
+    ]
+   },
+   "train": {
+    "success": 0.24666666666666667,
+    "ci95": [
+     0.20129303378573715,
+     0.29844630407978223
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.21,
+     0.27
+    ]
+   },
+   "couch_moved_over_0_5m": 0.996666669845581,
+   "official_failures": {
+    "far away at time-out": 177,
+    "stuck on a wall": 87,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "train": {
+    "success": 0.14333333333333334,
+    "ci95": [
+     0.10818417712673664,
+     0.18750146960498146
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.15000000596046448,
+     0.11999999731779099,
+     0.1599999964237213
+    ]
+   },
+   "official": {
+    "success": 0.12333333333333334,
+    "ci95": [
+     0.09081679971281557,
+     0.1653745842188119
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.14000000059604645,
+     0.10999999940395355,
+     0.11999999731779099
+    ]
+   },
+   "couch_moved_over_0.5m": 0.9633333086967468,
+   "median_max_couch_displacement_m": 2.8430533409118652,
+   "mean_final_rot_err_deg_official": 50.89557647705078,
+   "official_failures": {
+    "far away at time-out": 192,
+    "close (<0.5 m) but never inside position tolerance": 8,
+    "stuck on a wall": 63
+   },
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 2,
+   "couch_mass": 20.0,
+   "seconds": 236
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 3,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.02,
+    "ci95": [
+     0.009197506067771085,
+     0.042940186730055147
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.01,
+     0.03,
+     0.02
+    ]
+   },
+   "train": {
+    "success": 0.2833333333333333,
+    "ci95": [
+     0.23533002872803954,
+     0.33681545760431253
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.24,
+     0.37,
+     0.24
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9666666785875956,
+   "official_failures": {
+    "far away at time-out": 128,
+    "stuck on a wall": 164,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 4,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.08333333333333333,
+    "ci95": [
+     0.05708047735632001,
+     0.12012238097512637
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.06,
+     0.13,
+     0.06
+    ]
+   },
+   "train": {
+    "success": 0.19,
+    "ci95": [
+     0.14963418279656143,
+     0.23820474380203466
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.14,
+     0.23,
+     0.2
+    ]
+   },
+   "couch_moved_over_0_5m": 0.9066666563351949,
+   "official_failures": {
+    "far away at time-out": 120,
+    "close (<0.5 m) but never inside position tolerance": 9,
+    "stuck on a wall": 145,
+    "reached position, then drifted out (overshoot)": 1
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 5,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.16,
+    "ci95": [
+     0.12285294152977377,
+     0.20574459086868646
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.16,
+     0.13,
+     0.19
+    ]
+   },
+   "train": {
+    "success": 0.3233333333333333,
+    "ci95": [
+     0.27292452032605247,
+     0.3782094916064807
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.35,
+     0.35,
+     0.27
+    ]
+   },
+   "couch_moved_over_0_5m": 0.950000007947286,
+   "official_failures": {
+    "far away at time-out": 76,
+    "close (<0.5 m) but never inside position tolerance": 5,
+    "stuck on a wall": 171
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 6,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.21333333333333335,
+    "ci95": [
+     0.1707518836854917,
+     0.26316368284654346
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.22,
+     0.25,
+     0.17
+    ]
+   },
+   "train": {
+    "success": 0.3933333333333333,
+    "ci95": [
+     0.33973815664027024,
+     0.44962577509258
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.4,
+     0.38,
+     0.4
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 46,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "stuck on a wall": 186,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 8,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.3,
+    "ci95": [
+     0.2509388173002686,
+     0.35411855469882564
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.26,
+     0.35,
+     0.29
+    ]
+   },
+   "train": {
+    "success": 0.49666666666666665,
+    "ci95": [
+     0.440488541129282,
+     0.5529290817373694
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.52,
+     0.51,
+     0.46
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 40,
+    "close (<0.5 m) but never inside position tolerance": 2,
+    "stuck on a wall": 166,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 10,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.42333333333333334,
+    "ci95": [
+     0.3687375495634228,
+     0.4798677763695633
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.44,
+     0.42,
+     0.41
+    ]
+   },
+   "train": {
+    "success": 0.6333333333333333,
+    "ci95": [
+     0.5774356684994387,
+     0.6858594168344984
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.56,
+     0.64,
+     0.7
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 46,
+    "stuck on a wall": 125,
+    "reached position, then drifted out (overshoot)": 2
+   }
+  },
+  {
+   "controller": "waypoint",
+   "level": 5,
+   "n_agents": 12,
+   "couch_mass": 20.0,
+   "official": {
+    "success": 0.44333333333333336,
+    "ci95": [
+     0.388185929862749,
+     0.4999136588703277
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.41,
+     0.43,
+     0.49
+    ]
+   },
+   "train": {
+    "success": 0.6633333333333333,
+    "ci95": [
+     0.6080909561297259,
+     0.7144455234043472
+    ],
+    "episodes": 300,
+    "per_seed": [
+     0.65,
+     0.62,
+     0.72
+    ]
+   },
+   "couch_moved_over_0_5m": 1.0,
+   "official_failures": {
+    "far away at time-out": 48,
+    "in position, angle never good enough": 1,
+    "reached position, then drifted out (overshoot)": 2,
+    "stuck on a wall": 115,
+    "close (<0.5 m) but never inside position tolerance": 1
+   }
+  }
+ ]
+}

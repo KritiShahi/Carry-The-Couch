@@ -130,6 +130,9 @@ class SharedActorCritic(nn.Module):
         init_log_std: float = -0.5,
         normalize_obs: bool = True,
         min_log_std: float = -5.0,   # exploration floor: std never drops below exp(min_log_std)
+        value_norm: bool = False,    # MAPPO paper Sec 5.1: critic predicts normalized returns
+        obs_dim: int = OBS_FLAT_DIM, # local observation width (20, or 20 + lidar rays in v15)
+        sensing: Optional[Dict] = None,  # env settings the policy needs at evaluation (lidar), stored in the config
     ):
         super().__init__()
         if critic_type not in ("mappo", "ippo"):
@@ -144,20 +147,32 @@ class SharedActorCritic(nn.Module):
             init_log_std=init_log_std, normalize_obs=normalize_obs, min_log_std=min_log_std,
         )
         self.min_log_std = min_log_std
+        # Value normalization (MAPPO paper, Sec 5.1). The key is added to config only when on, so checkpoints from
+        # earlier runs (which have no such key) still load and warm-start unchanged.
+        self.value_norm = value_norm
+        if value_norm:
+            self.config["value_norm"] = True
+            self.ret_rms = RunningMeanStd((1,))
+        # Same rule for v15 keys: only added when used, so v1-v14 checkpoints load unchanged.
+        if obs_dim != OBS_FLAT_DIM:
+            self.config["obs_dim"] = obs_dim
+        if sensing:
+            self.config["sensing"] = dict(sensing)
+        self.obs_dim = obs_dim
 
         # Observation normalizers (updated only during rollout collection; frozen at eval)
-        self.obs_rms = RunningMeanStd((OBS_FLAT_DIM,))
+        self.obs_rms = RunningMeanStd((obs_dim,))
         self.peer_rms = RunningMeanStd((PEER_FEAT_DIM,))
 
         # --- Actor ---
         self.actor_peers = DeepSetEncoder(PEER_FEAT_DIM, phi_dim, peer_embed_dim)
-        self.actor_trunk = mlp(OBS_FLAT_DIM + peer_embed_dim, hidden, hidden, layernorm=True)
+        self.actor_trunk = mlp(obs_dim + peer_embed_dim, hidden, hidden, layernorm=True)
         self.actor_mean = layer_init(nn.Linear(hidden, ACTION_DIM), gain=0.01)
         self.actor_log_std = nn.Parameter(torch.full((ACTION_DIM,), init_log_std))
 
         # --- Critic ---
         self.critic_peers = DeepSetEncoder(PEER_FEAT_DIM, phi_dim, peer_embed_dim)
-        critic_in = OBS_FLAT_DIM + peer_embed_dim
+        critic_in = obs_dim + peer_embed_dim
         if critic_type == "mappo":
             self.global_rms = RunningMeanStd((global_dim,))
             self.agent_rms = RunningMeanStd((agent_state_dim,))
@@ -199,6 +214,18 @@ class SharedActorCritic(nn.Module):
 
     # ---------------- critic ----------------
     def value(self, batch: Dict[str, torch.Tensor]) -> torch.Tensor:
+        """Value in return units (de-normalized when value_norm is on); used for GAE and bootstrapping."""
+        v = self.value_raw(batch)
+        return self.denormalize_value(v) if self.value_norm else v
+
+    def normalize_value(self, x: torch.Tensor) -> torch.Tensor:
+        return (x - self.ret_rms.mean) / torch.sqrt(self.ret_rms.var + 1e-8)
+
+    def denormalize_value(self, x: torch.Tensor) -> torch.Tensor:
+        return x * torch.sqrt(self.ret_rms.var + 1e-8) + self.ret_rms.mean
+
+    def value_raw(self, batch: Dict[str, torch.Tensor]) -> torch.Tensor:
+        """Critic head output (normalized units when value_norm is on)."""
         obs, peers = self._local_inputs(batch)
         parts = [obs, self.critic_peers(peers, batch["peer_mask"])]
         if self.critic_type == "mappo":
@@ -216,7 +243,8 @@ class SharedActorCritic(nn.Module):
 
     def evaluate_actions(self, batch: Dict[str, torch.Tensor], actions: torch.Tensor):
         dist = self.distribution(batch)
-        return dist.log_prob(actions).sum(-1), dist.entropy().sum(-1), self.value(batch)
+        # Raw critic output: normalized units when value_norm is on (MAPPO.update normalizes its targets to match)
+        return dist.log_prob(actions).sum(-1), dist.entropy().sum(-1), self.value_raw(batch)
 
     def actor_parameters_sha256(self) -> str:
         """Hash of all policy (actor) weights; identical for every creature by construction."""

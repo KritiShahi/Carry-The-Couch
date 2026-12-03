@@ -31,7 +31,13 @@ This project asks: **can one shared policy, with no identities, no indices and n
 - **Body design:** evidence of how the best agent body under the budget shifts as teams get larger.
 - **Baselines:** comparison against simple baselines and against a central planner with full information, which serves as the upper reference.
 
-**Where things stand (Milestone 2):** v12 solves L1 (open floor) at 79.6% (training tolerances) and 50.0% (official). On L2 (wall) it reaches 63.1% and 20.1%. Trained with 2 agents, it still works with 3–12 agents. Next come making the couch too heavy for one agent, training with 2–4 agents, tighter precision, and levels L3–L5.
+**Where things stand (v16, Milestone 3):** one policy trained with 2 agents on all five layouts (open floor, wall, corridor, gate, L-corner), with walls that now hold. At official tolerances with 2 agents it reaches L1 96%, L2 26%, L3 97%, L4 87% and L5 98%.
+- **Team sizes:** the same weights, unchanged, carry a 20 kg couch with teams of 3–12 at 94–100% on L1 and L3–L5. On L2, success rises with team size to 84% at 12 agents.
+- **Baselines:** v16 beats random actions, an ID-based heuristic, a scripted planner with full state, and the planner with hand-placed waypoints in every layout and team size.
+- **Roles:** agents don't keep fixed roles. They act as interchangeable pushers that swap in and out about 8 times per 10 s.
+- **Not done yet:** odd-shaped loads, the body-design search and the private-noise ablation.
+
+**3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
 
 _Update this section, and the Overview and Problem statement if needed, whenever the project's direction changes._
 
@@ -53,10 +59,16 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `src/body/`, `src/budget/` | Agent body design and budget validation |
 | `configs/` | Training configs (see below) |
 | `scripts/` | Evaluation, comparison, team-size test and plotting scripts |
+| `scripts/baseline_matrix.py`, `scripts/eval_grid.py` | Every layout × team size for a policy and the baselines |
+| `scripts/demo3d/` | 3D replay page: zero-shot cells, episode recording, page build |
+| `scripts/role_analysis/` | Role labels and role persistence for v16 |
 | `tests/` | Unit and integration tests |
 | `artifacts/` | 900-episode test results (v10, v12), team-size test, and figures (`artifacts/figures/`) |
-| `runs/` | Training logs (`metrics.csv`, `eval.csv`) for v10, v11 and v12 |
-| `checkpoints/` | Trained policies for v10 and v12 (3 seeds each, `latest.pt`) |
+| `artifacts/zeroshot_v16/` | v16 and baselines on L1–L5 × 2–12 agents, 20 kg couch (`summary_with_baselines.json`, `baselines_comparison.md`) |
+| `artifacts/role_v16/` | Role shares and role persistence per layout and team size |
+| `artifacts/demo3d/` | 3D replay page (`web/` for hosting, `carry_the_couch_v16_demo.html` works offline) and recorded episodes |
+| `runs/` | Training logs (`metrics.csv`, `eval.csv`) for v10, v11, v12, v13 and v16 |
+| `checkpoints/` | Trained policies for v10, v12, v13 and v16 (3 seeds each, `latest.pt`); v13 is the starting point for v16 |
 
 ## Main runs
 
@@ -64,13 +76,19 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 |---|---|---|
 | v10 | `configs/mappo_l1l2.json` | L1 (open floor), 2 agents |
 | v12 | `configs/mappo_l2_from_v10.json` | Warm start from v10, trains L2 (wall) while practising L1 |
+| v13 | `configs/mappo_l1_v13.json` | L1 with steering to the goal angle, 2 agents |
+| v16 | `configs/mappo_mix_v16.json` | Warm start from v13, adds L3, L4, L2 and L5 one at a time with solid walls; 2 agents |
 
 Train 3 seeds in parallel:
 
 ```bash
 scripts/run_seeds_parallel.sh configs/mappo_l1l2.json 0 1 2          # v10
 scripts/run_seeds_parallel.sh configs/mappo_l2_from_v10.json 0 1 2   # v12 (needs the v10 checkpoints)
+scripts/run_seeds_parallel.sh configs/mappo_l1_v13.json 0 1 2        # v13
+scripts/run_seeds_parallel.sh configs/mappo_mix_v16.json 0 1 2       # v16 (needs the v13 checkpoints)
 ```
+
+The v13 checkpoints are included (`checkpoints/mappo_l1_v13_s0` to `_s2`), so v16 can be retrained straight away. v13 itself trains from scratch.
 
 ## Evaluation
 
@@ -86,7 +104,28 @@ All methods are scored on the same 900 test episodes: test seeds 777–779, 300 
 .venv/bin/python scripts/plot_results.py                                       # figures
 ```
 
-## Results (v12, success rate, training / official tolerances)
+### v16 across layouts and team sizes
+
+Each cell uses 300 test episodes: test seeds 777–779, 100 episodes each, one v16 checkpoint per seed. The couch is 20 kg and walls are solid. L2 and L5 get 1,000 steps for their longer routes.
+
+```bash
+.venv/bin/python scripts/demo3d/eval_cell.py 4 8        # one cell: v16 on L4 with 8 agents
+.venv/bin/python scripts/role_analysis/role_persistence.py 4   # roles on L4, all team sizes
+```
+
+## Results (v16, official success, 300 episodes per cell)
+
+| Layout | N=2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 |
+|---|---|---|---|---|---|---|---|---|
+| L1 open floor | 96% | 98% | 99% | 100% | 100% | 100% | 100% | 99% |
+| L2 wall | 26% | 41% | 49% | 60% | 67% | 74% | 80% | 84% |
+| L3 corridor | 97% | 99% | 98% | 98% | 96% | 98% | 99% | 98% |
+| L4 gate | 87% | 95% | 94% | 96% | 97% | 98% | 98% | 98% |
+| L5 L-corner | 98% | 96% | 98% | 97% | 99% | 99% | 99% | 100% |
+
+Trained with 2 agents only; the larger teams use the same weights. Best baseline in each layout, over all team sizes: the scripted planner reaches 52% on L1, 89% on L3, 55% on L4 and 58% on L5; the planner with waypoints reaches 56% on L2. Random actions score 0% everywhere. Full table: `artifacts/zeroshot_v16/baselines_comparison.md`.
+
+## Earlier results (v12, success rate, training / official tolerances)
 
 | Method | L1 | L2 |
 |---|---|---|

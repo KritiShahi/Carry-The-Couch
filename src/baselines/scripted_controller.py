@@ -27,7 +27,12 @@ def _rot(v: torch.Tensor, ang: torch.Tensor) -> torch.Tensor:
 
 
 class ScriptedPrivilegedController:
-    def __init__(self, k_torque: float = 1.5, near_dist: float = 0.25, standoff: float = 0.35):
+    def __init__(self, k_torque: float = 1.5, near_dist: float = 0.25, standoff: float = 0.35,
+                 min_push_strength: float = 0.2, min_rot_strength: float = 0.15):
+        # min_*_strength: lowest fraction of full push force. Defaults are the original values. On a heavy couch the
+        # floor friction (0.35 * mass) exceeds a weak push, so raise them (e.g. 0.8) or the couch never moves.
+        self.min_push_strength = min_push_strength
+        self.min_rot_strength = min_rot_strength
         self.k_torque = k_torque
         self.near_dist = near_dist
         self.standoff = standoff
@@ -90,7 +95,7 @@ class ScriptedPrivilegedController:
             push_dir_c = -n_c
             # torque of this push about the couch centre (z of r x F, couch frame)
             tau = slot_c[:, 0] * push_dir_c[:, 1] - slot_c[:, 1] * push_dir_c[:, 0]
-            strength = (1.0 + torch.tanh(torque_des * tau)).clamp(0.2, 1.0)
+            strength = (1.0 + torch.tanh(torque_des * tau)).clamp(self.min_push_strength, 1.0)
 
             # ----- rotate-mode slot (opposed couple) -----
             grp = 1.0 if i % 2 == 0 else -1.0
@@ -101,7 +106,7 @@ class ScriptedPrivilegedController:
             xr = -sgn * 0.75 * a_half
             rot_slot_c = torch.stack([grp * xr, grp * (b_half + r_agent) * torch.ones_like(sgn)], -1)
             rot_dir_c = torch.stack([torch.zeros_like(sgn), -grp * torch.ones_like(sgn)], -1)
-            rot_strength = torch.clamp(abs(rot_err) * 3.0, 0.15, 1.0)
+            rot_strength = torch.clamp(abs(rot_err) * 3.0, self.min_rot_strength, 1.0)
 
             rm = self.rotate_mode.unsqueeze(-1)
             slot_c_all = torch.where(rm, rot_slot_c, slot_c)

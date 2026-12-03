@@ -1,0 +1,40 @@
+{
+  "train": {
+    "success": 0.4666666666666667,
+    "ci95": [
+      0.41099010312059053,
+      0.5231861255459253
+    ],
+    "episodes": 300,
+    "per_seed": [
+      0.5199999809265137,
+      0.4399999976158142,
+      0.4399999976158142
+    ]
+  },
+  "official": {
+    "success": 0.0,
+    "ci95": [
+      0.0,
+      0.012643429997735661
+    ],
+    "episodes": 300,
+    "per_seed": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "couch_moved_over_0.5m": 0.9300000071525574,
+  "median_max_couch_displacement_m": 4.2140021324157715,
+  "mean_final_rot_err_deg_official": 24.291696548461914,
+  "official_failures": {
+    "far away at time-out": 21,
+    "stuck on a wall": 279
+  },
+  "controller": "planner",
+  "level": 5,
+  "n_agents": 2,
+  "couch_mass": 20.0,
+  "seconds": 242
+}

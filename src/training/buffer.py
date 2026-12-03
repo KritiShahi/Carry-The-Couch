@@ -42,15 +42,14 @@ class RolloutBuffer:
     """Stores one rollout for ONE env group (fixed team size N)."""
 
     def __init__(self, T: int, B: int, N: int, with_global: bool, device="cpu"):
-        from .state import GLOBAL_DIM, AGENT_STATE_DIM
-        from ..models.shared_policy import OBS_FLAT_DIM, PEER_FEAT_DIM, ACTION_DIM
+        from .state import AGENT_STATE_DIM
+        from ..models.shared_policy import PEER_FEAT_DIM, ACTION_DIM
 
         K = N - 1
         z = lambda *s, dtype=torch.float32: torch.zeros(*s, dtype=dtype, device=device)
         self.T, self.B, self.N, self.K = T, B, N, K
         self.with_global = with_global
         self.data: Dict[str, torch.Tensor] = {
-            "obs_flat": z(T, B, N, OBS_FLAT_DIM),
             "peer_feats": z(T, B, N, K, PEER_FEAT_DIM),
             "peer_mask": z(T, B, N, K, dtype=torch.bool),
             "actions": z(T, B, N, ACTION_DIM),
@@ -62,7 +61,6 @@ class RolloutBuffer:
             "truncated": z(T, B, dtype=torch.bool),
         }
         if with_global:
-            self.data["global_flat"] = z(T, B, N, GLOBAL_DIM)
             self.data["agent_set"] = z(T, B, N, N, AGENT_STATE_DIM)
             self.data["agent_mask"] = z(T, B, N, N, dtype=torch.bool)
         self.advantages = None
@@ -70,6 +68,8 @@ class RolloutBuffer:
 
     def insert(self, t: int, **kwargs: torch.Tensor) -> None:
         for k, v in kwargs.items():
+            if k not in self.data:   # obs_flat / global_flat: width depends on the lidar settings, so allocate lazily
+                self.data[k] = torch.zeros(self.T, *v.shape, dtype=v.dtype, device=v.device)
             self.data[k][t] = v
 
     def compute_returns(self, last_values: torch.Tensor, gamma: float, lam: float) -> None:

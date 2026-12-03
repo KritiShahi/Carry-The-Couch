@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry the Couch Together · v16 team-size demo</title>
+<style>
+/* Dark keynote-stage look. Dashboard on the left (controls, headline, chart, table), square 3D stage on the right.
+   All sizes are in rem and the root size grows with the screen, so text stays readable without zooming. */
+:root {
+  color-scheme: dark;
+  --bg: #05070a;
+  --panel: #10151c;
+  --panel-2: #161d27;
+  --line: #263142;
+  --text-primary: #eef2f6;
+  --text-secondary: #9aa6b4;
+  --text-muted: #7a8596;
+  --accent: #35e0c1;          /* stage accent: robot light rings, focus */
+  --accent-dim: #1b6f62;
+  --couch: #c9824f;
+  --good: #3fcf6e;
+  --bad: #ef6b5b;
+  /* chart series, validated (dark, surface #10151c): blue, orange, aqua, yellow */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+}
+html { font-size: clamp(17px, 1.9445vw, 38px); }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--text-primary); overflow-x: clip;
+  font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; padding: .7rem 1.25rem;
+  border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #0b1016, #05070a); }
+header h1 { margin: 0; font-size: 1.25rem; font-weight: 650; }
+header h1 span { color: var(--accent); }
+header p { margin: 0; color: var(--text-secondary); font-size: .95rem; }
+
+/* page grid: dashboard | square stage */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 1rem; padding: 1rem 1.25rem; align-items: stretch; }
+/* left part: controls, then the all-layouts table, then the graph */
+.dash { display: flex; flex-direction: column; gap: 1rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; padding: .85rem 1rem; }
+.card.grow { display: flex; flex-direction: column; }
+h2 { margin: 0 0 .45rem; font-size: .85rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--text-muted); }
+.stagecol { display: flex; flex-direction: column; gap: .6rem; }
+.stage { position: relative; width: 100%; height: max(14rem, calc(100vh - 13rem)); overflow: hidden; border-radius: .9rem;
+  border: 1px solid var(--line); background: #05070a; }
+#canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-secondary); }
+
+/* controls */
+.seg { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .8rem; }
+.seg button { flex: 1 0 auto; min-width: 2.4rem; min-height: 2.3rem; padding: .35rem .5rem; border-radius: .5rem;
+  border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: .95rem; }
+.seg button:hover { border-color: var(--accent-dim); }
+.seg button:focus-visible, .play:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #04211c; border-color: var(--accent); font-weight: 650; }
+.seg button:disabled { opacity: .35; cursor: not-allowed; }
+.seg.layouts button { flex: 1 0 calc(33% - .3rem); text-align: left; line-height: 1.25; }
+#nSeg { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#nSeg button { min-width: 0; padding: .35rem .1rem; }
+.seg.layouts button small { display: block; font-size: .85rem; opacity: .75; }
+.row { display: flex; align-items: center; gap: .5rem; margin-bottom: .55rem; }
+.row label { color: var(--text-secondary); font-size: .92rem; min-width: 3.2rem; }
+.row input[type=range] { flex: 1; accent-color: var(--accent); }
+.row input[type=checkbox] { accent-color: var(--accent); }
+.play { width: 2.6rem; height: 2.3rem; border-radius: .5rem; border: 1px solid var(--accent); background: transparent;
+  color: var(--accent); cursor: pointer; font-size: 1rem; }
+.val { font-variant-numeric: tabular-nums; color: var(--text-secondary); font-size: .92rem; min-width: 2.6rem; text-align: right; }
+
+/* readouts under the stage */
+.hud { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.7fr); gap: .5rem; }
+.hud > div { background: var(--panel); border: 1px solid var(--line); border-radius: .65rem; padding: .45rem .7rem; }
+.hud .k { font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+.hud .v { font-size: 1.15rem; font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud .status .v { font-size: .98rem; white-space: normal; }
+.ok { color: var(--good); } .no { color: var(--bad); }
+.legend3d { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .92rem; color: var(--text-secondary); }
+.legend3d div { display: flex; align-items: center; gap: .4rem; }
+.sw { width: .75rem; height: .75rem; border-radius: 50%; display: inline-block; }
+
+/* results */
+/* summary box above the 3D view: headline number left, details right */
+.tile { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; align-items: center; }
+.tile .hl { flex: 1 1 11rem; max-width: 16rem; }
+.tile .kv { flex: 1 1 19rem; }
+.tile .big { font-size: clamp(2.2rem, 3vw, 3.3rem); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.tile .sub { color: var(--text-secondary); font-size: .95rem; }
+.tile .kv { display: grid; grid-template-columns: 1fr auto; gap: .15rem .7rem; font-size: .98rem; }
+.tile .kv span:nth-child(odd) { color: var(--text-secondary); }
+.tile .kv span:nth-child(even) { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .92rem; color: var(--text-secondary); margin-bottom: .3rem; }
+.chart-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.chart-legend i { width: 1rem; height: 2px; display: inline-block; border-radius: 1px; }
+.fig { position: relative; height: clamp(10rem, 24vh, 14rem); }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+svg text { font-family: inherit; }
+.tip { position: absolute; pointer-events: none; background: #0b0f14; border: 1px solid var(--line); border-radius: .5rem;
+  padding: .45rem .6rem; font-size: .92rem; white-space: nowrap; display: none; z-index: 5; box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.tip b { font-weight: 650; }
+.tip .r { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.tip .r i { width: .5rem; height: .5rem; border-radius: 50%; display: inline-block; margin-right: .4rem; }
+table.grid { width: 100%; border-collapse: collapse; font-size: .98rem; font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { padding: .28rem .2rem; text-align: center; border-bottom: 1px solid var(--line); }
+table.grid th { color: var(--text-muted); font-weight: 650; font-size: .85rem; }
+table.grid td.l { text-align: left; color: var(--text-secondary); white-space: nowrap; }
+table.grid td.cell { cursor: pointer; border-radius: .25rem; }
+table.grid td.cell:hover { background: #1d2733; }
+table.grid td.sel { outline: 2px solid var(--accent); outline-offset: -2px; color: var(--text-primary); font-weight: 650; }
+.note { color: var(--text-secondary); font-size: .95rem; }
+.note p { margin: 0; }
+.toggle-link { background: none; border: none; color: var(--accent); cursor: pointer; padding: .2rem 0; font-size: .92rem; }
+footer.about { padding: 0 1.25rem 1.5rem; }
+footer.about .note { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem 1.4rem; }
+
+/* tablet: stage first and centred, dashboard below */
+@media (max-width: 1100px) {
+  .main { --sq: min(calc(100vw - 2.5rem), 72vh); grid-template-columns: minmax(0, 1fr); }
+  .stagecol { order: -1; width: var(--sq); justify-self: center; }
+  .stage { height: auto; aspect-ratio: 1 / 1; }
+}
+/* phone: one column */
+@media (max-width: 720px) {
+  .main { padding: .75rem; }
+  .seg.layouts button { flex-basis: calc(50% - .3rem); }
+  .tile { grid-template-columns: minmax(0, 1fr); }
+  .tile .hl { max-width: none; }
+  .hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hud .status { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Carry the Couch <span>Together</span></h1>
+  <p>One shared policy (v16), trained with 2 robots, deployed unchanged on teams of 2–12 · every robot runs identical weights on local sensing only</p>
+</header>
+<div class="main">
+  <div class="dash">
+      <section class="card controls" role="group" aria-label="Demo controls">
+        <h2>Layout</h2>
+        <div class="seg layouts" id="layoutSeg"></div>
+        <h2>Team size N</h2>
+        <div class="seg" id="nSeg"></div>
+        <h2>Episode</h2>
+        <div class="seg" id="epSeg">
+          <button data-ep="success" aria-pressed="true">Typical success</button>
+          <button data-ep="failure" aria-pressed="false">Typical failure</button>
+        </div>
+        <div class="row">
+          <button class="play" id="playBtn" aria-label="Play or pause">❚❚</button>
+          <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Timeline">
+          <span class="val" id="tLabel">0.0 s</span>
+        </div>
+        <div class="row">
+          <label for="speed">Speed</label>
+          <input type="range" id="speed" min="0" max="5" step="1" value="2">
+          <span class="val" id="speedLabel">2×</span>
+        </div>
+        <div class="row">
+          <label>Camera</label>
+          <div class="seg" id="camSeg" style="margin:0;flex:1">
+            <button data-cam="angled" aria-pressed="true">Angled</button>
+            <button data-cam="top" aria-pressed="false">Top</button>
+            <button data-cam="follow" aria-pressed="false">Follow</button>
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:0;gap:1.2rem">
+          <label><input type="checkbox" id="loop" checked> Loop</label>
+          <label><input type="checkbox" id="trail" checked> Trail</label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>v16 official success, all layouts (%)</h2>
+        <table class="grid" id="overview" aria-label="v16 official success by layout and team size"></table>
+        <p class="note" style="margin-top:.45rem">L1 open floor · L2 wall · L3 corridor · L4 gate · L5 L-corner. Click a cell to load that replay.</p>
+      </section>
+      <section class="card grow">
+        <h2 id="chartTitle">Official success vs team size</h2>
+        <div class="chart-legend" id="chartLegend"></div>
+        <div class="fig" id="chartWrap">
+          <svg id="chart" role="img"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+        <div><button class="toggle-link" id="tableToggle">Show as table</button>
+          <div id="chartTable" hidden></div></div>
+      </section>
+  </div>
+
+  <div class="stagecol">
+      <section class="card">
+        <h2 id="cellTitle">Results</h2>
+        <div class="tile" id="headline"></div>
+      </section>
+    <div class="stage" id="stage">
+      <canvas id="canvas" aria-label="3D replay of robots carrying a couch"></canvas>
+      <div id="loading">Loading 3D scene…</div>
+    </div>
+    <div class="hud" aria-live="polite">
+      <div><div class="k">Time</div><div class="v" id="hudT">0.0 s</div></div>
+      <div><div class="k">To goal</div><div class="v" id="hudD">–</div></div>
+      <div><div class="k">Angle error</div><div class="v" id="hudA">–</div></div>
+      <div class="status"><div class="k">Status</div><div class="v" id="hudS">–</div></div>
+    </div>
+    <div class="legend3d" aria-hidden="true">
+      <div><span class="sw" style="background:var(--accent)"></span>Robot (identical copies)</div>
+      <div><span class="sw" style="background:#ffb547"></span>Robot touching the couch</div>
+      <div><span class="sw" style="background:var(--couch)"></span>Couch, 1.2 × 0.6 m, 20 kg</div>
+      <div><span class="sw" style="background:#3fcf6e;opacity:.6"></span>Goal pose (±0.2 m, ±8.6°)</div>
+    </div>
+  </div>
+</div>
+<footer class="about">
+  <h2>About this demo</h2>
+  <div class="note" id="about"></div>
+</footer>
+
+<script type="application/json" id="demo-data">/*__DATA__*/</script>
+<script type="text/plain" id="three-src">/*__THREE__*/</script>
+<script type="text/plain" id="orbit-src">/*__ORBIT__*/</script>
+
+<script type="module">
+// ---------------------------------------------------------------- data
+const DATA = JSON.parse(document.getElementById('demo-data').textContent);
+const SIZES = DATA.sizes;                       // [2,3,4,5,6,8,10,12]
+const LAYOUTS = DATA.layouts;                   // [{level,name,short}]
+const R = DATA.results;                         // R[ctrl][level][n] = {off, lo, hi, train, per_seed}
+const CTRLS = [
+  { key: 'v16', name: 'v16 (MAPPO, trained N=2)', color: 'var(--series-1)', hex: '#338ced' },
+  { key: 'planner', name: 'Scripted planner (full state)', color: 'var(--series-2)', hex: '#e76624' },
+  { key: 'waypoint', name: 'Planner + waypoints', color: 'var(--series-3)', hex: '#00a888' },
+  { key: 'heuristic', name: 'Heuristic (uses robot IDs)', color: 'var(--series-4)', hex: '#d28e05' },
+];
+const state = { level: 4, n: 6, ep: 'success', cam: 'angled', playing: true, speed: 2, t: 0, loop: true, trail: true };
+const SPEEDS = [0.5, 1, 2, 3, 4, 6];
+const DT = DATA.frame_dt;                       // seconds per stored frame
+const pct = v => (v == null ? '–' : `${Math.round(v * 100)}%`);
+
+// ---------------------------------------------------------------- three.js from the embedded copies
+const threeURL = URL.createObjectURL(new Blob([document.getElementById('three-src').textContent], { type: 'text/javascript' }));
+const THREE = await import(threeURL);
+const orbitSrc = document.getElementById('orbit-src').textContent.replace(/from\s*['"]three['"]/g, `from '${threeURL}'`);
+const { OrbitControls } = await import(URL.createObjectURL(new Blob([orbitSrc], { type: 'text/javascript' })));
+document.getElementById('loading').remove();
+
+// sim (x, y, heading) -> three (x, 0, -y), rotation.y = heading
+const toV = (x, y, h = 0) => new THREE.Vector3(x, h, -y);
+
+const canvas = document.getElementById('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#05070a');
+scene.fog = new THREE.Fog('#05070a', 11, 26);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 100);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.minDistance = 2.5;
+controls.maxDistance = 18;
+
+// lights: cool key from above, warm rim, soft fill
+scene.add(new THREE.HemisphereLight('#9fc3ff', '#0a0c10', 0.55));
+const key = new THREE.DirectionalLight('#ffffff', 1.6);
+key.position.set(3.5, 9, 4);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 25 });
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight('#ffb37a', 0.45);
+rim.position.set(-6, 4, -5);
+scene.add(rim);
+
+// ---------------------------------------------------------------- stage: floor, grid, arena edge
+const stageFloor = new THREE.Mesh(new THREE.CircleGeometry(30, 64),
+  new THREE.MeshStandardMaterial({ color: '#07090d', roughness: 0.95, metalness: 0.1 }));
+stageFloor.rotation.x = -Math.PI / 2;
+stageFloor.position.y = -0.002;
+stageFloor.receiveShadow = true;
+scene.add(stageFloor);
+
+const arenaGroup = new THREE.Group();
+scene.add(arenaGroup);
+function glowLine(points, color, opacity = 1) {
+  const g = new THREE.BufferGeometry().setFromPoints(points);
+  return new THREE.Line(g, new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity }));
+}
+function buildArena(geom) {
+  arenaGroup.clear();
+  const [W, L] = geom.arena, hx = W / 2, hy = L / 2;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, L),
+    new THREE.MeshStandardMaterial({ color: '#0d1219', roughness: 0.6, metalness: 0.25 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  arenaGroup.add(floor);
+  const grid = new THREE.GridHelper(W, W * 2, '#1f6f63', '#15303a');
+  grid.position.y = 0.002;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.55;
+  arenaGroup.add(grid);
+  // glowing arena boundary + low rails
+  const edge = [toV(-hx, -hy, 0.01), toV(hx, -hy, 0.01), toV(hx, hy, 0.01), toV(-hx, hy, 0.01), toV(-hx, -hy, 0.01)];
+  arenaGroup.add(glowLine(edge, '#35e0c1'));
+  const railMat = new THREE.MeshStandardMaterial({ color: '#0f1a22', emissive: '#35e0c1', emissiveIntensity: 0.25,
+    transparent: true, opacity: 0.35 });
+  for (const [x, y, sx, sy] of [[0, hy, W, 0.04], [0, -hy, W, 0.04], [hx, 0, 0.04, L], [-hx, 0, 0.04, L]]) {
+    const r = new THREE.Mesh(new THREE.BoxGeometry(sx, 0.12, sy), railMat);
+    r.position.copy(toV(x, y, 0.06));
+    arenaGroup.add(r);
+  }
+  // walls: dark glass blocks with lit edges
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#1a2430', roughness: 0.35, metalness: 0.4,
+    emissive: '#0b2a33', emissiveIntensity: 0.6 });
+  for (const [cx, cy, wx, wy] of geom.walls) {
+    const h = 0.55;
+    const box = new THREE.BoxGeometry(2 * wx, h, 2 * wy);
+    const m = new THREE.Mesh(box, wallMat);
+    m.position.copy(toV(cx, cy, h / 2));
+    m.castShadow = m.receiveShadow = true;
+    arenaGroup.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(box), new THREE.LineBasicMaterial({ color: '#4fd8ff' }));
+    e.position.copy(m.position);
+    arenaGroup.add(e);
+  }
+}
+
+// ---------------------------------------------------------------- couch (sofa) and goal ghost
+function makeSofa(len, wid, mat) {
+  const g = new THREE.Group();
+  const seatH = 0.2, armW = 0.1, backD = 0.14;
+  const add = (sx, sy, sz, x, y, z, m = mat) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m);
+    mesh.position.set(x, y, z);
+    mesh.castShadow = mesh.receiveShadow = true;
+    g.add(mesh);
+    return mesh;
+  };
+  add(len, 0.06, wid, 0, 0.05, 0, new THREE.MeshStandardMaterial({ color: '#2a2320', roughness: 0.8 }));  // plinth
+  add(len - 2 * armW, seatH - 0.08, wid - backD, 0, 0.14, -backD / 2);                                    // seat
+  add(len, 0.36, backD, 0, 0.26, wid / 2 - backD / 2);                                                    // backrest (local +z)
+  add(armW, 0.28, wid, -len / 2 + armW / 2, 0.22, 0);                                                     // arms
+  add(armW, 0.28, wid, len / 2 - armW / 2, 0.22, 0);
+  // cushions seam
+  const seam = new THREE.MeshStandardMaterial({ color: '#8f5532', roughness: 0.9 });
+  add(0.012, 0.005, wid - backD - 0.04, 0, 0.205, -backD / 2, seam);
+  return g;
+}
+const couchMat = new THREE.MeshStandardMaterial({ color: '#c9824f', roughness: 0.78, metalness: 0.02 });
+let couch, goalGhost, goalRing;
+function buildCouch(geom) {
+  if (couch) scene.remove(couch);
+  if (goalGhost) scene.remove(goalGhost);
+  if (goalRing) scene.remove(goalRing);
+  const [len, wid] = geom.couch;
+  couch = makeSofa(len, wid, couchMat);
+  scene.add(couch);
+  const ghostMat = new THREE.MeshBasicMaterial({ color: '#3fcf6e', transparent: true, opacity: 0.16, depthWrite: false });
+  goalGhost = makeSofa(len, wid, ghostMat);
+  goalGhost.traverse(o => { o.castShadow = false; o.receiveShadow = false; });
+  const outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(len, 0.01, wid)),
+    new THREE.LineBasicMaterial({ color: '#3fcf6e' }));
+  outline.position.y = 0.01;
+  goalGhost.add(outline);
+  scene.add(goalGhost);
+  goalRing = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.2, 48),
+    new THREE.MeshBasicMaterial({ color: '#3fcf6e', transparent: true, opacity: 0.8, side: THREE.DoubleSide }));
+  goalRing.rotation.x = -Math.PI / 2;
+  scene.add(goalRing);
+}
+
+// ---------------------------------------------------------------- robots
+const robotShell = new THREE.MeshStandardMaterial({ color: '#d9dee5', roughness: 0.35, metalness: 0.55 });
+const robotDark = new THREE.MeshStandardMaterial({ color: '#1b2129', roughness: 0.5, metalness: 0.6 });
+function makeRobot(r) {
+  const g = new THREE.Group();
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r, 0.07, 40), robotDark);
+  skirt.position.y = 0.05;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.9, r * 0.97, 0.1, 40), robotShell);
+  body.position.y = 0.135;
+  const ringMat = new THREE.MeshStandardMaterial({ color: '#35e0c1', emissive: '#35e0c1', emissiveIntensity: 1.6 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r * 0.93, 0.012, 10, 48), ringMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.088;
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(r * 0.42, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), robotDark);
+  dome.position.y = 0.185;
+  const eyeMat = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#bff7ff', emissiveIntensity: 1.4 });
+  const eye = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.025, r * 0.55), eyeMat);   // heading bar (local +x)
+  eye.position.set(r * 0.78, 0.15, 0);
+  for (const m of [skirt, body, dome]) { m.castShadow = true; m.receiveShadow = true; }
+  g.add(skirt, body, ring, dome, eye);
+  g.userData.ringMat = ringMat;
+  return g;
+}
+let robots = [];
+function buildRobots(n, r) {
+  robots.forEach(b => scene.remove(b));
+  robots = Array.from({ length: n }, () => { const b = makeRobot(r); scene.add(b); return b; });
+}
+
+// trail of the couch centre
+let trailLine = null;
+function buildTrail(frames) {
+  if (trailLine) scene.remove(trailLine);
+  const pts = frames.map(f => toV(f[0], f[1], 0.012));
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  trailLine = new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#ffb547', transparent: true, opacity: 0.75 }));
+  g.setDrawRange(0, 1);
+  scene.add(trailLine);
+}
+
+// ---------------------------------------------------------------- episode playback
+let ep = null, geom = null, headings = null;
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+function computeHeadings(frames, n) {
+  // robots in the simulator are discs; show each robot facing its direction of travel (smoothed)
+  const H = frames.map(() => new Float32Array(n));
+  for (let k = 0; k < n; k++) {
+    let h = null;
+    for (let i = 0; i < frames.length; i++) {
+      const a = frames[Math.max(0, i - 1)], b = frames[Math.min(frames.length - 1, i + 1)];
+      const dx = b[3 + 3 * k] - a[3 + 3 * k], dy = b[4 + 3 * k] - a[4 + 3 * k];
+      if (Math.hypot(dx, dy) > 0.006) {
+        const target = Math.atan2(dy, dx);
+        h = h == null ? target : h + 0.35 * wrap(target - h);
+      }
+      H[i][k] = h ?? 0;
+    }
+    const first = H.findIndex(row => row[k] !== 0);
+    if (first > 0) for (let i = 0; i < first; i++) H[i][k] = H[first][k];
+  }
+  return H;
+}
+
+function loadEpisode() {
+  const L = DATA.episodes[state.level];
+  geom = L.geometry;
+  const cell = L.sizes[state.n];
+  const failBtn = document.querySelector('#epSeg [data-ep="failure"]');
+  failBtn.disabled = !cell.failure;
+  failBtn.title = cell.failure ? '' : 'No failures in the 100 recorded episodes';
+  if (state.ep === 'failure' && !cell.failure) state.ep = 'success';
+  if (state.ep === 'success' && !cell.success) state.ep = 'failure';
+  document.querySelectorAll('#epSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ep === state.ep)));
+  ep = cell[state.ep];
+  buildArena(geom);
+  buildCouch(geom);
+  buildRobots(state.n, geom.agent_radius);
+  buildTrail(ep.frames);
+  headings = computeHeadings(ep.frames, state.n);
+  const [gx, gy, gth] = ep.goal;
+  goalGhost.position.copy(toV(gx, gy, 0));
+  goalGhost.rotation.y = gth;
+  goalRing.position.copy(toV(gx, gy, 0.015));
+  state.t = 0;
+  scrub.max = String(ep.frames.length - 1);
+  if (state.cam !== 'follow') setCamera(state.cam, true);
+  updatePanel();
+}
+
+const lerp = (a, b, u) => a + (b - a) * u;
+function poseAt(t) {
+  const F = ep.frames, i = Math.min(Math.floor(t), F.length - 1), j = Math.min(i + 1, F.length - 1), u = t - i;
+  const a = F[i], b = F[j];
+  const out = new Float32Array(a.length);
+  for (let k = 0; k < a.length; k++) {
+    const isAng = k % 3 === 2;
+    out[k] = isAng ? a[k] + wrap(b[k] - a[k]) * u : lerp(a[k], b[k], u);
+  }
+  return { p: out, i, j, u };
+}
+
+function couchContact(rx, ry, cx, cy, th, r, len, wid) {
+  const c = Math.cos(-th), s = Math.sin(-th);
+  const dx = rx - cx, dy = ry - cy;
+  const lx = Math.abs(c * dx - s * dy) - len / 2, ly = Math.abs(s * dx + c * dy) - wid / 2;
+  const out = Math.hypot(Math.max(lx, 0), Math.max(ly, 0)) + Math.min(Math.max(lx, ly), 0);
+  return out < r + 0.03;
+}
+
+const hudT = document.getElementById('hudT'), hudD = document.getElementById('hudD'),
+  hudA = document.getElementById('hudA'), hudS = document.getElementById('hudS'), tLabel = document.getElementById('tLabel');
+function applyPose() {
+  const { p, i, j, u } = poseAt(state.t);
+  const [cx, cy, th] = p;
+  couch.position.copy(toV(cx, cy, 0));
+  couch.rotation.y = th;
+  const [len, wid] = geom.couch, r = geom.agent_radius;
+  const hA = headings[i], hB = headings[j];
+  robots.forEach((b, k) => {
+    const x = p[3 + 3 * k], y = p[4 + 3 * k];
+    b.position.copy(toV(x, y, 0));
+    b.rotation.y = hA[k] + wrap(hB[k] - hA[k]) * u;
+    const touch = couchContact(x, y, cx, cy, th, r, len, wid);
+    const m = b.userData.ringMat;
+    m.color.set(touch ? '#ffb547' : '#35e0c1');
+    m.emissive.set(touch ? '#ffb547' : '#35e0c1');
+  });
+  if (trailLine) { trailLine.visible = state.trail; trailLine.geometry.setDrawRange(0, i + 1); }
+  // HUD
+  const [gx, gy, gth] = ep.goal;
+  const d = Math.hypot(cx - gx, cy - gy), aErr = Math.abs(wrap(th - gth)) * 180 / Math.PI;
+  const secs = state.t * DT, limit = DATA.episodes[state.level].sizes[state.n].max_steps * DATA.sim_dt;
+  hudT.textContent = `${secs.toFixed(1)} / ${limit.toFixed(0)} s`;
+  tLabel.textContent = `${secs.toFixed(1)} s`;
+  hudD.textContent = `${d.toFixed(2)} m`;
+  hudA.textContent = `${aErr.toFixed(1)}°`;
+  const atEnd = state.t >= ep.frames.length - 1.001;
+  if (atEnd && ep.success) { hudS.innerHTML = `<span class="ok">✓ Success</span> at ${(ep.steps * DATA.sim_dt).toFixed(1)} s`; }
+  else if (atEnd) { hudS.innerHTML = `<span class="no">✗ Time limit</span>, ${ep.final_dist.toFixed(2)} m short`; }
+  else { const near = d < 0.2 && aErr < 8.6; hudS.textContent = near ? 'Inside tolerance, holding…' : 'Moving'; }
+  scrub.value = String(Math.round(state.t));
+  // follow camera
+  if (state.cam === 'follow') {
+    const target = toV(cx, cy, 0.2);
+    controls.target.lerp(target, 0.08);
+  }
+}
+
+// ---------------------------------------------------------------- camera
+function setCamera(mode, snap = false) {
+  state.cam = mode;
+  document.querySelectorAll('#camSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cam === mode)));
+  if (mode === 'top') { camera.position.set(0, 11.2, 0.01); controls.target.set(0, 0, 0); }
+  else if (mode === 'angled') { camera.position.set(-1.4, 7.3, 8.5); controls.target.set(0, 0, 0); }
+  else if (mode === 'follow') { camera.position.set(-2.5, 4.2, 4.8); }
+  controls.update();
+}
+
+// ---------------------------------------------------------------- UI wiring
+const layoutSeg = document.getElementById('layoutSeg'), nSeg = document.getElementById('nSeg');
+for (const L of LAYOUTS) {
+  const b = document.createElement('button');
+  b.dataset.level = L.level;
+  b.innerHTML = `L${L.level} · ${L.short}<small>${L.name}</small>`;
+  b.onclick = () => { state.level = L.level; refresh(); };
+  layoutSeg.appendChild(b);
+}
+for (const n of SIZES) {
+  const b = document.createElement('button');
+  b.dataset.n = n; b.textContent = n;
+  b.onclick = () => { state.n = n; refresh(); };
+  nSeg.appendChild(b);
+}
+document.querySelectorAll('#epSeg button').forEach(b => b.onclick = () => { state.ep = b.dataset.ep; refresh(); });
+document.querySelectorAll('#camSeg button').forEach(b => b.onclick = () => setCamera(b.dataset.cam));
+const playBtn = document.getElementById('playBtn');
+playBtn.onclick = () => {
+  if (state.t >= ep.frames.length - 1.001) state.t = 0;
+  state.playing = !state.playing; playBtn.textContent = state.playing ? '❚❚' : '▶';
+};
+const scrub = document.getElementById('scrub');
+scrub.oninput = () => { state.t = Number(scrub.value); state.playing = false; playBtn.textContent = '▶'; applyPose(); };
+const speed = document.getElementById('speed'), speedLabel = document.getElementById('speedLabel');
+speed.oninput = () => { state.speed = SPEEDS[Number(speed.value)]; speedLabel.textContent = `${state.speed}×`; };
+document.getElementById('loop').onchange = e => state.loop = e.target.checked;
+document.getElementById('trail').onchange = e => { state.trail = e.target.checked; };
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); playBtn.click(); } });
+
+function refresh() {
+  layoutSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.level) === state.level)));
+  nSeg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === state.n)));
+  loadEpisode();
+  state.playing = true; playBtn.textContent = '❚❚';
+  applyPose();
+}
+
+// ---------------------------------------------------------------- results panel
+function updatePanel() {
+  const L = LAYOUTS.find(l => l.level === state.level), n = state.n, v = R.v16[state.level][n];
+  document.getElementById('cellTitle').textContent = `L${state.level} ${L.short} · N = ${n}`;
+  const bases = CTRLS.slice(1).filter(c => R[c.key]?.[state.level]?.[n]).map(c => ({ c, r: R[c.key][state.level][n] }));
+  const best = bases.reduce((a, b) => (b.r.off > (a?.r.off ?? -1) ? b : a), null);
+  const rec = DATA.episodes[state.level].sizes[n];
+  document.getElementById('headline').innerHTML = `
+    <div class="hl">
+      <div class="sub">v16 official success (0.2 m / 8.6° within ${(rec.max_steps * DATA.sim_dt).toFixed(0)} s)</div>
+      <div class="big">${pct(v.off)}</div>
+      <div class="sub">95% CI ${pct(v.lo)}–${pct(v.hi)} · ${v.episodes} test episodes</div>
+    </div>
+    <div class="kv">
+      <span>Training tolerance (0.3 m, 17°)</span><span>${pct(v.train)}</span>
+      <span>Per checkpoint (s0 / s1 / s2)</span><span>${v.per_seed.map(pct).join(' / ')}</span>
+      <span>Best baseline · ${best ? best.c.name.replace(/ \(.*/, '') : '–'}</span><span>${best ? pct(best.r.off) : '–'}</span>
+      <span>Random actions</span><span>${pct(R.random?.[state.level]?.[n]?.off ?? 0)}</span>
+      <span>Replay episode</span><span>${ep.success ? 'success' : 'failure'}, ${(ep.steps * DATA.sim_dt).toFixed(1)} s</span>
+    </div>`;
+  drawChart();
+  drawOverview();
+}
+
+const svg = document.getElementById('chart'), tip = document.getElementById('tip'), wrapEl = document.getElementById('chartWrap');
+let CW = 344, CH = 220, FS = 11;
+const M = { l: 36, r: 14, t: 10, b: 30 };
+const xs = n => M.l + (SIZES.indexOf(n) / (SIZES.length - 1)) * (CW - M.l - M.r);   // ordinal spacing of the tested sizes
+const ys = v => M.t + (1 - v) * (CH - M.t - M.b);
+function series() {
+  return CTRLS.filter(c => R[c.key]?.[state.level]).map(c => ({ c, pts: SIZES.map(n => ({ n, v: R[c.key][state.level][n]?.off })) }));
+}
+function drawChart() {
+  CW = svg.clientWidth || 344; CH = svg.clientHeight || 220;
+  FS = Math.round(parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.85);
+  Object.assign(M, { l: FS * 3.3, r: FS * 1.2, t: FS * 0.8, b: FS * 3 });
+  svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
+  const S = series();
+  document.getElementById('chartLegend').innerHTML = S.map(s => `<span><i style="background:${s.c.color}"></i>${s.c.name}</span>`).join('');
+  let h = '';
+  for (const g of [0, .25, .5, .75, 1]) {
+    h += `<line x1="${M.l}" x2="${CW - M.r}" y1="${ys(g)}" y2="${ys(g)}" stroke="#263142" stroke-width="1"/>`;
+    h += `<text x="${M.l - FS * 0.5}" y="${ys(g) + FS * 0.35}" text-anchor="end" font-size="${FS}" fill="#6b7686">${g * 100}%</text>`;
+  }
+  for (const n of SIZES) h += `<text x="${xs(n)}" y="${CH - FS * 1.6}" text-anchor="middle" font-size="${FS}" fill="${n === state.n ? '#eef2f6' : '#6b7686'}" font-weight="${n === state.n ? 650 : 400}">${n}</text>`;
+  h += `<text x="${(M.l + CW - M.r) / 2}" y="${CH - 2}" text-anchor="middle" font-size="${FS}" fill="#6b7686">team size N (robots)</text>`;
+  h += `<line x1="${xs(state.n)}" x2="${xs(state.n)}" y1="${M.t}" y2="${CH - M.b}" stroke="#35e0c1" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>`;
+  // draw baselines first, v16 on top
+  for (const s of [...S].reverse()) {
+    const d = s.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(p.n).toFixed(1)},${ys(p.v).toFixed(1)}`).join('');
+    const w = s.c.key === 'v16' ? 2.5 : 2;
+    h += `<path d="${d}" fill="none" stroke="${s.c.hex}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const sel = s.pts.find(p => p.n === state.n);
+    h += `<circle cx="${xs(sel.n)}" cy="${ys(sel.v)}" r="4.5" fill="${s.c.hex}" stroke="#10151c" stroke-width="2"/>`;
+  }
+  h += `<line id="xhair" y1="${M.t}" y2="${CH - M.b}" stroke="#9aa6b4" stroke-width="1" opacity="0"/>`;
+  h += `<rect x="${M.l - 10}" y="0" width="${CW - M.l - M.r + 20}" height="${CH - M.b + 4}" fill="transparent" id="hit" style="cursor:pointer"/>`;
+  svg.innerHTML = h;
+  svg.setAttribute('aria-label', `Official success versus team size on layout ${state.level}: ` +
+    S.map(s => `${s.c.name} ${s.pts.map(p => pct(p.v)).join(', ')}`).join('; '));
+  const hit = svg.getElementById('hit'), xh = svg.getElementById('xhair');
+  const nearest = ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const x = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+    return SIZES.reduce((a, b) => (Math.abs(xs(b) - x) < Math.abs(xs(a) - x) ? b : a));
+  };
+  hit.onmousemove = ev => {
+    const n = nearest(ev);
+    xh.setAttribute('x1', xs(n)); xh.setAttribute('x2', xs(n)); xh.setAttribute('opacity', '.6');
+    const rows = S.map(s => ({ s, v: s.pts.find(p => p.n === n).v })).sort((a, b) => b.v - a.v);
+    tip.innerHTML = `<b>N = ${n}</b>` + rows.map(r => `<div class="r"><span><i style="background:${r.s.c.hex}"></i>${r.s.c.name}</span><b>${pct(r.v)}</b></div>`).join('') +
+      `<div style="color:#6b7686;margin-top:3px">click to load this replay</div>`;
+    tip.style.display = 'block';
+    const box = wrapEl.getBoundingClientRect(), px = ev.clientX - box.left;
+    tip.style.left = `${Math.min(px + 12, box.width - tip.offsetWidth - 4)}px`;
+    tip.style.top = `${ev.clientY - box.top + 12}px`;
+  };
+  hit.onmouseleave = () => { tip.style.display = 'none'; xh.setAttribute('opacity', '0'); };
+  hit.onclick = ev => { state.n = nearest(ev); tip.style.display = 'none'; refresh(); };
+  // table view
+  document.getElementById('chartTable').innerHTML = `<table class="grid"><tr><th></th>${SIZES.map(n => `<th>N${n}</th>`).join('')}</tr>` +
+    S.map(s => `<tr><td class="l">${s.c.name.replace(/ \(.*/, '')}</td>${s.pts.map(p => `<td>${pct(p.v)}</td>`).join('')}</tr>`).join('') + `</table>`;
+}
+const chartObserver = new ResizeObserver(() => { if (ep) drawChart(); });
+chartObserver.observe(document.getElementById('chartWrap'));
+document.getElementById('tableToggle').onclick = e => {
+  const t = document.getElementById('chartTable'); t.hidden = !t.hidden; e.target.textContent = t.hidden ? 'Show as table' : 'Hide table';
+};
+
+function drawOverview() {
+  const t = document.getElementById('overview');
+  t.innerHTML = `<tr><th></th>${SIZES.map(n => `<th>${n}</th>`).join('')}</tr>` + LAYOUTS.map(L =>
+    `<tr><td class="l" title="${L.short}">L${L.level}</td>${SIZES.map(n => {
+      const sel = L.level === state.level && n === state.n;
+      return `<td class="cell${sel ? ' sel' : ''}" data-l="${L.level}" data-n="${n}" title="L${L.level}, N=${n}: ${pct(R.v16[L.level][n].off)}">${Math.round(R.v16[L.level][n].off * 100)}</td>`;
+    }).join('')}</tr>`).join('');
+  t.querySelectorAll('td.cell').forEach(td => td.onclick = () => { state.level = +td.dataset.l; state.n = +td.dataset.n; refresh(); });
+}
+
+document.getElementById('about').innerHTML = DATA.about.map(p => `<p>${p}</p>`).join('');
+
+// ---------------------------------------------------------------- render loop
+function resize() {
+  const st = document.getElementById('stage'), w = st.clientWidth, h = st.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+const stageObserver = new ResizeObserver(resize);
+stageObserver.observe(document.getElementById('stage'));
+addEventListener('resize', resize);
+let last = performance.now(), holdEnd = 0;
+function tick(now) {
+  requestAnimationFrame(tick);                       // keep the loop alive even if one frame throws
+  // rAF timestamps can be slightly earlier than the last performance.now(): clamp to [0, 0.1] s
+  const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = Math.max(last, now);
+  if (state.playing && ep) {
+    const end = ep.frames.length - 1;
+    if (state.t < end) state.t = Math.min(end, state.t + dt * state.speed / DT);
+    else if (state.loop) { holdEnd += dt; if (holdEnd > 1.8) { state.t = 0; holdEnd = 0; } }
+    else { state.playing = false; playBtn.textContent = '▶'; }
+  }
+  if (ep) { state.t = Math.max(0, Math.min(state.t, ep.frames.length - 1)); applyPose(); }
+  goalRing.material.opacity = 0.55 + 0.35 * Math.sin(now / 350);
+  controls.update();
+  renderer.render(scene, camera);
+}
+resize();
+setCamera('angled', true);
+refresh();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

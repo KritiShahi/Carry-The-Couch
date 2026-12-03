@@ -1,0 +1,138 @@
+{
+  "_comment": [
+    "v14: L2 (dividing wall), 2 agents, warm-started from v13 (seed s starts from checkpoints/mappo_l1_v13_s<s>/latest.pt).",
+    "Reward, model and PPO settings are v13's, so the warm-started critic and reward/value statistics stay valid.",
+    "1. init_checkpoint copies weights, observation normalizers, value normalizer and reward scaler; optimizer and lr schedule start fresh.",
+    "2. replay_levels [1] + replay_fraction 0.5: an L1 practice group (64 envs next to 128 L2 envs) in every phase so L1 is not forgotten (v3/v4 lesson; v12 kept L1 this way).",
+    "3. envs_per_group 128 (v12 size, ~9.6 s/iteration, ~3 h) instead of v13's 256.",
+    "4. Phases mirror v13's precision curriculum on L2: 2C 600 it (0.3 m/0.3 rad, 800 steps) -> 2C-tight 300 it (0.25/0.2, hold 10, settle 0.5) -> 2C-official 300 it (0.2/0.15, 500 steps).",
+    "5. Entropy 0.005 -> 0.003 (v13 ended at 0.003; restarting at 0.01 would push the policy away from its precise stopping).",
+    "6. safe_spawn and fix_goal_distance on, in training and validation, to match the baseline/test evaluation (L2 N=2 starts are unchanged by safe_spawn; fix_goal_distance only affects the L1 practice group).",
+    "7. Validation every 50 iterations on 100 envs, L1 practice checked at the same time; best checkpoint tracked at official tolerances."
+  ],
+  "run_name": "mappo_l2_v14",
+  "seed": 0,
+  "critic_type": "mappo",
+  "noise_sigma": 0.05,
+  "rollout_steps": 128,
+  "envs_per_group": 128,
+  "replay_levels": [
+    1
+  ],
+  "replay_fraction": 0.5,
+  "num_threads": 3,
+  "init_checkpoint": "checkpoints/mappo_l1_v13_s{seed}/latest.pt",
+  "model": {
+    "hidden": 128,
+    "phi_dim": 64,
+    "peer_embed_dim": 32,
+    "init_log_std": -0.5,
+    "min_log_std": -0.916,
+    "normalize_obs": true,
+    "value_norm": true
+  },
+  "ppo": {
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "value_clip_eps": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef_start": 0.005,
+    "ent_coef_end": 0.003,
+    "max_grad_norm": 0.5,
+    "epochs": 5,
+    "num_minibatches": 4,
+    "target_kl": 0.02,
+    "anneal_lr": true
+  },
+  "reward_scaling": true,
+  "env_kwargs": {
+    "progress_weight": 10.0,
+    "alignment_weight": 4.0,
+    "contact_bonus": 0.005,
+    "effort_penalty_weight": 0.01,
+    "success_bonus": 50.0,
+    "wall_collision_penalty": 0.05,
+    "gate_contact_on_progress": true,
+    "contact_progress_eps": 0.001,
+    "couch_mass": 20.0,
+    "position_weight": 1.0,
+    "near_goal_rot_boost": 1.0,
+    "near_goal_radius": 0.5,
+    "shape_aware_spawn": true,
+    "precision_weight": 10.0,
+    "precision_rot_scale": 0.1,
+    "precision_dist_scale": 0.1,
+    "safe_spawn": true,
+    "fix_goal_distance": true
+  },
+  "eval": {
+    "every": 50,
+    "num_envs": 100
+  },
+  "checkpoint_every": 10,
+  "final_eval": {
+    "pos_tol": 0.2,
+    "rot_tol": 0.15,
+    "max_steps": 500,
+    "team_sizes": [
+      2
+    ]
+  },
+  "track_best_official": true,
+  "phases": [
+    {
+      "name": "2C",
+      "level": 2,
+      "team_sizes": [
+        2
+      ],
+      "epochs": 5,
+      "threshold": 0.85,
+      "max_iterations": 600,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0
+      }
+    },
+    {
+      "name": "2C-tight",
+      "level": 2,
+      "team_sizes": [
+        2
+      ],
+      "epochs": 5,
+      "threshold": 0.85,
+      "max_iterations": 300,
+      "max_steps": 800,
+      "pos_tol": 0.25,
+      "rot_tol": 0.2,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    },
+    {
+      "name": "2C-official",
+      "level": 2,
+      "team_sizes": [
+        2
+      ],
+      "epochs": 5,
+      "threshold": 0.95,
+      "max_iterations": 300,
+      "max_steps": 500,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    }
+  ]
+}

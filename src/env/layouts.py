@@ -28,6 +28,22 @@ class LayoutConfig:
     spawn_shape_aware: bool = False
     spawn_gap: float = 0.05
     spawn_agent_radius: float = 0.2
+    # Safe spawn (off by default = original behaviour): after the usual ring placement, any agent that is outside the
+    # arena, inside an obstacle or the couch, outside the layout's spawn region, or overlapping another agent is moved
+    # to the nearest free slot on concentric rings around the couch (ring spacing spawn_ring_step). Spawns that are
+    # already valid are left exactly as they were, and no extra random numbers are drawn, so episodes that were fine
+    # before are unchanged. Needed for large teams (N >= 10 overlapped on one ring) and for L2-L5 (the old clamping
+    # could push agents onto the couch or each other).
+    spawn_safe: bool = False
+    # L1 only: keep the couch at least ~min_goal_dist from the goal (see OpenFloorLayout.sample_couch_pose).
+    fix_goal_distance: bool = False
+    spawn_ring_step: float = 0.45
+    spawn_max_rings: int = 6
+    # L3: the original couch start (x ~ -2.8) puts the couch's back end ~0.4 m outside the arena edge (x = -3), so no
+    # agent can get behind it, and the goal (x ~ 2.8) sticks out the other side. corridor_inset moves both inward
+    # (couch x ~ -1.6, goal x ~ 1.6, same jitter), so agents can push from behind. Off by default (reproducibility).
+    corridor_inset: bool = False
+    corridor_inset_x: float = 1.6
     couch_width: float = 0.6       # meters
     couch_length: float = 1.2      # meters
     couch_mass: float = 40.0       # kg
@@ -53,6 +69,16 @@ def min_clearance_radius(phi: torch.Tensor, half_l: float, half_w: float, agent_
         hi = torch.where(ok, mid, hi)
         lo = torch.where(ok, lo, mid)
     return hi
+
+
+def disc_box_gap(p: torch.Tensor, centre: torch.Tensor, rot: torch.Tensor, half_x: float, half_y: float) -> torch.Tensor:
+    """Distance from points p [..., 2] to a box (centre [..., 2], rotation rot [...], half extents along its own x/y).
+    0 when the point is inside the box. Compare with an agent radius to test disc-box overlap."""
+    d = p - centre
+    c, s = torch.cos(rot), torch.sin(rot)
+    local = torch.stack([c * d[..., 0] + s * d[..., 1], -s * d[..., 0] + c * d[..., 1]], -1)
+    half = torch.tensor([half_x, half_y], device=p.device, dtype=p.dtype)
+    return torch.linalg.vector_norm((local.abs() - half).clamp(min=0.0), dim=-1)
 
 
 class BaseLayout(ABC):
@@ -133,7 +159,84 @@ class BaseLayout(ABC):
         heading_noise = (torch.rand_like(target_heading) * 2.0 - 1.0) * 0.2
         rot_agents = target_heading + heading_noise
 
+        if self.config.spawn_safe and rot_couch is not None:
+            pos_agents, rot_agents = self._repair_spawn(pos_agents, rot_agents, pos_couch, rot_couch,
+                                                        angles[:, 0], heading_noise)
         return pos_agents, rot_agents
+
+    # ------------------------------------------------------------------ safe spawn (spawn_safe=True)
+    def spawn_region_ok(self, pos: torch.Tensor) -> torch.Tensor:
+        """Layout-specific region agents may start in (e.g. the couch's side of a wall). pos [..., 2] -> bool."""
+        return torch.ones(pos.shape[:-1], dtype=torch.bool, device=pos.device)
+
+    def spawn_point_ok(self, pos: torch.Tensor, pos_couch: torch.Tensor, rot_couch: torch.Tensor) -> torch.Tensor:
+        """True where an agent disc at pos [B, S, 2] is inside the arena and the spawn region, and clear of every
+        obstacle and the couch. pos_couch [B, 2], rot_couch [B, 1]."""
+        cfg, r = self.config, self.config.spawn_agent_radius
+        margin = 0.02
+        ok = (pos[..., 0].abs() <= cfg.arena_width / 2.0 - r - margin) & \
+             (pos[..., 1].abs() <= cfg.arena_length / 2.0 - r - margin)
+        ok &= self.spawn_region_ok(pos)
+        couch_gap = disc_box_gap(pos, pos_couch.unsqueeze(1), rot_couch.view(-1, 1).expand(pos.shape[:-1]),
+                                 cfg.couch_length / 2.0, cfg.couch_width / 2.0)
+        ok &= couch_gap >= r + margin
+        for o in self.get_obstacles():
+            centre = torch.tensor([o["x"], o["y"]], device=pos.device, dtype=pos.dtype)
+            rot = torch.full(pos.shape[:-1], float(o.get("rot", 0.0)), device=pos.device, dtype=pos.dtype)
+            ok &= disc_box_gap(pos, centre, rot, o["length"] / 2.0, o["width"] / 2.0) >= r + margin
+        return ok
+
+    def _candidate_slots(self, pos_couch: torch.Tensor, rot_couch: torch.Tensor, phase: torch.Tensor) -> torch.Tensor:
+        """Deterministic candidate spawn points [B, S, 2] on concentric rings just outside the couch. Ring k sits
+        spawn_ring_step*k beyond the shape-aware clearance; slots are spaced at least one agent diameter apart."""
+        cfg, r = self.config, self.config.spawn_agent_radius
+        B, dev = pos_couch.shape[0], pos_couch.device
+        slots = []
+        for k in range(cfg.spawn_max_rings):
+            # ring perimeter ~ couch perimeter offset by the ring's distance; slots every (2r + gap) along it
+            dist = r + cfg.spawn_gap + k * cfg.spawn_ring_step
+            perim = 2 * (cfg.couch_length + cfg.couch_width) + 2 * math.pi * dist
+            m = max(int(perim // (2 * r + cfg.spawn_gap + 0.05)), 4)
+            ang = phase.view(B, 1) + torch.arange(m, device=dev).view(1, m) * (2 * math.pi / m)
+            phi = ang - rot_couch.view(B, 1)
+            rad = min_clearance_radius(phi, cfg.couch_length / 2.0, cfg.couch_width / 2.0, r) \
+                + cfg.spawn_gap + k * cfg.spawn_ring_step
+            slots.append(pos_couch.unsqueeze(1) + torch.stack([rad * torch.cos(ang), rad * torch.sin(ang)], -1))
+        return torch.cat(slots, dim=1)
+
+    def _repair_spawn(self, pos_agents, rot_agents, pos_couch, rot_couch, phase, heading_noise):
+        cfg = self.config
+        B, N, _ = pos_agents.shape
+        min_sep = 2 * cfg.spawn_agent_radius + 0.02
+        ok = self.spawn_point_ok(pos_agents, pos_couch, rot_couch)          # [B, N]
+        # keep agents in index order; an agent that overlaps an earlier kept agent must move
+        for i in range(1, N):
+            d = torch.linalg.vector_norm(pos_agents[:, :i] - pos_agents[:, i:i + 1], dim=-1)   # [B, i]
+            ok[:, i] &= ~((d < min_sep) & ok[:, :i]).any(dim=1)
+        if bool(ok.all()):
+            return pos_agents, rot_agents                                    # nothing to repair: unchanged
+        pos = pos_agents.clone()
+        slots = self._candidate_slots(pos_couch, rot_couch, phase)           # [B, S, 2]
+        free = self.spawn_point_ok(slots, pos_couch, rot_couch)              # [B, S]
+        for i in range(N):                                                   # block slots near kept agents
+            near = torch.linalg.vector_norm(slots - pos[:, i:i + 1], dim=-1) < min_sep
+            free &= ~(near & ok[:, i:i + 1])
+        for i in range(N):
+            need = ~ok[:, i]
+            if not bool(need.any()):
+                continue
+            has = free.any(dim=1) & need
+            # first free slot (innermost ring first, then around the ring)
+            idx = torch.argmax(free.to(torch.int8), dim=1)
+            chosen = slots[torch.arange(B, device=pos.device), idx]
+            pos[:, i] = torch.where(has.unsqueeze(-1), chosen, pos[:, i])
+            near = torch.linalg.vector_norm(slots - pos[:, i:i + 1], dim=-1) < min_sep
+            free &= ~(near & has.unsqueeze(-1))
+        moved = ~ok
+        dx = pos_couch[:, 0].unsqueeze(1) - pos[:, :, 0]
+        dy = pos_couch[:, 1].unsqueeze(1) - pos[:, :, 1]
+        rot = torch.where(moved.unsqueeze(-1), torch.atan2(dy, dx).unsqueeze(-1) + heading_noise, rot_agents)
+        return pos, rot
 
 
 class OpenFloorLayout(BaseLayout):
@@ -163,19 +266,25 @@ class OpenFloorLayout(BaseLayout):
         radius = self.config.min_goal_dist + torch.rand(batch_dim, 1, device=device) * 0.8
 
         offset = torch.cat([radius * torch.cos(angle), radius * torch.sin(angle)], dim=-1)
-        pos_couch = pos_goal + offset
-
         margin = max(self.config.couch_width, self.config.couch_length) + 0.2
-        pos_couch[:, 0] = torch.clamp(
-            pos_couch[:, 0],
-            -self.config.arena_width / 2.0 + margin,
-            self.config.arena_width / 2.0 - margin,
-        )
-        pos_couch[:, 1] = torch.clamp(
-            pos_couch[:, 1],
-            -self.config.arena_length / 2.0 + margin,
-            self.config.arena_length / 2.0 - margin,
-        )
+
+        def clamp_to_arena(p):
+            p = p.clone()
+            p[:, 0] = torch.clamp(p[:, 0], -self.config.arena_width / 2.0 + margin,
+                                  self.config.arena_width / 2.0 - margin)
+            p[:, 1] = torch.clamp(p[:, 1], -self.config.arena_length / 2.0 + margin,
+                                  self.config.arena_length / 2.0 - margin)
+            return p
+
+        pos_couch = clamp_to_arena(pos_goal + offset)
+        if self.config.fix_goal_distance:
+            # The goal can be up to 2.0 m from the centre but the couch is clamped to 1.6 m, so an offset pointing at
+            # the arena edge gets pulled back next to the goal (~25% of starts < 1 m, ~4% < 0.3 m). Also try the
+            # opposite direction and keep whichever stays farther from the goal. No extra random numbers are drawn.
+            alt = clamp_to_arena(pos_goal - offset)
+            d1 = torch.linalg.vector_norm(pos_couch - pos_goal, dim=-1, keepdim=True)
+            d2 = torch.linalg.vector_norm(alt - pos_goal, dim=-1, keepdim=True)
+            pos_couch = torch.where(d2 > d1, alt, pos_couch)
 
         rot_couch = (torch.rand(batch_dim, 1, device=device) * 2.0 - 1.0) * math.pi
         return pos_couch, rot_couch
@@ -231,13 +340,17 @@ class ObstacleWallLayout(BaseLayout):
         rot_couch: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         pos_agents, rot_agents = super().sample_agent_poses(pos_couch, num_agents, batch_dim, device, rot_couch)
-        # Ensure agents do not spawn penetrating or crossing the divider wall at x = 0 or exceeding arena
-        x_limit = (self.config.arena_width / 2.0) - 0.25
-        y_limit = (self.config.arena_length / 2.0) - 0.25
-        wall_clearance = -(self.wall_length_x / 2.0 + 0.25)
-        pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=wall_clearance)
-        pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
+        if not self.config.spawn_safe:   # safe spawn checks the region (spawn_region_ok) instead of clamping
+            # Ensure agents do not spawn penetrating or crossing the divider wall at x = 0 or exceeding arena
+            x_limit = (self.config.arena_width / 2.0) - 0.25
+            y_limit = (self.config.arena_length / 2.0) - 0.25
+            wall_clearance = -(self.wall_length_x / 2.0 + 0.25)
+            pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=wall_clearance)
+            pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
         return pos_agents, rot_agents
+
+    def spawn_region_ok(self, pos: torch.Tensor) -> torch.Tensor:
+        return pos[..., 0] <= -(self.wall_length_x / 2.0 + 0.25)
 
 
 class NarrowCorridorLayout(BaseLayout):
@@ -274,7 +387,8 @@ class NarrowCorridorLayout(BaseLayout):
 
     def sample_goal_pose(self, batch_dim: int, device: torch.device) -> Tuple[torch.Tensor, torch.Tensor]:
         # Goal at the right exit of corridor
-        gx = 2.8 + (torch.rand(batch_dim, 1, device=device) * 0.2 - 0.1)
+        x0 = self.config.corridor_inset_x if self.config.corridor_inset else 2.8
+        gx = x0 + (torch.rand(batch_dim, 1, device=device) * 0.2 - 0.1)
         gy = (torch.rand(batch_dim, 1, device=device) * 2.0 - 1.0) * 0.10
         pos_goal = torch.cat([gx, gy], dim=-1)
         rot_goal = torch.zeros(batch_dim, 1, device=device) # aligned with corridor axis
@@ -287,7 +401,8 @@ class NarrowCorridorLayout(BaseLayout):
         device: torch.device
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         # Couch at left entrance of corridor (cleared outside the 4.0m wall along X)
-        cx = -2.8 + (torch.rand(batch_dim, 1, device=device) * 0.2 - 0.1)
+        x0 = self.config.corridor_inset_x if self.config.corridor_inset else 2.8
+        cx = -x0 + (torch.rand(batch_dim, 1, device=device) * 0.2 - 0.1)
         cy = (torch.rand(batch_dim, 1, device=device) * 2.0 - 1.0) * 0.10
         pos_couch = torch.cat([cx, cy], dim=-1)
         # Small angular jitter around corridor axis
@@ -303,12 +418,16 @@ class NarrowCorridorLayout(BaseLayout):
         rot_couch: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         pos_agents, rot_agents = super().sample_agent_poses(pos_couch, num_agents, batch_dim, device, rot_couch)
-        # Clamp within corridor entrance clearance and arena bounds
-        x_limit = (self.config.arena_width / 2.0) - 0.25
-        y_limit = (self.channel_width / 2.0) - 0.15
-        pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=x_limit)
-        pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
+        if not self.config.spawn_safe:   # safe spawn checks the region (spawn_region_ok) instead of clamping
+            # Clamp within corridor entrance clearance and arena bounds
+            x_limit = (self.config.arena_width / 2.0) - 0.25
+            y_limit = (self.channel_width / 2.0) - 0.15
+            pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=x_limit)
+            pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
         return pos_agents, rot_agents
+
+    def spawn_region_ok(self, pos: torch.Tensor) -> torch.Tensor:
+        return pos[..., 1].abs() <= (self.channel_width / 2.0) - 0.15
 
 
 class NarrowGateLayout(BaseLayout):
@@ -379,11 +498,15 @@ class NarrowGateLayout(BaseLayout):
         rot_couch: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         pos_agents, rot_agents = super().sample_agent_poses(pos_couch, num_agents, batch_dim, device, rot_couch)
-        x_limit = (self.config.arena_width / 2.0) - 0.25
-        y_limit = (self.config.arena_length / 2.0) - 0.25
-        pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=-0.35)
-        pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
+        if not self.config.spawn_safe:   # safe spawn checks the region (spawn_region_ok) instead of clamping
+            x_limit = (self.config.arena_width / 2.0) - 0.25
+            y_limit = (self.config.arena_length / 2.0) - 0.25
+            pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-x_limit, max=-0.35)
+            pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
         return pos_agents, rot_agents
+
+    def spawn_region_ok(self, pos: torch.Tensor) -> torch.Tensor:
+        return pos[..., 0] <= -0.35
 
 
 class LCornerLayout(BaseLayout):
@@ -469,10 +592,14 @@ class LCornerLayout(BaseLayout):
         rot_couch: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor]:
         pos_agents, rot_agents = super().sample_agent_poses(pos_couch, num_agents, batch_dim, device, rot_couch)
-        y_limit = (self.config.arena_length / 2.0) - 0.25
-        pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-1.75, max=-0.25)
-        pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
+        if not self.config.spawn_safe:   # safe spawn checks the region (spawn_region_ok) instead of clamping
+            y_limit = (self.config.arena_length / 2.0) - 0.25
+            pos_agents[:, :, 0] = torch.clamp(pos_agents[:, :, 0], min=-1.75, max=-0.25)
+            pos_agents[:, :, 1] = torch.clamp(pos_agents[:, :, 1], min=-y_limit, max=y_limit)
         return pos_agents, rot_agents
+
+    def spawn_region_ok(self, pos: torch.Tensor) -> torch.Tensor:
+        return (pos[..., 0] >= -1.75) & (pos[..., 0] <= -0.25)
 
 
 def get_layout(level: int = 1, config: Optional[LayoutConfig] = None) -> BaseLayout:

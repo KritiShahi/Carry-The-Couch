@@ -1,0 +1,234 @@
+{
+  "_comment": [
+    "v16: start from v13 (L1 steering, 94.8% official) and add the other layouts one at a time, with walls that hold.",
+    "1. Warm start from checkpoints/mappo_l1_v13_s{seed}/latest.pt, expanded with v15's lidar (16 agent rays -> actor and",
+    "   critic, 16 couch rays -> critic only). The weights reading the lidar start at 0, so iteration 0 acts exactly as v13",
+    "   (checked: identical actions and values on L1-L5). New normaliser entries start from lidar statistics of L1-L5 starts.",
+    "2. solid_walls on: with VMAS's soft contacts the couch and agents went straight through the 0.2 m walls (~99% of v15's",
+    "   L2/L4/L5 episodes); v15 scores 0-6% on L2/L4/L5 once walls hold. L3 is unaffected (v15 85-90% either way).",
+    "3. max_steps_by_level {2: 1000, 5: 1000}: the routes round the L2 divider (~4.8 m) and the L5 corner (~5.3 m) are 2.7-3x",
+    "3b. route_progress on: progress is paid along the shortest path for the couch centre around the walls (walls widened by",
+    "   the couch half-width), not the straight line, which on L2 pointed through the divider (pressing the couch onto it paid",
+    "   1.15 m of progress; now 0.35 m, vs 2.17 m for reaching the divider's end). The positioning reward aims at the next",
+    "   corner of the path. Same as before wherever the straight line is clear (L1, L3, most of L4); also fixes L5's corner.",
+    "   L1's (~1.8 m); the scripted planner needed ~620-960 steps there. Applies to training, validation and final tests.",
+    "4. Layouts added one at a time, easiest first, L1 kept at >= 30% of the batch (v15 lost L1 steering with L1 at 15%):",
+    "   L1+L3 (150 it) -> +L4 gate (300) -> +L2 wall (300) -> +L5 corner (350) -> all five tight (200) -> all five official (350).",
+    "   A phase ends early only when EVERY layout in it reaches the threshold on validation seeds.",
+    "5. Entropy start 0.005 (v13: 0.01) so the warm-started policy is not shaken loose; everything else = v13/v15 settings",
+    "   (reward, PPO, 512 envs x 64 steps, 2 agents, corridor_inset, safe spawn). spawn_behind 0.25 while adding layouts.",
+    "6. Best checkpoints are kept per layout set (best_official_Lmix13.pt, ..., best_official_Lmix.pt for all five)."
+  ],
+  "run_name": "mappo_mix_v16",
+  "seed": 0,
+  "critic_type": "mappo",
+  "noise_sigma": 0.05,
+  "rollout_steps": 64,
+  "envs_total": 512,
+  "replay_fraction": 0.0,
+  "num_threads": 3,
+  "model": {
+    "hidden": 128,
+    "phi_dim": 64,
+    "peer_embed_dim": 32,
+    "init_log_std": -0.5,
+    "min_log_std": -0.916,
+    "normalize_obs": true,
+    "value_norm": true
+  },
+  "ppo": {
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "value_clip_eps": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef_start": 0.005,
+    "ent_coef_end": 0.003,
+    "max_grad_norm": 0.5,
+    "epochs": 5,
+    "num_minibatches": 4,
+    "target_kl": 0.02,
+    "anneal_lr": true
+  },
+  "reward_scaling": true,
+  "env_kwargs": {
+    "progress_weight": 10.0,
+    "alignment_weight": 4.0,
+    "contact_bonus": 0.005,
+    "effort_penalty_weight": 0.01,
+    "success_bonus": 50.0,
+    "wall_collision_penalty": 0.05,
+    "gate_contact_on_progress": true,
+    "contact_progress_eps": 0.001,
+    "couch_mass": 20.0,
+    "position_weight": 1.0,
+    "near_goal_rot_boost": 1.0,
+    "near_goal_radius": 0.5,
+    "shape_aware_spawn": true,
+    "precision_weight": 10.0,
+    "precision_rot_scale": 0.1,
+    "precision_dist_scale": 0.1,
+    "safe_spawn": true,
+    "fix_goal_distance": true,
+    "corridor_inset": true,
+    "lidar_rays": 16,
+    "lidar_range": 2.0,
+    "couch_lidar_rays": 16,
+    "couch_lidar_range": 3.0,
+    "solid_walls": true,
+    "max_steps_by_level": {
+      "2": 1000,
+      "5": 1000
+    },
+    "route_progress": true
+  },
+  "eval": {
+    "every": 100,
+    "num_envs": 100
+  },
+  "checkpoint_every": 10,
+  "final_eval": {
+    "pos_tol": 0.2,
+    "rot_tol": 0.15,
+    "max_steps": 500,
+    "team_sizes": [
+      2
+    ]
+  },
+  "track_best_official": true,
+  "phases": [
+    {
+      "name": "V16-L1L3",
+      "level_mix": {
+        "1": 0.6,
+        "3": 0.4
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 150,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.25
+      }
+    },
+    {
+      "name": "V16-addL4",
+      "level_mix": {
+        "1": 0.35,
+        "3": 0.15,
+        "4": 0.5
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.75,
+      "max_iterations": 300,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.25
+      }
+    },
+    {
+      "name": "V16-addL2",
+      "level_mix": {
+        "1": 0.3,
+        "2": 0.4,
+        "3": 0.1,
+        "4": 0.2
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.7,
+      "max_iterations": 300,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.25
+      }
+    },
+    {
+      "name": "V16-addL5",
+      "level_mix": {
+        "1": 0.3,
+        "2": 0.15,
+        "3": 0.1,
+        "4": 0.15,
+        "5": 0.3
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.7,
+      "max_iterations": 350,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.25
+      }
+    },
+    {
+      "name": "V16-tight",
+      "level_mix": {
+        "1": 0.3,
+        "2": 0.15,
+        "3": 0.1,
+        "4": 0.15,
+        "5": 0.3
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 200,
+      "max_steps": 800,
+      "pos_tol": 0.25,
+      "rot_tol": 0.2,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    },
+    {
+      "name": "V16-official",
+      "level_mix": {
+        "1": 0.3,
+        "2": 0.15,
+        "3": 0.1,
+        "4": 0.15,
+        "5": 0.3
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.95,
+      "max_iterations": 350,
+      "max_steps": 500,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    }
+  ],
+  "init_checkpoint": "checkpoints/mappo_l1_v13_s{seed}/latest.pt",
+  "init_expand_sensing": true
+}

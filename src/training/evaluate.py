@@ -50,6 +50,8 @@ def policy_act_fn(policy, deterministic: bool = True) -> Callable:
         a = a.clamp(-1, 1).view(B, N, 2)
         return [a[:, i] for i in range(N)]
 
+    # Env settings the policy was trained with that change its inputs (v15 lidar); rollouts pass them to the env.
+    act.env_kwargs = dict(policy.config.get("sensing", {})) if hasattr(policy, "config") else {}
     return act
 
 
@@ -77,8 +79,8 @@ def random_act_fn() -> Callable:
     return act
 
 
-def scripted_act_fn() -> Callable:
-    ctrl = ScriptedPrivilegedController()
+def scripted_act_fn(**kwargs) -> Callable:
+    ctrl = ScriptedPrivilegedController(**kwargs)
 
     def act(obs, env):
         return ctrl.act(env)
@@ -105,6 +107,9 @@ def run_episodes(
     deadlock_disp: float = 0.05,
     couch_mass: Optional[float] = None,   # None = LayoutConfig default (40 kg); must match training
     shape_aware_spawn: bool = False,      # must match training (start-state distribution)
+    safe_spawn: bool = False,             # move overlapping starts to free slots (valid starts unchanged)
+    fix_goal_distance: bool = False,      # L1: never start the couch next to the goal
+    env_extra: Optional[Dict] = None,     # other scenario kwargs (e.g. corridor_inset, lidar settings)
 ) -> Dict[str, float]:
     """Runs exactly one episode per parallel env and returns aggregate metrics."""
     seed = val_seed(level, n_agents) if seed is None else seed
@@ -114,13 +119,15 @@ def run_episodes(
             layout=layout, seed=seed, noise_sigma=noise_sigma, max_steps=max_steps,
             body_design=body_design, obs_mode="structured",
             success_pos_tol=pos_tol, success_rot_tol=rot_tol, couch_mass=couch_mass,
-            shape_aware_spawn=shape_aware_spawn,
+            shape_aware_spawn=shape_aware_spawn, safe_spawn=safe_spawn, fix_goal_distance=fix_goal_distance,
+            **{**getattr(act_fn, "env_kwargs", {}), **(env_extra or {})},
         )
         if hasattr(act_fn, "reset"):
             act_fn.reset()
         obs = env.reset()
         sc = env.scenario
         dev = env.device
+        max_steps = int(sc.max_steps)   # may be raised per layout (env_extra max_steps_by_level)
         B = num_envs
         init_dist = torch.linalg.vector_norm(sc.couch.state.pos - sc.goal.state.pos, dim=-1)
         finished = torch.zeros(B, dtype=torch.bool, device=dev)

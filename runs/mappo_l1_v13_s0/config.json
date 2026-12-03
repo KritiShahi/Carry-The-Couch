@@ -1,0 +1,180 @@
+{
+  "run_id": "mappo_l1_v13_s0",
+  "config": {
+    "run_name": "mappo_l1_v13",
+    "seed": 0,
+    "critic_type": "mappo",
+    "noise_sigma": 0.05,
+    "rollout_steps": 128,
+    "envs_per_group": 256,
+    "replay_fraction": 0.5,
+    "num_threads": 3,
+    "model": {
+      "hidden": 128,
+      "phi_dim": 64,
+      "peer_embed_dim": 32,
+      "init_log_std": -0.5,
+      "normalize_obs": true,
+      "min_log_std": -0.916,
+      "value_norm": true
+    },
+    "ppo": {
+      "lr": 0.0003,
+      "adam_eps": 1e-05,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "clip_eps": 0.2,
+      "value_clip_eps": 0.2,
+      "vf_coef": 0.5,
+      "ent_coef_start": 0.01,
+      "ent_coef_end": 0.003,
+      "max_grad_norm": 0.5,
+      "epochs": 5,
+      "num_minibatches": 4,
+      "target_kl": 0.02,
+      "anneal_lr": true
+    },
+    "reward_scaling": true,
+    "env_kwargs": {
+      "progress_weight": 10.0,
+      "alignment_weight": 4.0,
+      "contact_bonus": 0.005,
+      "effort_penalty_weight": 0.01,
+      "success_bonus": 50.0,
+      "wall_collision_penalty": 0.05,
+      "gate_contact_on_progress": true,
+      "contact_progress_eps": 0.001,
+      "couch_mass": 20.0,
+      "position_weight": 1.0,
+      "near_goal_rot_boost": 1.0,
+      "near_goal_radius": 0.5,
+      "shape_aware_spawn": true,
+      "precision_weight": 10.0,
+      "precision_rot_scale": 0.1,
+      "precision_dist_scale": 0.1
+    },
+    "eval": {
+      "every": 50,
+      "num_envs": 100
+    },
+    "checkpoint_every": 10,
+    "phases": [
+      {
+        "name": "2A-behind",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 1.0
+        }
+      },
+      {
+        "name": "2A-mixed",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 150,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.5
+        }
+      },
+      {
+        "name": "2A",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 500,
+        "max_steps": 800,
+        "pos_tol": 0.3,
+        "rot_tol": 0.3,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0
+        }
+      },
+      {
+        "name": "2A-tight",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.85,
+        "max_iterations": 400,
+        "max_steps": 800,
+        "pos_tol": 0.25,
+        "rot_tol": 0.2,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0,
+          "hold_steps": 10,
+          "settle_penalty": 0.5
+        }
+      },
+      {
+        "name": "2A-official",
+        "level": 1,
+        "team_sizes": [
+          2
+        ],
+        "threshold": 0.95,
+        "max_iterations": 500,
+        "max_steps": 500,
+        "pos_tol": 0.2,
+        "rot_tol": 0.15,
+        "epochs": 5,
+        "env_kwargs": {
+          "spawn_behind_prob": 0.0,
+          "hold_steps": 10,
+          "settle_penalty": 0.5
+        }
+      }
+    ],
+    "final_eval": {
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "max_steps": 500,
+      "team_sizes": [
+        2
+      ]
+    },
+    "_comment": [
+      "v13: L1 from scratch, aimed at 90-95% at both training and official tolerances for every seed.",
+      "Based on the v12 failure breakdown: ~75-80% of failures were precision/settling near the goal (no wall failures).",
+      "1. Tolerance curriculum 0.3 m/17 deg -> 0.25 m/11.5 deg -> 0.2 m/8.6 deg, last phase at the official 500 steps.",
+      "2. Precision potential (precision_weight 10, exp(-rot/0.1)*exp(-dist/0.1)), paid as a difference so it can't be farmed.",
+      "3. Hold 10 steps (0.5 s) inside the tolerances + settle_penalty on couch speed near the goal, from phase 2A-tight on.",
+      "4. MAPPO paper (Yu et al. 2022): value normalization, 4 minibatches (was 16), 256 envs (was 128), clip 0.2.",
+      "5. Entropy 0.01 -> 0.003; wall penalty 0.05 (v12 lesson); best checkpoint tracked at official tolerances on validation seeds.",
+      "Everything else as v10 (gamma 0.995, positioning reward, near-goal rotation boost, spawn-behind curriculum)."
+    ],
+    "track_best_official": true
+  },
+  "versions": {
+    "python": "3.12.7",
+    "torch": "2.15.0",
+    "vmas": "1.5.2",
+    "numpy": "2.5.4",
+    "platform": "macOS-15.5-arm64-arm-64bit",
+    "git_commit": "unavailable (no commits yet)"
+  },
+  "seed_convention": {
+    "train": "seed*1000 + phase*50 + group",
+    "val": "10000 + 100*level + N",
+    "hidden_test": "20000+ (unused in M2)"
+  }
+}

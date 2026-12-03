@@ -1,0 +1,208 @@
+{
+  "_comment": [
+    "v15: all five layouts at once, 2 agents, FROM SCRATCH, with lidar. Everything else is the v13 setup (reward, model, PPO, phases).",
+    "1. Lidar: each agent gets 16 rays (range 2 m, fixed to its heading) reading the distance to walls and the arena edge,",
+    "   appended to its local observation (20 -> 36 inputs). The couch and teammates are not hit (already observed).",
+    "   The critic also gets 16 couch-centred rays (range 3 m) in its global state (21 -> 37); the actor never sees those.",
+    "3. L3 corridor_inset on (couch starts at x ~ -1.6 instead of -2.8, goal at ~1.6): the original start put the couch's back",
+    "   end outside the arena, so no agent could push it. safe_spawn and fix_goal_distance on (also repair behind-starts on L2-L5).",
+    "2. Layout mix: every phase trains on L1-L5 together, each layout its own env group sized by its share of envs_total 512:",
+    "   L1 15% (77 envs), L2 20% (102), L3 20% (102), L4 20% (102), L5 25% (128).",
+    "4. Speed (to fit ~4.5 h for 3 seeds): 512 envs x 64 rollout steps per iteration (v13: 256 x 128), i.e. the same 32,768",
+    "   steps per iteration; per-step simulator overhead is paid once per layout group, so more envs and fewer steps is faster",
+    "   (measured 9.6 s vs 13 s per iteration with 3 seeds in parallel).",
+    "5. Phases = v13's curriculum on the mix with trimmed budgets (1,400 vs 1,700 iterations): spawn-behind 100 -> mixed spawn 100",
+    "   -> main 500 -> tight 250 -> official 450 (v13 never finished the first two early; its tight phase took 50-250).",
+    "   A phase advances early only when EVERY layout reaches its threshold on validation seeds; otherwise it runs its full budget.",
+    "6. Validation every 100 iterations (and at each phase end), 100 episodes per layout; best checkpoint by mean",
+    "   official-tolerance success over the 5 layouts."
+  ],
+  "run_name": "mappo_mix_v15",
+  "seed": 0,
+  "critic_type": "mappo",
+  "noise_sigma": 0.05,
+  "rollout_steps": 64,
+  "envs_total": 512,
+  "replay_fraction": 0.0,
+  "num_threads": 3,
+  "model": {
+    "hidden": 128,
+    "phi_dim": 64,
+    "peer_embed_dim": 32,
+    "init_log_std": -0.5,
+    "min_log_std": -0.916,
+    "normalize_obs": true,
+    "value_norm": true
+  },
+  "ppo": {
+    "lr": 0.0003,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "clip_eps": 0.2,
+    "value_clip_eps": 0.2,
+    "vf_coef": 0.5,
+    "ent_coef_start": 0.01,
+    "ent_coef_end": 0.003,
+    "max_grad_norm": 0.5,
+    "epochs": 5,
+    "num_minibatches": 4,
+    "target_kl": 0.02,
+    "anneal_lr": true
+  },
+  "reward_scaling": true,
+  "env_kwargs": {
+    "progress_weight": 10.0,
+    "alignment_weight": 4.0,
+    "contact_bonus": 0.005,
+    "effort_penalty_weight": 0.01,
+    "success_bonus": 50.0,
+    "wall_collision_penalty": 0.05,
+    "gate_contact_on_progress": true,
+    "contact_progress_eps": 0.001,
+    "couch_mass": 20.0,
+    "position_weight": 1.0,
+    "near_goal_rot_boost": 1.0,
+    "near_goal_radius": 0.5,
+    "shape_aware_spawn": true,
+    "precision_weight": 10.0,
+    "precision_rot_scale": 0.1,
+    "precision_dist_scale": 0.1,
+    "safe_spawn": true,
+    "fix_goal_distance": true,
+    "corridor_inset": true,
+    "lidar_rays": 16,
+    "lidar_range": 2.0,
+    "couch_lidar_rays": 16,
+    "couch_lidar_range": 3.0
+  },
+  "eval": {
+    "every": 100,
+    "num_envs": 100
+  },
+  "checkpoint_every": 10,
+  "final_eval": {
+    "pos_tol": 0.2,
+    "rot_tol": 0.15,
+    "max_steps": 500,
+    "team_sizes": [
+      2
+    ]
+  },
+  "track_best_official": true,
+  "phases": [
+    {
+      "name": "MIX-behind",
+      "level_mix": {
+        "1": 0.15,
+        "2": 0.2,
+        "3": 0.2,
+        "4": 0.2,
+        "5": 0.25
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 100,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 1.0
+      }
+    },
+    {
+      "name": "MIX-mixed",
+      "level_mix": {
+        "1": 0.15,
+        "2": 0.2,
+        "3": 0.2,
+        "4": 0.2,
+        "5": 0.25
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 100,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.5
+      }
+    },
+    {
+      "name": "MIX",
+      "level_mix": {
+        "1": 0.15,
+        "2": 0.2,
+        "3": 0.2,
+        "4": 0.2,
+        "5": 0.25
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 500,
+      "max_steps": 800,
+      "pos_tol": 0.3,
+      "rot_tol": 0.3,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0
+      }
+    },
+    {
+      "name": "MIX-tight",
+      "level_mix": {
+        "1": 0.15,
+        "2": 0.2,
+        "3": 0.2,
+        "4": 0.2,
+        "5": 0.25
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.85,
+      "max_iterations": 250,
+      "max_steps": 800,
+      "pos_tol": 0.25,
+      "rot_tol": 0.2,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    },
+    {
+      "name": "MIX-official",
+      "level_mix": {
+        "1": 0.15,
+        "2": 0.2,
+        "3": 0.2,
+        "4": 0.2,
+        "5": 0.25
+      },
+      "team_sizes": [
+        2
+      ],
+      "threshold": 0.95,
+      "max_iterations": 450,
+      "max_steps": 500,
+      "pos_tol": 0.2,
+      "rot_tol": 0.15,
+      "epochs": 5,
+      "env_kwargs": {
+        "spawn_behind_prob": 0.0,
+        "hold_steps": 10,
+        "settle_penalty": 0.5
+      }
+    }
+  ]
+}

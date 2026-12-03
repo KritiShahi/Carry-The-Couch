@@ -53,7 +53,9 @@ def global_state(scenario) -> Dict[str, torch.Tensor]:
             torch.stack([err.sin(), err.cos()], -1),
             t_frac,
             onehot,
-        ],
+        ]
+        # v15: critic-only couch lidar (walls / arena edge around the couch); absent when couch_lidar_rays == 0
+        + ([scenario.couch_lidar()] if getattr(scenario, "couch_lidar_rays", 0) > 0 else []),
         dim=-1,
     )
     agents = []
@@ -75,7 +77,7 @@ def build_step_batch(obs_list, scenario, with_global: bool = True) -> Dict[str, 
     if with_global:
         g = global_state(scenario)
         b, n = batch["obs_flat"].shape[:2]
-        batch["global_flat"] = g["global_flat"].unsqueeze(1).expand(b, n, GLOBAL_DIM)
+        batch["global_flat"] = g["global_flat"].unsqueeze(1).expand(b, n, g["global_flat"].shape[-1])
         batch["agent_set"] = g["agent_set"].unsqueeze(1).expand(b, n, n, AGENT_STATE_DIM)
         batch["agent_mask"] = torch.ones(b, n, n, dtype=torch.bool, device=batch["obs_flat"].device)
     return batch
@@ -83,7 +85,8 @@ def build_step_batch(obs_list, scenario, with_global: bool = True) -> Dict[str, 
 
 def flatten_agents(batch: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:
     """(B, N, ...) -> (B*N, ...) for the network."""
-    return {k: v.reshape(-1, *v.shape[2:]) for k, v in batch.items()}
+    # explicit B*N (not -1): with one agent the teammate tensors have zero size and -1 would be ambiguous
+    return {k: v.reshape(v.shape[0] * v.shape[1], *v.shape[2:]) for k, v in batch.items()}
 
 
 def pad_dim(x: torch.Tensor, dim: int, size: int, value=0) -> torch.Tensor:

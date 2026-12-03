@@ -1,0 +1,277 @@
+{
+ "level": 4,
+ "sizes": {
+  "2": {
+   "episodes": 100,
+   "success_rate": 0.81,
+   "role_share": {
+    "free": 0.18084389323267727,
+    "anchor": 0.0001752493933674845,
+    "push": 0.6702750067403613,
+    "steer": 0.014882717713669452,
+    "other": 0.1338231329199245
+   },
+   "dominant_share": 0.725316199329988,
+   "dominant_share_null": 0.7048744812681531,
+   "switches_per_10s": 5.563677413229832,
+   "contact_dominant_share": 0.8437499597161703,
+   "contact_dominant_share_null": 0.8469266554602641,
+   "bout_s": {
+    "free": 0.9806286549707602,
+    "anchor": 0.2166666666666667,
+    "push": 3.6134447674418606,
+    "steer": 0.34936708860759497,
+    "other": 0.6388030888030888
+   },
+   "bout_s_median": {
+    "free": 0.7000000000000001,
+    "anchor": 0.30000000000000004,
+    "push": 2.7,
+    "steer": 0.30000000000000004,
+    "other": 0.4
+   },
+   "specialisation": 0.05972393563817316,
+   "specialisation_null": 0.0026138168803549588,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "3": {
+   "episodes": 100,
+   "success_rate": 0.93,
+   "role_share": {
+    "free": 0.224935745809398,
+    "anchor": 0.0,
+    "push": 0.6078702423739748,
+    "steer": 0.017817098270512702,
+    "other": 0.14937691354611454
+   },
+   "dominant_share": 0.6476402483099618,
+   "dominant_share_null": 0.6336714203006552,
+   "switches_per_10s": 6.958786907610602,
+   "contact_dominant_share": 0.791243954909174,
+   "contact_dominant_share_null": 0.7969490765873743,
+   "bout_s": {
+    "free": 0.9403681506849314,
+    "anchor": null,
+    "push": 2.6290522586359613,
+    "steer": 0.32706766917293234,
+    "other": 0.5882258064516129
+   },
+   "bout_s_median": {
+    "free": 0.7000000000000001,
+    "anchor": null,
+    "push": 1.85,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.0604514292496064,
+   "specialisation_null": 0.003198955611289268,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "4": {
+   "episodes": 100,
+   "success_rate": 0.96,
+   "role_share": {
+    "free": 0.2651671036474063,
+    "anchor": 0.0,
+    "push": 0.5511267465401082,
+    "steer": 0.020427466728618365,
+    "other": 0.16327868308386712
+   },
+   "dominant_share": 0.5967165112725291,
+   "dominant_share_null": 0.5787483343047769,
+   "switches_per_10s": 8.00296154700556,
+   "contact_dominant_share": 0.7659661002124624,
+   "contact_dominant_share_null": 0.7694186757716764,
+   "bout_s": {
+    "free": 0.9585782843431314,
+    "anchor": null,
+    "push": 2.0848713119899562,
+    "steer": 0.3345108695652175,
+    "other": 0.5740665110851809
+   },
+   "bout_s_median": {
+    "free": 0.7000000000000001,
+    "anchor": null,
+    "push": 1.4500000000000002,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.06379027209616418,
+   "specialisation_null": 0.003886309033903038,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "5": {
+   "episodes": 100,
+   "success_rate": 0.94,
+   "role_share": {
+    "free": 0.3152981395043061,
+    "anchor": 1.314837946223128e-05,
+    "push": 0.4904608507001512,
+    "steer": 0.019998685162053775,
+    "other": 0.1742291762540267
+   },
+   "dominant_share": 0.5659322547492143,
+   "dominant_share_null": 0.521234071790592,
+   "switches_per_10s": 8.24632305118176,
+   "contact_dominant_share": 0.7312620235198833,
+   "contact_dominant_share_null": 0.738378094452498,
+   "bout_s": {
+    "free": 1.075336322869955,
+    "anchor": 0.1,
+    "push": 1.7712250712250714,
+    "steer": 0.336504424778761,
+    "other": 0.6241639189825718
+   },
+   "bout_s_median": {
+    "free": 0.8,
+    "anchor": 0.1,
+    "push": 1.25,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.0817186603728145,
+   "specialisation_null": 0.003995044824232305,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "6": {
+   "episodes": 100,
+   "success_rate": 0.96,
+   "role_share": {
+    "free": 0.3522357723577236,
+    "anchor": 0.0,
+    "push": 0.45176716350496837,
+    "steer": 0.02144308943089431,
+    "other": 0.17455397470641373
+   },
+   "dominant_share": 0.5502052406826659,
+   "dominant_share_null": 0.48211224355647153,
+   "switches_per_10s": 8.676319286408608,
+   "contact_dominant_share": 0.7116500479533596,
+   "contact_dominant_share_null": 0.7123473001152496,
+   "bout_s": {
+    "free": 1.1249188604399567,
+    "anchor": null,
+    "push": 1.610648148148148,
+    "steer": 0.3296875,
+    "other": 0.6083628492719403
+   },
+   "bout_s_median": {
+    "free": 0.8,
+    "anchor": null,
+    "push": 1.1,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.0860031320267254,
+   "specialisation_null": 0.004012505527365131,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "8": {
+   "episodes": 100,
+   "success_rate": 0.98,
+   "role_share": {
+    "free": 0.3844445017359321,
+    "anchor": 0.00010312467773538208,
+    "push": 0.4177580695060328,
+    "steer": 0.020569076346636416,
+    "other": 0.17712522773366332
+   },
+   "dominant_share": 0.5244066827820132,
+   "dominant_share_null": 0.44833761925077087,
+   "switches_per_10s": 9.152626823597844,
+   "contact_dominant_share": 0.6924779043414071,
+   "contact_dominant_share_null": 0.6851379763089313,
+   "bout_s": {
+    "free": 1.17169984284966,
+    "anchor": 1.2000000000000002,
+    "push": 1.3477127807041864,
+    "steer": 0.3199866310160428,
+    "other": 0.5991569767441861
+   },
+   "bout_s_median": {
+    "free": 0.8,
+    "anchor": 1.2000000000000002,
+    "push": 0.9,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.08257106802401017,
+   "specialisation_null": 0.0042765366973544746,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "10": {
+   "episodes": 100,
+   "success_rate": 0.99,
+   "role_share": {
+    "free": 0.41624493567417725,
+    "anchor": 0.0,
+    "push": 0.38423128864880235,
+    "steer": 0.022780581420143577,
+    "other": 0.17674319425687682
+   },
+   "dominant_share": 0.5317988514418861,
+   "dominant_share_null": 0.4418517249745066,
+   "switches_per_10s": 9.125440482172795,
+   "contact_dominant_share": 0.6834663801123744,
+   "contact_dominant_share_null": 0.669785875602682,
+   "bout_s": {
+    "free": 1.2711417408291732,
+    "anchor": null,
+    "push": 1.2548166202414113,
+    "steer": 0.3438841201716738,
+    "other": 0.6174819965234667
+   },
+   "bout_s_median": {
+    "free": 0.8500000000000001,
+    "anchor": null,
+    "push": 0.8500000000000001,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.09080810548792258,
+   "specialisation_null": 0.004447838465149905,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  },
+  "12": {
+   "episodes": 100,
+   "success_rate": 0.99,
+   "role_share": {
+    "free": 0.45079280334343713,
+    "anchor": 0.0,
+    "push": 0.35650603931294206,
+    "steer": 0.01901637273812804,
+    "other": 0.17368478460549278
+   },
+   "dominant_share": 0.5353050795708074,
+   "dominant_share_null": 0.45389200741524566,
+   "switches_per_10s": 8.636098463400895,
+   "contact_dominant_share": 0.6796882003848825,
+   "contact_dominant_share_null": 0.6601374363566553,
+   "bout_s": {
+    "free": 1.4617367833209234,
+    "anchor": null,
+    "push": 1.1765915119363397,
+    "steer": 0.3501585623678647,
+    "other": 0.6328069441539428
+   },
+   "bout_s_median": {
+    "free": 0.9500000000000001,
+    "anchor": null,
+    "push": 0.8,
+    "steer": 0.30000000000000004,
+    "other": 0.45
+   },
+   "specialisation": 0.0930604558433582,
+   "specialisation_null": 0.004618258505767402,
+   "specialisation_p": 0.004975124378109453,
+   "episodes_analysed": 100
+  }
+ }
+}

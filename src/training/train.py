@@ -32,7 +32,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.models.shared_policy import SharedActorCritic  # noqa: E402
+from src.models.shared_policy import OBS_FLAT_DIM, SharedActorCritic  # noqa: E402
 from src.training.buffer import concat_batches  # noqa: E402
 from src.training.collector import EnvGroup, RewardScaler  # noqa: E402
 from src.training.evaluate import policy_act_fn, run_episodes  # noqa: E402
@@ -99,16 +99,135 @@ def environment_versions() -> Dict[str, str]:
 
 
 # ------------------------------------------------------------------------------ helpers
+SENSING_KEYS = ("lidar_rays", "lidar_range", "couch_lidar_rays", "couch_lidar_range")
+
+
+def sensing_kwargs(cfg: Dict) -> Dict:
+    """Env settings that change the observation/critic-state width (v15 lidar); {} when lidar is off."""
+    ek = cfg.get("env_kwargs", {})
+    if int(ek.get("lidar_rays", 0)) <= 0 and int(ek.get("couch_lidar_rays", 0)) <= 0:
+        return {}
+    return {k: ek[k] for k in SENSING_KEYS if k in ek}
+
+
 def build_policy(cfg: Dict) -> SharedActorCritic:
     m = cfg["model"]
+    sense = sensing_kwargs(cfg)
+    mappo = cfg["critic_type"] == "mappo"
     return SharedActorCritic(
         critic_type=cfg["critic_type"],
-        global_dim=GLOBAL_DIM if cfg["critic_type"] == "mappo" else 0,
-        agent_state_dim=AGENT_STATE_DIM if cfg["critic_type"] == "mappo" else 0,
+        global_dim=(GLOBAL_DIM + int(sense.get("couch_lidar_rays", 0))) if mappo else 0,
+        agent_state_dim=AGENT_STATE_DIM if mappo else 0,
         hidden=m["hidden"], phi_dim=m["phi_dim"], peer_embed_dim=m["peer_embed_dim"],
         init_log_std=m["init_log_std"], normalize_obs=m["normalize_obs"],
-        min_log_std=m.get("min_log_std", -5.0),
+        min_log_std=m.get("min_log_std", -5.0), value_norm=m.get("value_norm", False),
+        obs_dim=OBS_FLAT_DIM + int(sense.get("lidar_rays", 0)), sensing=sense or None,
     )
+
+
+def phase_levels(phase: Dict) -> List[int]:
+    """Levels a phase trains on: the keys of level_mix (v15 mixed-layout phase) or just phase['level']."""
+    if phase.get("level_mix"):
+        return sorted(int(k) for k in phase["level_mix"])
+    return [phase["level"]]
+
+
+def phase_tag(phase: Dict) -> str:
+    """Name used for a phase's best checkpoints. Mixed phases over all five layouts keep v15's "mix"; a mix over fewer
+    layouts (v16's staged phases) is tagged by its layouts, e.g. "mix13", so a best score on an easier subset can never
+    stand in for the best on the full set."""
+    if not phase.get("level_mix"):
+        return str(phase["level"])
+    lv = phase_levels(phase)
+    return "mix" if lv == [1, 2, 3, 4, 5] else "mix" + "".join(str(x) for x in lv)
+
+
+# ------------------------------------------------------------------------------ v16: add sensing to a trained policy
+_SENSING_CONFIG_KEYS = ("obs_dim", "global_dim", "sensing")
+
+
+@torch.no_grad()
+def sensing_stats(cfg: Dict, levels=(1, 2, 3, 4, 5), envs_per_level: int = 64) -> Dict[str, torch.Tensor]:
+    """Mean / variance of the lidar readings (agent rays, couch rays) over start states of the given layouts, used to
+    initialise the new observation-normaliser entries when lidar is added to a trained policy (expand_for_sensing).
+    The normaliser's sample count is shared by all inputs and is already ~1e8 for a trained policy, so these entries
+    barely move afterwards: starting them from real data matters."""
+    from src.env.wrappers import make_couch_env
+    from src.training.state import build_step_batch
+    ek = dict(cfg.get("env_kwargs", {}))
+    agent_rows, couch_rows = [], []
+    for i, lv in enumerate(levels):
+        env = make_couch_env(num_envs=envs_per_level, n_agents=2, layout_level=lv, seed=90000 + i,
+                             noise_sigma=cfg["noise_sigma"], max_steps=500, obs_mode="structured", **ek)
+        obs = env.reset()
+        for o in obs:
+            agent_rows.append(o["obs_flat"][:, OBS_FLAT_DIM:])
+        g = build_step_batch(obs, env.scenario)["global_flat"]
+        couch_rows.append(g.reshape(-1, g.shape[-1])[:, GLOBAL_DIM:])
+    a, c = torch.cat(agent_rows), torch.cat(couch_rows)
+    return {"obs_mean": a.mean(0), "obs_var": a.var(0, unbiased=False).clamp(min=1e-2),
+            "global_mean": c.mean(0), "global_var": c.var(0, unbiased=False).clamp(min=1e-2)}
+
+
+def _spread(old: torch.Tensor, segments, new_width: int, dim: int = -1) -> torch.Tensor:
+    """Copy slices of `old` into a zero tensor of width new_width along dim. segments: [(old_start, old_end, new_start)]."""
+    shape = list(old.shape)
+    shape[dim] = new_width
+    out = torch.zeros(shape, dtype=old.dtype)
+    for a, b, n in segments:
+        out.narrow(dim, n, b - a).copy_(old.narrow(dim, a, b - a))
+    return out
+
+
+@torch.no_grad()
+def expand_for_sensing(old_sd: Dict[str, torch.Tensor], old_cfg: Dict, policy: SharedActorCritic,
+                       stats: Optional[Dict[str, torch.Tensor]] = None) -> None:
+    """Load a policy trained WITHOUT lidar (e.g. v13) into `policy`, which has lidar inputs (v15 layout: 16 agent rays
+    appended to the 20 local inputs; 16 couch rays appended to the critic's 21 global inputs).
+
+    The weights reading the new inputs are set to 0 and every other weight is copied, so the expanded policy computes
+    exactly what the old one did (the first layer of each trunk is Linear -> LayerNorm, and zero columns leave its
+    output unchanged) until training starts using the lidar. New normaliser entries start from `stats`.
+    """
+    new_cfg = policy.config
+    diff = {k for k in set(old_cfg) | set(new_cfg) if old_cfg.get(k) != new_cfg.get(k)}
+    if not diff <= set(_SENSING_CONFIG_KEYS):
+        raise ValueError(f"expand_for_sensing: model configs differ beyond sensing: {sorted(diff - set(_SENSING_CONFIG_KEYS))}")
+    o_old, o_new = old_cfg.get("obs_dim", OBS_FLAT_DIM), new_cfg.get("obs_dim", OBS_FLAT_DIM)
+    g_old, g_new = old_cfg.get("global_dim", 0), new_cfg.get("global_dim", 0)
+    if o_new < o_old or g_new < g_old:
+        raise ValueError("expand_for_sensing only adds inputs")
+    pe = new_cfg["peer_embed_dim"]
+    target = policy.state_dict()
+    out = {}
+    for k, v in old_sd.items():
+        if k not in target:
+            raise ValueError(f"expand_for_sensing: unexpected key {k}")
+        t = target[k]
+        if k in ("obs_rms.mean", "obs_rms.var", "global_rms.mean", "global_rms.var"):
+            w_new = o_new if k.startswith("obs") else g_new
+            fill = torch.zeros(w_new) if k.endswith("mean") else torch.ones(w_new)
+            fill[: v.shape[0]] = v
+            if stats is not None and w_new > v.shape[0]:
+                key = ("obs_" if k.startswith("obs") else "global_") + k.split(".")[-1]
+                fill[v.shape[0]:] = stats[key]
+            out[k] = fill
+        elif k == "actor_trunk.0.weight":
+            out[k] = _spread(v, [(0, o_old, 0), (o_old, o_old + pe, o_new)], t.shape[1])
+        elif k == "critic_trunk.0.weight":
+            segs = [(0, o_old, 0), (o_old, o_old + pe, o_new)]                       # local obs, peers
+            if new_cfg["critic_type"] == "mappo":
+                segs += [(o_old + pe, o_old + pe + g_old, o_new + pe),                # global state
+                         (o_old + pe + g_old, o_old + pe + g_old + pe, o_new + pe + g_new)]   # team encoder
+            out[k] = _spread(v, segs, t.shape[1])
+        else:
+            if v.shape != t.shape:
+                raise ValueError(f"expand_for_sensing: shape mismatch for {k}: {tuple(v.shape)} vs {tuple(t.shape)}")
+            out[k] = v
+    missing = set(target) - set(out)
+    if missing:
+        raise ValueError(f"expand_for_sensing: checkpoint lacks {sorted(missing)}")
+    policy.load_state_dict(out)
 
 
 def save_checkpoint(path: Path, policy, algo: MAPPO, scaler, cfg, state: Dict) -> None:
@@ -147,6 +266,16 @@ def make_groups(cfg: Dict, phase: Dict, phase_idx: int, all_levels_so_far: List[
     common = dict(noise_sigma=cfg["noise_sigma"], max_steps=phase["max_steps"],
                   pos_tol=phase["pos_tol"], rot_tol=phase["rot_tol"], with_global=with_global,
                   env_kwargs={**cfg.get("env_kwargs", {}), **phase.get("env_kwargs", {})})
+    if phase.get("level_mix"):
+        # v15: one group per layout, sized by its share of envs_total (per team size); no separate replay group
+        # because every layout is already in the batch.
+        total = cfg["envs_total"]
+        for i, lv in enumerate(phase_levels(phase)):
+            share = float(phase["level_mix"][str(lv)])
+            for j, n in enumerate(phase["team_sizes"]):
+                groups.append(EnvGroup(level=lv, n_agents=n, num_envs=max(int(round(share * total)), 4),
+                                       seed=base_seed + 5 * i + j, **common))
+        return groups
     n_main = cfg["envs_per_group"]
     for j, n in enumerate(phase["team_sizes"]):
         groups.append(EnvGroup(level=phase["level"], n_agents=n, num_envs=n_main, seed=base_seed + j, **common))
@@ -170,6 +299,12 @@ def evaluate_phase(policy, cfg: Dict, level: int, team_sizes: List[int], pos_tol
             num_envs=cfg["eval"]["num_envs"], max_steps=max_steps, pos_tol=pos_tol, rot_tol=rot_tol,
             noise_sigma=cfg["noise_sigma"], couch_mass=cfg.get("env_kwargs", {}).get("couch_mass"),
             shape_aware_spawn=bool(cfg.get("env_kwargs", {}).get("shape_aware_spawn", False)),
+            safe_spawn=bool(cfg.get("env_kwargs", {}).get("safe_spawn", False)),
+            fix_goal_distance=bool(cfg.get("env_kwargs", {}).get("fix_goal_distance", False)),
+            env_extra={"corridor_inset": bool(cfg.get("env_kwargs", {}).get("corridor_inset", False)),
+                       **{k: cfg["env_kwargs"][k] for k in ("solid_walls", "max_steps_by_level")
+                          if k in cfg.get("env_kwargs", {})},
+                       **sensing_kwargs(cfg)},
         ))
     policy.train()
     return rows
@@ -211,9 +346,15 @@ def train(cfg: Dict, run_id: str, out_root: Path = PROJECT_ROOT, verbose: bool =
         # the learning-rate schedule start fresh.
         init_path = PROJECT_ROOT / init_ckpt.format(seed=cfg["seed"])
         ckpt = torch.load(init_path, map_location="cpu", weights_only=False)
-        if ckpt["model_config"] != policy.config:
+        if cfg.get("init_expand_sensing") and ckpt["model_config"] != policy.config:
+            # v16: the checkpoint has no lidar (v13); add lidar inputs with zero weights (starts as the old policy)
+            expand_for_sensing(ckpt["model"], ckpt["model_config"], policy, sensing_stats(cfg))
+            if verbose:
+                print("expanded the checkpoint with zero-weight lidar inputs", flush=True)
+        elif ckpt["model_config"] != policy.config:
             raise ValueError(f"init_checkpoint model config differs from this config: {ckpt['model_config']}")
-        policy.load_state_dict(ckpt["model"])
+        else:
+            policy.load_state_dict(ckpt["model"])
         if scaler is not None and ckpt.get("reward_scaler") is not None:
             scaler.load_state_dict(ckpt["reward_scaler"])
         if verbose:
@@ -231,13 +372,14 @@ def train(cfg: Dict, run_id: str, out_root: Path = PROJECT_ROOT, verbose: bool =
     t_start = time.time()
 
     for p_idx, phase in enumerate(cfg["phases"]):
-        levels_seen.append(phase["level"])
+        p_levels, tag = phase_levels(phase), phase_tag(phase)
+        levels_seen.extend(lv for lv in p_levels if lv not in levels_seen)
         groups = make_groups(cfg, phase, p_idx, levels_seen)
         k_pad = max(g.n_agents for g in groups) - 1
         n_pad = max(g.n_agents for g in groups)
         if verbose:
             desc = ", ".join(f"L{g.level}/N{g.n_agents}x{g.num_envs}" for g in groups)
-            print(f"\n=== Phase {phase['name']} (level {phase['level']}) groups: {desc}", flush=True)
+            print(f"\n=== Phase {phase['name']} (level {tag}) groups: {desc}", flush=True)
         advanced = False
         last_eval = None
         for it in range(phase["max_iterations"]):
@@ -254,9 +396,9 @@ def train(cfg: Dict, run_id: str, out_root: Path = PROJECT_ROOT, verbose: bool =
             upd = algo.update(data, ent_coef, epochs=phase.get("epochs"))
             global_iter += 1
 
-            main_eps = [e for e in episodes if e["level"] == phase["level"]]
+            main_eps = [e for e in episodes if e["level"] in p_levels]
             row = {
-                "iter": global_iter, "phase": phase["name"], "level": phase["level"],
+                "iter": global_iter, "phase": phase["name"], "level": tag,
                 "agent_steps": agent_steps, "wall_time_s": round(time.time() - t_start, 1),
                 "iter_time_s": round(time.time() - t0, 2), "episodes": len(main_eps),
                 "ep_return": np.mean([e["return"] for e in main_eps]) if main_eps else float("nan"),
@@ -282,36 +424,61 @@ def train(cfg: Dict, run_id: str, out_root: Path = PROJECT_ROOT, verbose: bool =
 
             is_last = it + 1 == phase["max_iterations"] or agent_steps >= phase.get("max_agent_steps", float("inf"))
             if (it + 1) % cfg["eval"]["every"] == 0 or is_last:
-                rows = evaluate_phase(policy, cfg, phase["level"], phase["team_sizes"],
-                                      phase["pos_tol"], phase["rot_tol"], phase["max_steps"])
+                rows = []
+                for lv in p_levels:
+                    rows += evaluate_phase(policy, cfg, lv, phase["team_sizes"],
+                                           phase["pos_tol"], phase["rot_tol"], phase["max_steps"])
                 for r in rows:
                     eval_log.log({"iter": global_iter, "phase": phase["name"], "agent_steps": agent_steps, **r})
-                succ = [r["success_rate"] for r in rows]
+                succ = [r["success_rate"] for r in rows]   # mixed phase: every layout must reach the threshold
                 last_eval = rows
                 mean_succ = float(np.mean(succ))
                 if verbose:
-                    print(f"    eval L{phase['level']} success by N: "
-                          + ", ".join(f"N{r['n_agents']}={r['success_rate']:.2f}" for r in rows), flush=True)
-                if mean_succ > best_by_level.get(phase["level"], -1.0):
-                    best_by_level[phase["level"]] = mean_succ
-                    save_checkpoint(ckpt_dir / f"best_L{phase['level']}.pt", policy, algo, scaler, cfg, state)
-                for lv in sorted({g.level for g in groups} - {phase["level"]}):   # practice level(s): forgetting check
+                    print(f"    eval success: "
+                          + ", ".join(f"L{r['level']} N{r['n_agents']}={r['success_rate']:.2f}" for r in rows)
+                          + (f" (mean {mean_succ:.2f})" if len(rows) > 1 else ""), flush=True)
+                if mean_succ > best_by_level.get(tag, -1.0):
+                    best_by_level[tag] = mean_succ
+                    save_checkpoint(ckpt_dir / f"best_L{tag}.pt", policy, algo, scaler, cfg, state)
+                if cfg.get("track_best_official"):
+                    # Best checkpoint by validation success at the OFFICIAL tolerances (comparable across phases whose
+                    # training tolerances differ). Validation seeds only; the test seeds are never used here.
+                    fe = cfg["final_eval"]
+                    off = []
+                    for lv in p_levels:
+                        off += evaluate_phase(policy, cfg, lv, phase["team_sizes"],
+                                              fe["pos_tol"], fe["rot_tol"], fe["max_steps"])
+                    for r in off:
+                        eval_log.log({"iter": global_iter, "phase": phase["name"] + "-official",
+                                      "agent_steps": agent_steps, **r})
+                    off_succ = float(np.mean([r["success_rate"] for r in off]))
+                    if verbose:
+                        print(f"    eval official tolerances: "
+                              + ", ".join(f"L{r['level']}={r['success_rate']:.2f}" for r in off)
+                              + (f" (mean {off_succ:.2f})" if len(off) > 1 else ""), flush=True)
+                    key = f"official_L{tag}"
+                    if off_succ > best_by_level.get(key, -1.0):
+                        best_by_level[key] = off_succ
+                        save_checkpoint(ckpt_dir / f"best_official_L{tag}.pt", policy, algo, scaler, cfg, state)
+                for lv in sorted({g.level for g in groups} - set(p_levels)):   # practice level(s): forgetting check
                     for r in evaluate_phase(policy, cfg, lv, phase["team_sizes"],
                                             phase["pos_tol"], phase["rot_tol"], phase["max_steps"]):
                         eval_log.log({"iter": global_iter, "phase": phase["name"] + "-practice",
                                       "agent_steps": agent_steps, **r})
                         if verbose:
                             print(f"    eval L{lv} (practice) N{r['n_agents']}={r['success_rate']:.2f}", flush=True)
-                if min(succ) >= phase["threshold"]:
+                # success_rate is a float32 mean (e.g. 95/100 -> 0.949999988), so allow for rounding: with
+                # num_envs <= 10,000 episodes a real success-rate step is >= 1e-4, far larger than this tolerance.
+                if min(succ) >= phase["threshold"] - 1e-6:
                     advanced = True
                     break
             if is_last:
                 break
         save_checkpoint(ckpt_dir / "latest.pt", policy, algo, scaler, cfg, state)
         phase_results.append({
-            "phase": phase["name"], "level": phase["level"], "threshold": phase["threshold"],
+            "phase": phase["name"], "level": tag, "threshold": phase["threshold"],
             "reached_threshold": advanced, "iterations": it + 1,
-            "last_eval": {r["n_agents"]: r["success_rate"] for r in (last_eval or [])},
+            "last_eval": {f"L{r['level']}_N{r['n_agents']}": r["success_rate"] for r in (last_eval or [])},
         })
         if verbose:
             status = "PASSED threshold" if advanced else "budget exhausted, advancing anyway (recorded)"

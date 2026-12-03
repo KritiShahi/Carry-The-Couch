@@ -50,6 +50,15 @@ class MAPPO:
         mb_size = max(M // cfg.num_minibatches, 1)
         input_keys = [k for k in ("obs_flat", "peer_feats", "peer_mask", "global_flat", "agent_set", "agent_mask") if k in data]
 
+        # Value normalization (MAPPO paper, Sec 5.1): update the running return statistics once per update, then train
+        # the critic on normalized targets. Stored values are in return units, so normalize them the same way.
+        returns_t, values_t = data["returns"], data["values"]
+        if getattr(self.policy, "value_norm", False):
+            self.policy.ret_rms.update(returns_t.unsqueeze(-1))
+            with torch.no_grad():
+                returns_t = self.policy.normalize_value(returns_t)
+                values_t = self.policy.normalize_value(values_t)
+
         stats = {k: 0.0 for k in ("policy_loss", "value_loss", "entropy", "approx_kl", "clip_frac")}
         n_updates = 0
         early_stop = False
@@ -70,7 +79,7 @@ class MAPPO:
                 adv = (adv - adv.mean()) / (adv.std() + 1e-8)       # per-minibatch normalization
                 pg_loss = torch.max(-adv * ratio, -adv * ratio.clamp(1 - cfg.clip_eps, 1 + cfg.clip_eps)).mean()
 
-                ret, old_v = data["returns"][idx], data["values"][idx]
+                ret, old_v = returns_t[idx], values_t[idx]
                 if cfg.value_clip_eps > 0:
                     v_clipped = old_v + (new_v - old_v).clamp(-cfg.value_clip_eps, cfg.value_clip_eps)
                     v_loss = 0.5 * torch.max((new_v - ret) ** 2, (v_clipped - ret) ** 2).mean()
