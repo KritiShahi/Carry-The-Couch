@@ -37,6 +37,8 @@ This project asks: **can one shared policy, with no identities, no indices and n
 - **Roles:** agents don't keep fixed roles. They act as interchangeable pushers that swap in and out about 8 times per 10 s.
 - **Not done yet:** odd-shaped loads, the body-design search and the private-noise ablation.
 
+**Milestone 4 (in progress): a simulation service.** Users pick a layout, team size and number of episodes, then watch the run live in the browser. The planned stack runs each job with Ray on Kubernetes (kind + KubeRay), with FastAPI and WebSockets, PostgreSQL as the job queue and Valkey for live frames. The first step is done: a simulation core in `service/simcore/` that loads checked, weights-only v16 parameters and streams `start` / `frame` / `result` messages. See `docs/production_plan_simulation_quick.md`.
+
 **3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
 
 _Update this section, and the Overview and Problem statement if needed, whenever the project's direction changes._
@@ -68,6 +70,9 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `artifacts/role_v16/` | Role shares and role persistence per layout and team size |
 | `artifacts/demo3d/` | 3D replay page (`web/` for hosting, `carry_the_couch_v16_demo.html` works offline) and recorded episodes |
 | `runs/` | Training logs (`metrics.csv`, `eval.csv`) for v10, v11, v12, v13 and v16 |
+| `service/simcore/` | Simulation core for the service: `SimulationRunner`, weights-only policy loading, request limits, message formats, command line and speed test |
+| `service/api/`, `service/dispatcher/`, `frontend/` | Empty, for the next steps of the service |
+| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start) and the speed test write-up (`simcore_benchmark.md`) |
 | `checkpoints/` | Trained policies for v10, v12, v13 and v16 (3 seeds each, `latest.pt`); v13 is the starting point for v16 |
 
 ## Main runs
@@ -135,6 +140,19 @@ Trained with 2 agents only; the larger teams use the same weights. Best baseline
 | **MAPPO v12** | **79.6% / 50.0%** | **63.1% / 20.1%** |
 
 The scripted controller has no obstacle avoidance, so it isn't run on L2. The same v12 policy, trained with 2 agents, also works with 3–12 agents; see `artifacts/team_size_test_mappo_l1l2_v12.json`.
+
+## Simulation service (Milestone 4, step 1)
+
+```bash
+.venv/bin/python -m service.simcore.cli export                                      # one-time: write models/v16_s0_serving.pt
+.venv/bin/python -m service.simcore.cli --layout 4 --team-size 8 --episodes 10      # run one job, print its messages
+.venv/bin/python -m service.simcore.bench                                           # speed test -> artifacts/simcore_benchmark.json
+.venv/bin/python -m pytest tests/test_simcore.py                                    # 13 tests
+```
+
+- **Weights-only copy:** the training checkpoint holds more than weights and can't be read with `torch.load(weights_only=True)`. `export` writes `models/v16_s0_serving.pt` (not committed; regenerate it with the command above), which the service loads with `weights_only=True` and rejects if the fingerprint doesn't match.
+- **Limits:** layouts 1–5, teams of 2–12, at most 50 episodes per job for up to 6 agents and 20 above.
+- **Speed (one CPU thread, Apple M4):** every layout runs at real time or faster with 12 agents; L5 with 12 agents is the closest. Details in `docs/simcore_benchmark.md`.
 
 ## Seeds
 

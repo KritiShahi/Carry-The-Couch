@@ -1,0 +1,312 @@
+{
+ "meta": {
+  "machine": "macOS-15.5-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.7",
+  "torch": "2.15.0",
+  "threads": 1,
+  "date": "2026-12-06"
+ },
+ "rows": [
+  {
+   "layout": 1,
+   "team_size": 2,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.03,
+   "steps_per_s": 199.0,
+   "realtime_x": 9.95,
+   "robot_steps_per_s": 19900
+  },
+  {
+   "layout": 1,
+   "team_size": 4,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.0,
+   "steps_per_s": 118.7,
+   "realtime_x": 5.94,
+   "robot_steps_per_s": 23744
+  },
+  {
+   "layout": 1,
+   "team_size": 6,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 78.1,
+   "realtime_x": 3.91,
+   "robot_steps_per_s": 23442
+  },
+  {
+   "layout": 1,
+   "team_size": 8,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 62.5,
+   "realtime_x": 3.12,
+   "robot_steps_per_s": 9999
+  },
+  {
+   "layout": 1,
+   "team_size": 10,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 47.2,
+   "realtime_x": 2.36,
+   "robot_steps_per_s": 9448
+  },
+  {
+   "layout": 1,
+   "team_size": 12,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 36.8,
+   "realtime_x": 1.84,
+   "robot_steps_per_s": 8837
+  },
+  {
+   "layout": 2,
+   "team_size": 2,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.0,
+   "steps_per_s": 80.2,
+   "realtime_x": 4.01,
+   "robot_steps_per_s": 8025
+  },
+  {
+   "layout": 2,
+   "team_size": 4,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 60.6,
+   "realtime_x": 3.03,
+   "robot_steps_per_s": 12123
+  },
+  {
+   "layout": 2,
+   "team_size": 6,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 47.3,
+   "realtime_x": 2.36,
+   "robot_steps_per_s": 14185
+  },
+  {
+   "layout": 2,
+   "team_size": 8,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 41.2,
+   "realtime_x": 2.06,
+   "robot_steps_per_s": 6590
+  },
+  {
+   "layout": 2,
+   "team_size": 10,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 33.3,
+   "realtime_x": 1.67,
+   "robot_steps_per_s": 6664
+  },
+  {
+   "layout": 2,
+   "team_size": 12,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 25.1,
+   "realtime_x": 1.25,
+   "robot_steps_per_s": 6023
+  },
+  {
+   "layout": 3,
+   "team_size": 2,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 50.6,
+   "realtime_x": 2.53,
+   "robot_steps_per_s": 5058
+  },
+  {
+   "layout": 3,
+   "team_size": 4,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 48.1,
+   "realtime_x": 2.41,
+   "robot_steps_per_s": 9630
+  },
+  {
+   "layout": 3,
+   "team_size": 6,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 38.1,
+   "realtime_x": 1.9,
+   "robot_steps_per_s": 11425
+  },
+  {
+   "layout": 3,
+   "team_size": 8,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 35.4,
+   "realtime_x": 1.77,
+   "robot_steps_per_s": 5671
+  },
+  {
+   "layout": 3,
+   "team_size": 10,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 28.6,
+   "realtime_x": 1.43,
+   "robot_steps_per_s": 5725
+  },
+  {
+   "layout": 3,
+   "team_size": 12,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 23.9,
+   "realtime_x": 1.2,
+   "robot_steps_per_s": 5746
+  },
+  {
+   "layout": 4,
+   "team_size": 2,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 79.3,
+   "realtime_x": 3.97,
+   "robot_steps_per_s": 7933
+  },
+  {
+   "layout": 4,
+   "team_size": 4,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 55.3,
+   "realtime_x": 2.76,
+   "robot_steps_per_s": 11059
+  },
+  {
+   "layout": 4,
+   "team_size": 6,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 41.5,
+   "realtime_x": 2.08,
+   "robot_steps_per_s": 12450
+  },
+  {
+   "layout": 4,
+   "team_size": 8,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.01,
+   "steps_per_s": 37.9,
+   "realtime_x": 1.89,
+   "robot_steps_per_s": 6060
+  },
+  {
+   "layout": 4,
+   "team_size": 10,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 30.3,
+   "realtime_x": 1.51,
+   "robot_steps_per_s": 6051
+  },
+  {
+   "layout": 4,
+   "team_size": 12,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.03,
+   "steps_per_s": 25.0,
+   "realtime_x": 1.25,
+   "robot_steps_per_s": 6006
+  },
+  {
+   "layout": 5,
+   "team_size": 2,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 51.4,
+   "realtime_x": 2.57,
+   "robot_steps_per_s": 5141
+  },
+  {
+   "layout": 5,
+   "team_size": 4,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 39.2,
+   "realtime_x": 1.96,
+   "robot_steps_per_s": 7836
+  },
+  {
+   "layout": 5,
+   "team_size": 6,
+   "batch": 50,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 31.2,
+   "realtime_x": 1.56,
+   "robot_steps_per_s": 9353
+  },
+  {
+   "layout": 5,
+   "team_size": 8,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.02,
+   "steps_per_s": 29.6,
+   "realtime_x": 1.48,
+   "robot_steps_per_s": 4731
+  },
+  {
+   "layout": 5,
+   "team_size": 10,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.03,
+   "steps_per_s": 24.4,
+   "realtime_x": 1.22,
+   "robot_steps_per_s": 4885
+  },
+  {
+   "layout": 5,
+   "team_size": 12,
+   "batch": 20,
+   "within_cap": true,
+   "setup_s": 0.03,
+   "steps_per_s": 20.5,
+   "realtime_x": 1.03,
+   "robot_steps_per_s": 4931
+  }
+ ]
+}

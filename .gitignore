@@ -20,3 +20,6 @@ checkpoints/*
 !checkpoints/mappo_l1_v13_s*/
 !checkpoints/mappo_mix_v16_s*/
 checkpoints/*/best_*.pt
+
+# Serving copies of the weights (made by `python -m service.simcore.cli export`)
+models/
