@@ -59,6 +59,7 @@ SETTINGS = SimSettings()
 
 # Speed test (python -m service.simcore.bench, 1 CPU thread, Apple Silicon laptop, 2026-12-06): physics + policy steps
 # per second at the episode cap (50 episodes for N <= 6, 20 above). 20 steps = 1 simulated second.
+# Values from the first run; the rerun in artifacts/simcore_benchmark.json is faster. The slower run is kept on purpose.
 STEPS_PER_S = {
     1: {2: 165.2, 4: 100.2, 6: 68.0, 8: 54.1, 10: 39.9, 12: 31.7},
     2: {2: 69.4, 4: 52.0, 6: 40.0, 8: 35.3, 10: 28.6, 12: 23.7},

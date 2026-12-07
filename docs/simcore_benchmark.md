@@ -9,7 +9,7 @@ Phase 1, step 1 of [production_plan_simulation_quick.md](production_plan_simulat
 - **What is timed:** the full `SimulationRunner` loop: policy, physics and building each frame message. Each cell gets 10 warm-up steps, then 100 timed steps.
 - **Batch size:** every cell runs at the largest batch a user may request: 50 episodes for N ≤ 6, 20 for N > 6.
 - **Command:** `.venv/bin/python -m service.simcore.bench`. Raw results are in `artifacts/simcore_benchmark.json`.
-- **Two runs:** the table below is the first run, and `STEPS_PER_S` in the config uses it because it is the slower one. `artifacts/simcore_benchmark.json` holds a rerun on 6 Dec, which was 5–20% faster in most cells; L5 with 12 robots reached 20.5 steps/s (1.03× real time). Timings vary by a few percent from run to run.
+- **Which run:** the table below is the first run on 6 Dec. The test was rerun the same day, and `artifacts/simcore_benchmark.json` holds the rerun, which is about 10–20% faster in most cells. In the rerun, L5 with 12 robots is 1.03× real time, not 0.9×. `STEPS_PER_S` in the config keeps the first run because it is the slower, safer one.
 
 One physics step is 0.05 s, so **20 steps/s is real time**. The table shows steps per second, with the multiple of real time in brackets.
 
