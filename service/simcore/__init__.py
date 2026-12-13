@@ -4,10 +4,15 @@ Runs one simulation job (layout, team size, episodes, seed) as a single batched 
 trained v16 policy, and yields JSON-ready messages. It has no Ray, network or database code, so the API, the Ray
 dispatcher and the tests can all use it unchanged.
 """
-from .config import LIMITS, SimSettings
-from .messages import JobRequest
-from .policy import ServingPolicy, export_serving_checkpoint, load_serving_policy
-from .runner import SimulationRunner
+from importlib import import_module
 
-__all__ = ["LIMITS", "SimSettings", "JobRequest", "ServingPolicy", "export_serving_checkpoint",
-           "load_serving_policy", "SimulationRunner"]
+# Loaded on first use. The API needs only the request model and the limits, and its image has no torch.
+_WHERE = {"LIMITS": ".config", "SimSettings": ".config", "JobRequest": ".messages", "ServingPolicy": ".policy",
+          "export_serving_checkpoint": ".policy", "load_serving_policy": ".policy", "SimulationRunner": ".runner"}
+__all__ = list(_WHERE)
+
+
+def __getattr__(name: str):
+    if name not in _WHERE:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(_WHERE[name], __name__), name)

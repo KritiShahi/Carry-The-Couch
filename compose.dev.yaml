@@ -1,0 +1,30 @@
+# Local development backing services for the simulation service: PostgreSQL (job store and queue) and Valkey
+# (live frames and job keys), for running the API and the dispatcher as plain processes on the host. compose.yaml
+# runs every service in a container. Both use the same database volume, so run one of them at a time.
+#
+#   docker compose -f compose.dev.yaml up -d
+#   docker compose -f compose.dev.yaml down          # add -v to also delete the database volume
+#
+# The password below is for local development only.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: sim
+      POSTGRES_PASSWORD: sim
+      POSTGRES_DB: sim
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sim -d sim"]
+      interval: 2s
+      retries: 30
+  valkey:
+    image: valkey/valkey:8
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      retries: 30
+volumes:
+  pgdata:

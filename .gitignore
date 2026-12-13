@@ -23,3 +23,11 @@ checkpoints/*/best_*.pt
 
 # Serving copies of the weights (made by `python -m service.simcore.cli export`)
 models/
+
+# Simulation service: replays, and the frontend's packages and build
+data/
+node_modules/
+dist/
+
+# Design decision notes, kept locally
+docs/adr/

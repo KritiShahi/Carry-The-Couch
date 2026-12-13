@@ -1,0 +1,111 @@
+# The whole simulation service in containers. Open http://localhost:8080 once it is up.
+#
+#   docker compose up --build -d
+#   docker compose logs -f dispatcher
+#   docker compose down                # keeps the jobs; adding -v would delete the database
+#
+# The job database is the same volume compose.dev.yaml uses. compose.dev.yaml (only PostgreSQL and Valkey) is still
+# there for running the API, the dispatcher and the frontend outside containers.
+# The password is for local use only: PostgreSQL is not reachable from outside Compose's own network.
+name: rl
+
+x-service-env: &service-env
+  DATABASE_URL: postgresql://sim:sim@postgres:5432/sim
+  VALKEY_URL: redis://valkey:6379/0
+
+x-ray-sim: &ray-sim
+  image: couch-ray-sim
+  init: true
+  shm_size: 512mb            # Ray keeps its object store here
+  restart: unless-stopped
+  volumes:
+    - ./models:/data/models:ro
+    - ./data/replays:/data/replays
+    - ray-token:/home/ray/.ray     # the secret that lets Ray's containers talk to each other
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: sim
+      POSTGRES_PASSWORD: sim
+      POSTGRES_DB: sim
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sim -d sim"]
+      interval: 2s
+      retries: 30
+
+  valkey:
+    image: valkey/valkey:8
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      retries: 30
+
+  ray-head:                  # runs the simulations, one CPU each
+    <<: *ray-sim
+    build: {context: ., dockerfile: service/dispatcher/Dockerfile}
+    command:                 # the token is made on the first start and kept in the ray-token volume
+      - sh
+      - -c
+      - >-
+        ray get-auth-token --generate > /dev/null
+        && exec ray start --head --block --port=6379 --num-cpus=${SIM_CPUS:-4}
+        --object-store-memory=200000000 --include-dashboard=false
+    healthcheck:
+      test: ["CMD", "ray", "health-check"]
+      interval: 5s
+      timeout: 15s
+      retries: 12
+      start_period: 30s
+
+  dispatcher:                # joins Ray with no CPUs of its own, so simulations never run here
+    <<: *ray-sim
+    pull_policy: never       # built by ray-head above
+    command:
+      - sh
+      - -c
+      - >-
+        ray start --address=ray-head:6379 --num-cpus=0 --object-store-memory=100000000
+        && exec python -m service.dispatcher.main
+    environment:
+      <<: *service-env
+      RAY_ADDRESS: auto
+      SIM_DATA_DIR: /data
+      SIM_MODEL_PATH: /data/models/v16_s0_serving.pt
+    stop_grace_period: 30s   # time to hand its jobs back to the queue
+    depends_on:
+      postgres: {condition: service_healthy}
+      valkey: {condition: service_healthy}
+      ray-head: {condition: service_healthy}
+
+  api:
+    image: couch-api
+    build: {context: ., dockerfile: service/api/Dockerfile}
+    init: true
+    restart: unless-stopped
+    environment: *service-env
+    depends_on:
+      postgres: {condition: service_healthy}
+      valkey: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/readyz', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  frontend:
+    image: couch-frontend
+    build: ./frontend
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:80"]
+    depends_on:
+      api: {condition: service_healthy}
+
+volumes:
+  pgdata:
+  ray-token:

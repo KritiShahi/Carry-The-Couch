@@ -1,0 +1,6 @@
+# Build context for the api and ray-sim images: only the code they run. Models, data, checkpoints and notes stay out.
+*
+!service
+!src
+**/__pycache__
+**/.DS_Store

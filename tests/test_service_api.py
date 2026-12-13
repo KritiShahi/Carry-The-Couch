@@ -1,0 +1,146 @@
+"""The FastAPI app against real PostgreSQL and Valkey: validation, the queue limit, reading and listing jobs,
+cancellation, health, metrics and the WebSocket stream. Skipped when Docker is not running."""
+import json
+import sys
+import unittest
+import uuid
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import valkey  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from service.settings import ServiceSettings, cancel_key, channel, progress_key, result_key, start_key  # noqa: E402
+from service_infra import infra, reset  # noqa: E402
+
+GOOD = {"layout": 4, "team_size": 8, "episodes": 10}
+
+
+class TestAPI(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from service.api.app import create_app
+        cls.db_url, cls.vk_url = infra()
+        cls.settings = ServiceSettings(database_url=cls.db_url, valkey_url=cls.vk_url, max_queue=3)
+        cls.client_cm = TestClient(create_app(cls.settings))
+        cls.client = cls.client_cm.__enter__()
+        cls.vk = valkey.Valkey.from_url(cls.vk_url)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.client_cm.__exit__(None, None, None)
+
+    def setUp(self):
+        reset(self.db_url, self.vk_url)
+
+    def submit(self, body=GOOD):
+        return self.client.post("/jobs", json=body)
+
+    def test_submit_and_read(self):
+        r = self.submit()
+        self.assertEqual(r.status_code, 201, r.text)
+        job = r.json()
+        self.assertEqual((job["status"], job["layout"], job["attempts"]), ("queued", 4, 0))
+        self.assertIsInstance(job["seed"], int)          # chosen by the server
+        got = self.client.get(f"/jobs/{job['id']}").json()
+        self.assertEqual(got["id"], job["id"])
+        self.assertEqual(self.submit({**GOOD, "seed": 42}).json()["seed"], 42)
+
+    def test_validation(self):
+        for bad in ({**GOOD, "layout": 6}, {**GOOD, "team_size": 13}, {**GOOD, "team_size": 1},
+                    {**GOOD, "episodes": 21}, {**GOOD, "episodes": 0}, {"layout": 1}):
+            self.assertEqual(self.submit(bad).status_code, 422, bad)
+        self.assertEqual(self.submit({"layout": 1, "team_size": 6, "episodes": 50}).status_code, 201)
+
+    def test_queue_limit(self):
+        for _ in range(3):
+            self.assertEqual(self.submit().status_code, 201)
+        r = self.submit()
+        self.assertEqual(r.status_code, 429)
+        self.assertIn("Retry-After", r.headers)
+
+    def test_unknown_job(self):
+        self.assertEqual(self.client.get(f"/jobs/{uuid.uuid4()}").status_code, 404)
+        self.assertEqual(self.client.post(f"/jobs/{uuid.uuid4()}/cancel").status_code, 404)
+        self.assertEqual(self.client.get("/jobs/not-a-uuid").status_code, 422)
+
+    def test_list_by_status(self):
+        ids = [self.submit().json()["id"] for _ in range(3)]
+        self.client.post(f"/jobs/{ids[0]}/cancel")
+        self.assertEqual(len(self.client.get("/jobs").json()["jobs"]), 3)
+        queued = self.client.get("/jobs", params={"status": "queued"}).json()["jobs"]
+        self.assertEqual(sorted(j["id"] for j in queued), sorted(ids[1:]))
+        self.assertEqual(self.client.get("/jobs", params={"status": "nope"}).status_code, 422)
+
+    def test_cancel_queued_and_conflict(self):
+        jid = self.submit().json()["id"]
+        r = self.client.post(f"/jobs/{jid}/cancel")
+        self.assertEqual((r.status_code, r.json()["status"]), (202, "cancelled"))
+        self.assertEqual(json.loads(self.vk.get(result_key(jid)))["status"], "cancelled")
+        self.assertEqual(self.client.post(f"/jobs/{jid}/cancel").status_code, 409)
+
+    def test_cancel_running_sets_flag_and_key(self):
+        import psycopg
+        jid = self.submit().json()["id"]
+        with psycopg.connect(self.db_url, autocommit=True) as c:
+            c.execute("UPDATE jobs SET status = 'running', worker_id = 'w', attempts = 1 WHERE id = %s", (jid,))
+        r = self.client.post(f"/jobs/{jid}/cancel")
+        self.assertEqual((r.status_code, r.json()["status"], r.json()["cancel_requested"]), (202, "running", True))
+        self.assertTrue(self.vk.exists(cancel_key(jid)))
+
+    def test_progress_shown_for_active_jobs(self):
+        import psycopg
+        jid = self.submit().json()["id"]
+        with psycopg.connect(self.db_url, autocommit=True) as c:
+            c.execute("UPDATE jobs SET status = 'running' WHERE id = %s", (jid,))
+        self.vk.set(progress_key(jid), json.dumps({"episodes_done": 3, "successes": 2, "t": 4.5}))
+        self.assertEqual(self.client.get(f"/jobs/{jid}").json()["progress"]["episodes_done"], 3)
+
+    def test_health_ready_metrics(self):
+        self.assertEqual(self.client.get("/healthz").json(), {"ok": True})
+        self.assertEqual(self.client.get("/readyz").json(), {"database": "ok", "valkey": "ok"})
+        self.submit()
+        text = self.client.get("/metrics").text
+        self.assertIn('sim_queue_length 1.0', text)
+        self.assertIn('sim_api_requests_total{method="POST",route="/jobs",status="201"}', text)
+
+    # ------------------------------------------------------------------ WebSocket
+    def test_stream_live_frames_then_result(self):
+        jid = self.submit().json()["id"]
+        self.vk.set(start_key(jid), json.dumps({"type": "start", "job_id": jid}))
+        with self.client.websocket_connect(f"/jobs/{jid}/stream") as ws:
+            self.assertEqual(json.loads(ws.receive_text())["type"], "start")   # sent after subscribing
+            self.vk.publish(channel(jid), json.dumps({"type": "frame", "seq": 1}))
+            self.vk.publish(channel(jid), json.dumps({"type": "result", "status": "succeeded"}))
+            self.assertEqual(json.loads(ws.receive_text())["seq"], 1)
+            self.assertEqual(json.loads(ws.receive_text())["type"], "result")
+
+    def test_stream_late_viewer_gets_stored_result(self):
+        jid = self.submit().json()["id"]
+        self.vk.set(start_key(jid), json.dumps({"type": "start", "job_id": jid}))
+        self.vk.set(result_key(jid), json.dumps({"type": "result", "status": "succeeded"}))
+        with self.client.websocket_connect(f"/jobs/{jid}/stream") as ws:
+            self.assertEqual(json.loads(ws.receive_text())["type"], "start")
+            self.assertEqual(json.loads(ws.receive_text())["type"], "result")
+
+    def test_stream_falls_back_to_postgres_when_keys_expired(self):
+        jid = self.submit().json()["id"]
+        self.client.post(f"/jobs/{jid}/cancel")
+        self.vk.delete(result_key(jid))
+        with self.client.websocket_connect(f"/jobs/{jid}/stream") as ws:
+            msg = json.loads(ws.receive_text())
+        self.assertEqual((msg["type"], msg["status"]), ("end", "cancelled"))
+
+    def test_stream_unknown_job_closes(self):
+        from starlette.websockets import WebSocketDisconnect
+        with self.assertRaises(WebSocketDisconnect) as cm:
+            with self.client.websocket_connect(f"/jobs/{uuid.uuid4()}/stream") as ws:
+                ws.receive_text()
+        self.assertEqual(cm.exception.code, 4404)
+
+
+if __name__ == "__main__":
+    unittest.main()

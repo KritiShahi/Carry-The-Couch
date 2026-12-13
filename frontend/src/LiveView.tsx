@@ -1,0 +1,147 @@
+import { useEffect, useRef, useState } from 'react';
+import { openStream } from './api';
+import { Playback, type Phase } from './playback';
+import { ResultCard } from './ResultCard';
+import { CouchScene, type Camera } from './scene';
+import type { EndMessage, ResultMessage } from './types';
+
+const HUD_EVERY_S = 0.1;    // the scene redraws every frame, the numbers ten times a second
+const CAMERAS: { mode: Camera; name: string }[] = [
+  { mode: 'angled', name: 'Angled' }, { mode: 'top', name: 'Top' }, { mode: 'follow', name: 'Follow' },
+];
+
+interface Hud {
+  phase: Phase;
+  startsIn: number | null;
+  restarting: boolean;
+  t: number;
+  limit: number;
+  episode: number;
+  episodes: number;
+  distance: number | null;
+  successes: number;
+  last: ResultMessage | EndMessage | null;
+}
+
+function readHud(p: Playback, now: number): Hud {
+  const view = p.view();
+  const goal = view && p.start ? p.start.goals[view.focus] : null;
+  const done = p.phase === 'finished' && p.last?.type === 'result';
+  return {
+    phase: p.phase,
+    startsIn: p.startsIn(now),
+    restarting: p.restarting,
+    t: p.t,
+    limit: p.start ? p.start.max_steps * p.start.dt : 0,
+    episode: view ? view.focus + 1 : 0,
+    episodes: p.start?.episodes ?? 0,
+    distance: view && goal ? Math.hypot(view.pose[0] - goal[0], view.pose[1] - goal[1]) : null,
+    successes: done ? (p.last as ResultMessage).successes : p.current?.successes ?? 0,
+    last: p.last,
+  };
+}
+
+function notice(h: Hud | null, connected: boolean): string | null {
+  if (!h || (h.phase === 'waiting' && connected)) {
+    return h?.restarting ? 'The run was interrupted. Waiting for it to start again…' : 'Waiting for the simulation to start…';
+  }
+  if (h.phase === 'finished') {
+    if (h.last?.status === 'succeeded') return null;
+    return h.last?.status === 'cancelled' ? 'Simulation cancelled' : 'The simulation ended early';
+  }
+  if (!connected && !h.last) return 'Connection lost. Reconnecting…';
+  if (h.phase === 'buffering') return h.startsIn !== null ? `Playback starts in ${Math.ceil(h.startsIn)} s` : 'Buffering…';
+  return null;
+}
+
+/** One job, live. Mount it with the job's id as `key`, so each job starts with a fresh view. */
+export function LiveView({ jobId }: { jobId: string }) {
+  const root = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<CouchScene | null>(null);
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [connected, setConnected] = useState(true);
+  const [camera, setCamera] = useState<Camera>('angled');
+  const [no3d, setNo3d] = useState(false);
+
+  useEffect(() => {
+    const clock = () => performance.now() / 1000;
+    const playback = new Playback();
+    try {
+      scene.current = new CouchScene(canvas.current!);
+    } catch {
+      setNo3d(true);        // the numbers and the result still work
+    }
+    const stop = openStream(jobId, (msg) => playback.push(msg, clock()), setConnected);
+
+    let request = 0, shownRun = -1, hudAt = 0;
+    const draw = () => {
+      request = requestAnimationFrame(draw);
+      const now = clock();
+      playback.tick(now);
+      const view = playback.view(), s = scene.current;
+      if (s && view && playback.start) {
+        if (playback.run !== shownRun) {
+          s.load(playback.start);
+          shownRun = playback.run;
+        }
+        s.show(view, playback.frames);
+      }
+      s?.render();
+      if (now - hudAt >= HUD_EVERY_S) {
+        hudAt = now;
+        setHud(readHud(playback, now));
+      }
+    };
+    draw();
+    return () => {
+      cancelAnimationFrame(request);
+      stop();
+      scene.current?.dispose();
+      scene.current = null;
+    };
+  }, [jobId]);
+
+  // On a phone the view sits above the form, so bring it into sight when a run starts.
+  useEffect(() => {
+    if (matchMedia('(max-width: 800px)').matches) root.current?.scrollIntoView({ block: 'start' });
+  }, []);
+
+  const pickCamera = (mode: Camera) => {
+    setCamera(mode);
+    scene.current?.setCamera(mode);
+  };
+  const text = notice(hud, connected);
+  const result = hud?.phase === 'finished' && hud.last?.type === 'result' && hud.last.status === 'succeeded' ? hud.last : null;
+
+  return (
+    <section className="view" aria-label="Simulation view" ref={root}>
+      <div className="stagewrap">
+        <div className="stage">
+          <canvas ref={canvas} aria-label="3D view of robots carrying a couch" />
+          {no3d ? <p className="notice">This browser cannot show the 3D view.</p> : text && <p className="notice" role="status">{text}</p>}
+        </div>
+        {result && <ResultCard result={result} />}
+      </div>
+      <dl className="hud">
+        <div><dt>Time</dt><dd>{hud && hud.limit ? `${hud.t.toFixed(1)} / ${hud.limit.toFixed(0)} s` : '–'}</dd></div>
+        <div><dt>Showing episode</dt><dd>{hud?.episode ? `${hud.episode} of ${hud.episodes}` : '–'}</dd></div>
+        <div><dt>Distance to goal</dt><dd>{hud && hud.distance !== null ? `${hud.distance.toFixed(2)} m` : '–'}</dd></div>
+        <div><dt>Reached the goal</dt><dd>{hud?.episodes ? `${hud.successes} of ${hud.episodes}` : '–'}</dd></div>
+      </dl>
+      <div className="viewbar">
+        <div className="seg cams" role="group" aria-label="Camera">
+          {CAMERAS.map((c) => (
+            <button key={c.mode} type="button" aria-pressed={camera === c.mode} onClick={() => pickCamera(c.mode)}>{c.name}</button>
+          ))}
+        </div>
+        <ul className="legend">
+          <li style={{ '--dot': '#35e0c1' } as React.CSSProperties}>Robot</li>
+          <li style={{ '--dot': '#ffb547' } as React.CSSProperties}>Robot touching the couch</li>
+          <li style={{ '--dot': '#c9824f' } as React.CSSProperties}>Couch</li>
+          <li style={{ '--dot': '#3fcf6e' } as React.CSSProperties}>Goal</li>
+        </ul>
+      </div>
+    </section>
+  );
+}

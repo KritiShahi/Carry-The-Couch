@@ -37,7 +37,10 @@ This project asks: **can one shared policy, with no identities, no indices and n
 - **Roles:** agents don't keep fixed roles. They act as interchangeable pushers that swap in and out about 8 times per 10 s.
 - **Not done yet:** odd-shaped loads, the body-design search and the private-noise ablation.
 
-**Milestone 4 (in progress): a simulation service.** Users pick a layout, team size and number of episodes, then watch the run live in the browser. The planned stack runs each job with Ray on Kubernetes (kind + KubeRay), with FastAPI and WebSockets, PostgreSQL as the job queue and Valkey for live frames. The first step is done: a simulation core in `service/simcore/` that loads checked, weights-only v16 parameters and streams `start` / `frame` / `result` messages. See `docs/production_plan_simulation_quick.md`.
+**Milestone 4 (in progress): a simulation service.** Users pick a layout, team size and number of episodes, then watch the run live in 3D in the browser.
+- **Phase 1 is done:** the whole service starts with one `docker compose up`. A FastAPI service puts jobs in a PostgreSQL queue, a dispatcher runs them on Ray actors, and Valkey and WebSockets carry the live frames to a React page. Leases, retries, time limits and cancellation are built in.
+- **Next, Phase 2:** the same system on Kubernetes (kind + KubeRay) with autoscaling, monitoring, a load test and CI. See `docs/production_plan_simulation_quick.md`.
+- **Known limit:** the live view shows only the run started from that page. A list of all jobs is planned (stage I2).
 
 **3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
 
@@ -71,8 +74,13 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `artifacts/demo3d/` | 3D replay page (`web/` for hosting, `carry_the_couch_v16_demo.html` works offline) and recorded episodes |
 | `runs/` | Training logs (`metrics.csv`, `eval.csv`) for v10, v11, v12, v13 and v16 |
 | `service/simcore/` | Simulation core for the service: `SimulationRunner`, weights-only policy loading, request limits, message formats, command line and speed test |
-| `service/api/`, `service/dispatcher/`, `frontend/` | Empty, for the next steps of the service |
-| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start) and the speed test write-up (`simcore_benchmark.md`) |
+| `service/api/` | FastAPI: submit, list, read and cancel jobs, live WebSocket stream, health and metrics |
+| `service/dispatcher/` | Dispatcher and Ray `SimulationActor`: claims jobs, runs them, handles leases, retries and time limits |
+| `service/jobstore.py`, `service/migrations/` | The PostgreSQL job queue and its Alembic migrations |
+| `service/contracts.md` | Job request, states, stream messages and Valkey keys |
+| `frontend/` | Web page (React, TypeScript, Three.js): job form, status, live 3D view and result |
+| `compose.yaml`, `compose.dev.yaml` | The whole service in containers; only PostgreSQL and Valkey, for development |
+| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start), the speed test write-up (`simcore_benchmark.md`) and run guides (`service_step2_howto.md`, `service_step4_howto.md`) |
 | `checkpoints/` | Trained policies for v10, v12, v13 and v16 (3 seeds each, `latest.pt`); v13 is the starting point for v16 |
 
 ## Main runs
@@ -141,7 +149,27 @@ Trained with 2 agents only; the larger teams use the same weights. Best baseline
 
 The scripted controller has no obstacle avoidance, so it isn't run on L2. The same v12 policy, trained with 2 agents, also works with 3–12 agents; see `artifacts/team_size_test_mappo_l1l2_v12.json`.
 
-## Simulation service (Milestone 4, step 1)
+## Simulation service (Milestone 4)
+
+### Run the whole service
+
+Needs Docker. Create the serving copy of the weights once, then start everything:
+
+```bash
+.venv/bin/python -m service.simcore.cli export    # one-time: write models/v16_s0_serving.pt
+docker compose up --build -d                      # then open http://localhost:8080
+docker compose down                               # stop; keeps the jobs and the replays
+```
+
+Details and settings: `docs/service_step4_howto.md`. To run the API and the dispatcher without containers: `docs/service_step2_howto.md`.
+
+```bash
+.venv/bin/pip install -r requirements-service.txt
+.venv/bin/python -m pytest tests/test_service_*.py      # all but the executor tests need Docker, and are skipped without it
+cd frontend && npm ci && npm test                       # playback tests
+```
+
+### Simulation core on its own
 
 ```bash
 .venv/bin/python -m service.simcore.cli export                                      # one-time: write models/v16_s0_serving.pt

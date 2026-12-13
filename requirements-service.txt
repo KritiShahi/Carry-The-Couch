@@ -1,0 +1,10 @@
+# Simulation service (API, dispatcher, Ray actors). Install on top of requirements.txt:
+#   .venv/bin/pip install -r requirements-service.txt
+# Versions are pinned in service/requirements/, which the container images use too, so the API, the dispatcher and
+# every Ray worker run the same code everywhere.
+-r service/requirements/api.txt
+-r service/requirements/sim.txt
+
+# Tests only
+httpx==0.29.0
+testcontainers==4.15.0
