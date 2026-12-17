@@ -1,0 +1,31 @@
+# Local Kubernetes cluster for Phase 2: 1 control-plane node and 2 workers (kind).
+# Create it with deploy/kind/create_cluster.sh, which fills in __PROJECT__ with this project's absolute path
+# (kind needs absolute paths, and this one contains a space).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: couch
+nodes:
+  - role: control-plane
+    # Port 80 on this Mac reaches node port 30080, where Step 2's Ingress will listen. Only this Mac can connect.
+    # Ports can only be set when a cluster is created, so it is set now.
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 80
+        listenAddress: 127.0.0.1
+        protocol: TCP
+  - role: worker
+    extraMounts:
+      # The same model and replay folders that Compose uses, at the same paths inside the containers.
+      - hostPath: "__PROJECT__/models"
+        containerPath: /data/models
+        readOnly: true
+      - hostPath: "__PROJECT__/data/replays"
+        containerPath: /data/replays
+  - role: worker
+    extraMounts:
+      # The same model and replay folders that Compose uses, at the same paths inside the containers.
+      - hostPath: "__PROJECT__/models"
+        containerPath: /data/models
+        readOnly: true
+      - hostPath: "__PROJECT__/data/replays"
+        containerPath: /data/replays

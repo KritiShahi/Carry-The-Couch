@@ -1,0 +1,520 @@
+Script started on Wed Dec 16 23:49:50 2026
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdate; whoami; hostname; kind version; helm [7mv[7mersion --short; kubectl version --client[27m[K[A[5C[27md[27ma[27mt[27me[27m;[27m [27mw[27mh[27mo[27ma[27mm[27mi[27m;[27m [27mh[27mo[27ms[27mt[27mn[27ma[27mm[27me[27m;[27m [27mk[27mi[27mn[27md[27m [27mv[27me[27mr[27ms[27mi[27mo[27mn[27m;[27m [27mh[27me[27ml[27mm[27m v[27me[27mr[27ms[27mi[27mo[27mn[27m [27m-[27m-[27ms[27mh[27mo[27mr[27mt[27m;[27m [27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27mv[27me[27mr[27ms[27mi[27mo[27mn[27m [27m-[27m-[27mc[27ml[27mi[27me[27mn[27mt[?2004l
+Wed Dec 16 23:50:08 EST 2026
+kritishahi
+Kritis-MacBook-Pro-116.local
+zsh: command not found: kind
+zsh: command not found: helm
+Client Version: v1.30.5
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdocker compose down[27m[19D[27md[27mo[27mc[27mk[27me[27mr[27m [27mc[27mo[27mm[27mp[27mo[27ms[27me[27m [27md[27mo[27mw[27mn[?2004l
+[1A[1B[0G[?25l[+] Running 0/0
+ [33m⠋[0m Container rl-dispatcher-1  Stopping                                              [34m0.0s [0m
+ [33m⠋[0m Container rl-frontend-1    Stopping                                              [34m0.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 0/2
+ [33m⠙[0m Container rl-dispatcher-1  Stopping                                              [34m0.1s [0m
+ [33m⠙[0m Container rl-frontend-1    Stopping                                              [34m0.1s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 0/2
+ [33m⠹[0m Container rl-dispatcher-1  Stopping                                              [34m0.2s [0m
+ [33m⠹[0m Container rl-frontend-1    Stopping                                              [34m0.2s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 0/2
+ [33m⠸[0m Container rl-dispatcher-1  Stopping                                              [34m0.3s [0m
+ [33m⠸[0m Container rl-frontend-1    Removing                                              [34m0.3s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 1/2
+ [33m⠼[0m Container rl-dispatcher-1  Stopping                                              [34m0.4s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [33m⠋[0m Container rl-api-1         Stopping                                              [34m0.1s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 1/3
+ [33m⠴[0m Container rl-dispatcher-1  Stopping                                              [34m0.5s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [33m⠙[0m Container rl-api-1         Stopping                                              [34m0.2s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 1/3
+ [33m⠦[0m Container rl-dispatcher-1  Stopping                                              [34m0.6s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [33m⠹[0m Container rl-api-1         Stopping                                              [34m0.3s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 1/3
+ [33m⠧[0m Container rl-dispatcher-1  Stopping                                              [34m0.7s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [33m⠸[0m Container rl-api-1         Removing                                              [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠇[0m Container rl-dispatcher-1  Stopping                                              [34m0.8s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠏[0m Container rl-dispatcher-1  Stopping                                              [34m0.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠋[0m Container rl-dispatcher-1  Stopping                                              [34m1.0s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠙[0m Container rl-dispatcher-1  Stopping                                              [34m1.1s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠹[0m Container rl-dispatcher-1  Stopping                                              [34m1.2s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠸[0m Container rl-dispatcher-1  Stopping                                              [34m1.3s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠼[0m Container rl-dispatcher-1  Stopping                                              [34m1.4s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠴[0m Container rl-dispatcher-1  Stopping                                              [34m1.5s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠦[0m Container rl-dispatcher-1  Stopping                                              [34m1.6s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠧[0m Container rl-dispatcher-1  Stopping                                              [34m1.7s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [33m⠇[0m Container rl-dispatcher-1  Stopping                                              [34m1.8s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[34m[+] Running 3/3[0m
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠋[0m Container rl-postgres-1    Stopping                                              [34m0.0s [0m
+ [33m⠋[0m Container rl-valkey-1      Stopping                                              [34m0.0s [0m
+ [33m⠋[0m Container rl-ray-head-1    Stopping                                              [34m0.0s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠙[0m Container rl-postgres-1    Stopping                                              [34m0.1s [0m
+ [33m⠙[0m Container rl-valkey-1      Stopping                                              [34m0.1s [0m
+ [33m⠙[0m Container rl-ray-head-1    Stopping                                              [34m0.1s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠹[0m Container rl-postgres-1    Stopping                                              [34m0.2s [0m
+ [33m⠹[0m Container rl-valkey-1      Stopping                                              [34m0.2s [0m
+ [33m⠹[0m Container rl-ray-head-1    Stopping                                              [34m0.2s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠸[0m Container rl-postgres-1    Stopping                                              [34m0.3s [0m
+ [33m⠸[0m Container rl-valkey-1      Stopping                                              [34m0.3s [0m
+ [33m⠸[0m Container rl-ray-head-1    Stopping                                              [34m0.3s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠼[0m Container rl-postgres-1    Stopping                                              [34m0.4s [0m
+ [33m⠼[0m Container rl-valkey-1      Stopping                                              [34m0.4s [0m
+ [33m⠼[0m Container rl-ray-head-1    Stopping                                              [34m0.4s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠴[0m Container rl-postgres-1    Stopping                                              [34m0.5s [0m
+ [33m⠴[0m Container rl-valkey-1      Stopping                                              [34m0.5s [0m
+ [33m⠴[0m Container rl-ray-head-1    Stopping                                              [34m0.5s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠦[0m Container rl-postgres-1    Stopping                                              [34m0.6s [0m
+ [33m⠦[0m Container rl-valkey-1      Stopping                                              [34m0.6s [0m
+ [33m⠦[0m Container rl-ray-head-1    Stopping                                              [34m0.6s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 3/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [33m⠧[0m Container rl-postgres-1    Stopping                                              [34m0.7s [0m
+ [33m⠧[0m Container rl-valkey-1      Removing                                              [34m0.7s [0m
+ [33m⠧[0m Container rl-ray-head-1    Stopping                                              [34m0.7s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠇[0m Container rl-ray-head-1    Stopping                                              [34m0.8s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠏[0m Container rl-ray-head-1    Stopping                                              [34m0.9s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠋[0m Container rl-ray-head-1    Stopping                                              [34m1.0s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠙[0m Container rl-ray-head-1    Stopping                                              [34m1.1s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠹[0m Container rl-ray-head-1    Stopping                                              [34m1.2s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠸[0m Container rl-ray-head-1    Stopping                                              [34m1.3s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠼[0m Container rl-ray-head-1    Stopping                                              [34m1.4s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠴[0m Container rl-ray-head-1    Stopping                                              [34m1.5s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠦[0m Container rl-ray-head-1    Stopping                                              [34m1.6s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠧[0m Container rl-ray-head-1    Stopping                                              [34m1.7s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠇[0m Container rl-ray-head-1    Stopping                                              [34m1.8s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠏[0m Container rl-ray-head-1    Stopping                                              [34m1.9s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠋[0m Container rl-ray-head-1    Stopping                                              [34m2.0s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠙[0m Container rl-ray-head-1    Stopping                                              [34m2.1s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠹[0m Container rl-ray-head-1    Stopping                                              [34m2.2s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 5/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [33m⠸[0m Container rl-ray-head-1    Stopping                                              [34m2.3s [0m
+[?25h[1A[1A[1A[1A[1A[1A[1A[0G[?25l[+] Running 7/6
+ [32m✔[0m Container rl-dispatcher-1  [32mRemoved[0m                                               [34m1.9s [0m
+ [32m✔[0m Container rl-frontend-1    [32mRemoved[0m                                               [34m0.3s [0m
+ [32m✔[0m Container rl-api-1         [32mRemoved[0m                                               [34m0.4s [0m
+ [32m✔[0m Container rl-postgres-1    [32mRemoved[0m                                               [34m0.8s [0m
+ [32m✔[0m Container rl-valkey-1      [32mRemoved[0m                                               [34m0.7s [0m
+ [32m✔[0m Container rl-ray-head-1    [32mRemoved[0m                                               [34m2.3s [0m
+ [32m✔[0m Network rl_default         [32mRemoved[0m                                               [34m0.0s [0m
+[?25h[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mbrew install kind helm[27m[22D[27mb[27mr[27me[27mw[27m [27mi[27mn[27ms[27mt[27ma[27ml[27ml[27m [27mk[27mi[27mn[27md[27m [27mh[27me[27ml[27mm[?2004l
+[34m==>[0m [1mAuto-updating Homebrew...[0m
+Adjust how often this is run with `$HOMEBREW_AUTO_UPDATE_SECS` or disable with
+`$HOMEBREW_NO_AUTO_UPDATE=1`. Hide these hints with `$HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+[34m==>[0m [1mAuto-updated Homebrew![0m
+Updated 2 taps (homebrew/core and homebrew/cask).
+[34m==>[0m [1mNew Formulae[0m
+cgreen: Modern, readable & portable unit testing & mocking for C and C++
+runyte: Terminal workspace built around a modal text editor
+taxonkit: NCBI taxonomy toolkit
+[34m==>[0m [1mNew Casks[0m
+auracle-x: Control iConnectivity Audio Devices
+autoclip: Create video highlights and compilations with AI
+backglow: Menu bar app to control the glowing logo on the MacBook Pro
+chatterfly: AI voice input assistant
+decimator-ucp: Utility to control and update Decimator Converters
+editroom: Video editor
+enttec-emu: Set up and manage ENTTEC DMX devices
+inputconfig: Input mapper for game controllers, keyboards, mice and MIDI devices
+kettu: Workspace for running multiple coding agents side by side
+omnigent: Run and orchestrate AI coding agents
+suzuri: Writing environment built on Zed
+tally-arbiter: Camera tally light system
+
+You have [1m148[0m outdated formulae installed.
+
+[32m==>[0m [1mDownloading bottle manifests[0m
+[?25l[?7s[?7l[?2026h[32m✔︎[0m Bottle Manifest kind (0.33.0)                              Verified     15.6KB/ 15.6KB[K
+[K[32m✔︎[0m Bottle Manifest helm (4.3.3)                               Verified     15.3KB/ 15.3KB[K
+[K[?2026l[?2026l[?7h[?7r[?25h[32m==>[0m [1mFetching downloads for: [32mkind[39m and [32mhelm[39m[0m
+[?25l[?7s[?7l[?2026h[34m⠋[0m Bottle kind (0.33.0)[K
+[34m⠋[0m Bottle helm (4.3.3)[K[1F[?2026l[?2026h[34m⠋[0m Bottle kind (0.33.0)[K
+[34m⠋[0m Bottle helm (4.3.3)[K[1F[?2026l[?2026h[34m⠙[0m Bottle kind (0.33.0)[K
+[34m⠙[0m Bottle helm (4.3.3)[K[1F[?2026l[?2026h[34m⠙[0m Bottle kind (0.33.0)[K
+[34m⠙[0m Bottle helm (4.3.3)[K[1F[?2026l[?2026h[34m⠚[0m Bottle kind (0.33.0) ####                                  Downloading 405.5KB/  4.2MB[K
+[34m⠚[0m Bottle helm (4.3.3)  ##                                    Downloading 892.9KB/ 18.8MB[K[1F[?2026l[?2026h[34m⠚[0m Bottle kind (0.33.0) #########                             Downloading 962.6KB/  4.2MB[K
+[34m⠚[0m Bottle helm (4.3.3)  ####                                  Downloading   2.2MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠞[0m Bottle kind (0.33.0) ##############                        Downloading   1.6MB/  4.2MB[K
+[34m⠞[0m Bottle helm (4.3.3)  #######                               Downloading   3.7MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠞[0m Bottle kind (0.33.0) #####################                 Downloading   2.4MB/  4.2MB[K
+[34m⠞[0m Bottle helm (4.3.3)  ##########                            Downloading   5.3MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠖[0m Bottle kind (0.33.0) ############################          Downloading   3.1MB/  4.2MB[K
+[34m⠖[0m Bottle helm (4.3.3)  ##############                        Downloading   7.0MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠖[0m Bottle kind (0.33.0) ##################################    Downloading   3.9MB/  4.2MB[K
+[34m⠖[0m Bottle helm (4.3.3)  #################                     Downloading   8.5MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠦[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠦[0m Bottle helm (4.3.3)  ####################                  Downloading  10.3MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠦[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠦[0m Bottle helm (4.3.3)  #######################               Downloading  11.7MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠴[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠴[0m Bottle helm (4.3.3)  ###########################           Downloading  13.6MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠴[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠴[0m Bottle helm (4.3.3)  ###############################       Downloading  15.7MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠲[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠲[0m Bottle helm (4.3.3)  ###################################   Downloading  17.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠲[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠲[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠳[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠳[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠳[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠳[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠓[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠓[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠓[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠓[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠋[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠋[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠋[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠋[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠙[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠙[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[34m⠙[0m Bottle kind (0.33.0)                                       Extracting    4.2MB/  4.2MB[K
+[34m⠙[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[1F[?2026l[?2026h[32m✔︎[0m Bottle kind (0.33.0)                                       Downloaded    4.2MB/  4.2MB[K
+[K[34m⠚[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[0G[?2026l[?2026h[34m⠚[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[0G[?2026l[?2026h[34m⠞[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[0G[?2026l[?2026h[34m⠞[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[0G[?2026l[?2026h[34m⠖[0m Bottle helm (4.3.3)                                        Extracting   18.8MB/ 18.8MB[K[0G[?2026l[?2026h[32m✔︎[0m Bottle helm (4.3.3)                                        Downloaded   18.8MB/ 18.8MB[K
+[K[?2026l[?2026l[?7h[?7r[?25h[34m==>[0m [1mPouring kind--0.33.0.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/kind/0.33.0: 10 files, 10.5MB
+[34m==>[0m [1mPouring helm--4.3.3.arm64_sequoia.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/helm/4.3.3: 69 files, 63.7MB
+[32m==>[0m [1m`brew cleanup` has not been run in the last 30 days, running now...[0m
+Disable this behaviour by setting `HOMEBREW_NO_INSTALL_CLEANUP=1`.
+Hide these hints with `HOMEBREW_NO_ENV_HINTS=1` (see `man brew`).
+Removing: /Users/kritishahi/Library/Caches/Homebrew/fontconfig--2.18.2... (449.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/fontconfig_bottle_manifest--2.18.2... (48.1KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/freetype--2.14.3... (996.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/freetype_bottle_manifest--2.14.3... (9.4KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/gdk-pixbuf--2.44.7... (793.5KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/gdk-pixbuf_bottle_manifest--2.44.7... (23.5KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/gettext--1.0... (10.3MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/gettext_bottle_manifest--1.0-1... (21.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/giflib--6.1.3... (141.8KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/giflib_bottle_manifest--6.1.3... (7.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/glib--2.88.2... (9.3MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/glib_bottle_manifest--2.88.2... (20.9KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/graphite2--1.3.15... (92.9KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/graphite2_bottle_manifest--1.3.15... (8KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/harfbuzz--14.2.1... (3.5MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/harfbuzz_bottle_manifest--14.2.1... (33.9KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/icu4c@78--78.3... (32MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/icu4c@78_bottle_manifest--78.3... (9.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/jpeg-turbo--3.2.0... (1.4MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/jpeg-turbo_bottle_manifest--3.2.0... (8.3KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/json-c--0.19... (106.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/json-c_bottle_manifest--0.19... (7.2KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libdatrie--0.2.14... (70.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libdatrie_bottle_manifest--0.2.14... (7.8KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libpng--1.6.58... (461.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libpng_bottle_manifest--1.6.58... (8.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/librsvg--2.62.3... (4.9MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/librsvg_bottle_manifest--2.62.3-1... (43KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libthai--0.1.30... (277.4KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libthai_bottle_manifest--0.1.30... (8.2KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libtiff--4.7.2... (2MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libtiff_bottle_manifest--4.7.2-1... (61.8KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libunistring--1.4.2... (1.9MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libunistring_bottle_manifest--1.4.2... (7.3KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libx11--1.8.13... (2.3MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libx11_bottle_manifest--1.8.13... (14.4KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libxext--1.3.7... (109.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/libxext_bottle_manifest--1.3.7... (11.5KB)
+Removing: /opt/homebrew/Cellar/netpbm/11.02.11... (417 files, 19.6MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/pango--1.58.0... (903KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/pango_bottle_manifest--1.58.0... (36.6KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/pcre2--10.47_1... (2.4MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/pcre2_bottle_manifest--10.47_1... (11.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/xorgproto--2025.1... (720.1KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/xorgproto_bottle_manifest--2025.1... (13.1KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/xz--5.8.3... (771.2KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/xz_bottle_manifest--5.8.3... (11.8KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/zstd--1.5.7_1... (794.7KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/zstd_bottle_manifest--1.5.7_1... (13.2KB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/bootsnap/f181e37b709f3c832eafee5978e6231be7377c104eba063e075bcf3062b872b2... (1,062 files, 9.6MB)
+Removing: /Users/kritishahi/Library/Caches/Homebrew/bootsnap/f051371fd34c755f742ffc1f1351f9dc324a1ee9388775c4006683b5559caa89... (513 files, 4.3MB)
+Removing: /Users/kritishahi/Library/Logs/Homebrew/fontconfig... (2KB)
+[32m==>[0m [1mCaveats[0m
+zsh completions have been installed to:
+  /opt/homebrew/share/zsh/site-functions
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdeploy/kind/create_cluster.sh[27m[29D[27md[27me[27mp[27ml[27mo[27my[27m/[27mk[27mi[27mn[27md[27m/[27mc[27mr[27me[27ma[27mt[27me[27m_[27mc[27ml[27mu[27ms[27mt[27me[27mr[27m.[27ms[27mh[?2004l
+Creating cluster "couch" ...
+[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢀⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢄⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢆⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡱ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡰ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡠ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⡀ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⢎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠎⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠊⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠁ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h[?7l⠈⠑ Ensuring node image (kindest/node:v1.37.0) 🖼️ [?7h [32m✓[0m Ensuring node image (kindest/node:v1.37.0) 🖼️
+[?7l⠈⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠑ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠱ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢀⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢆⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡰ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡠ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡀ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠊⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠑ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠱ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢀⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢆⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡰ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡠ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡀ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠊⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠑ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠱ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢀⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢄⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢆⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡱ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡰ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡠ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⡀ Preparing nodes 📦 📦 📦  [?7h[?7l⢎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠎⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠊⠁ Preparing nodes 📦 📦 📦  [?7h[?7l⠈⠁ Preparing nodes 📦 📦 📦  [?7h [32m✓[0m Preparing nodes 📦 📦 📦 
+[?7l⠈⠁ Writing configuration 📜 [?7h[?7l⠈⠑ Writing configuration 📜 [?7h[?7l⠈⠱ Writing configuration 📜 [?7h [32m✓[0m Writing configuration 📜
+[?7l⠈⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠑ Starting control-plane 🕹️ [?7h[?7l⠈⠱ Starting control-plane 🕹️ [?7h[?7l⠈⡱ Starting control-plane 🕹️ [?7h[?7l⢀⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢆⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡰ Starting control-plane 🕹️ [?7h[?7l⢎⡠ Starting control-plane 🕹️ [?7h[?7l⢎⡀ Starting control-plane 🕹️ [?7h[?7l⢎⠁ Starting control-plane 🕹️ [?7h[?7l⠎⠁ Starting control-plane 🕹️ [?7h[?7l⠊⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠑ Starting control-plane 🕹️ [?7h[?7l⠈⠱ Starting control-plane 🕹️ [?7h[?7l⠈⡱ Starting control-plane 🕹️ [?7h[?7l⢀⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢆⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡰ Starting control-plane 🕹️ [?7h[?7l⢎⡠ Starting control-plane 🕹️ [?7h[?7l⢎⡀ Starting control-plane 🕹️ [?7h[?7l⢎⠁ Starting control-plane 🕹️ [?7h[?7l⠎⠁ Starting control-plane 🕹️ [?7h[?7l⠊⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠑ Starting control-plane 🕹️ [?7h[?7l⠈⠱ Starting control-plane 🕹️ [?7h[?7l⠈⡱ Starting control-plane 🕹️ [?7h[?7l⢀⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢆⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡰ Starting control-plane 🕹️ [?7h[?7l⢎⡠ Starting control-plane 🕹️ [?7h[?7l⢎⡀ Starting control-plane 🕹️ [?7h[?7l⢎⠁ Starting control-plane 🕹️ [?7h[?7l⠎⠁ Starting control-plane 🕹️ [?7h[?7l⠊⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠑ Starting control-plane 🕹️ [?7h[?7l⠈⠱ Starting control-plane 🕹️ [?7h[?7l⠈⡱ Starting control-plane 🕹️ [?7h[?7l⢀⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢄⡱ Starting control-plane 🕹️ [?7h[?7l⢆⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡱ Starting control-plane 🕹️ [?7h[?7l⢎⡰ Starting control-plane 🕹️ [?7h[?7l⢎⡠ Starting control-plane 🕹️ [?7h[?7l⢎⡀ Starting control-plane 🕹️ [?7h[?7l⢎⠁ Starting control-plane 🕹️ [?7h[?7l⠎⠁ Starting control-plane 🕹️ [?7h[?7l⠊⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠁ Starting control-plane 🕹️ [?7h[?7l⠈⠑ Starting control-plane 🕹️ [?7h[?7l⠈⠱ Starting control-plane 🕹️ [?7h[?7l⠈⡱ Starting control-plane 🕹️ [?7h [32m✓[0m Starting control-plane 🕹️
+[?7l⠈⠁ Installing CNI 🔌 [?7h[?7l⠈⠑ Installing CNI 🔌 [?7h[?7l⠈⠱ Installing CNI 🔌 [?7h [32m✓[0m Installing CNI 🔌
+[?7l⠈⠁ Installing StorageClass 💾 [?7h[?7l⠈⠑ Installing StorageClass 💾 [?7h [32m✓[0m Installing StorageClass 💾
+[?7l⠈⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠑ Joining worker nodes 🚜 [?7h[?7l⠈⠱ Joining worker nodes 🚜 [?7h[?7l⠈⡱ Joining worker nodes 🚜 [?7h[?7l⢀⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢆⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡰ Joining worker nodes 🚜 [?7h[?7l⢎⡠ Joining worker nodes 🚜 [?7h[?7l⢎⡀ Joining worker nodes 🚜 [?7h[?7l⢎⠁ Joining worker nodes 🚜 [?7h[?7l⠎⠁ Joining worker nodes 🚜 [?7h[?7l⠊⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠑ Joining worker nodes 🚜 [?7h[?7l⠈⠱ Joining worker nodes 🚜 [?7h[?7l⠈⡱ Joining worker nodes 🚜 [?7h[?7l⢀⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢆⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡰ Joining worker nodes 🚜 [?7h[?7l⢎⡠ Joining worker nodes 🚜 [?7h[?7l⢎⡀ Joining worker nodes 🚜 [?7h[?7l⢎⠁ Joining worker nodes 🚜 [?7h[?7l⠎⠁ Joining worker nodes 🚜 [?7h[?7l⠊⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠑ Joining worker nodes 🚜 [?7h[?7l⠈⠱ Joining worker nodes 🚜 [?7h[?7l⠈⡱ Joining worker nodes 🚜 [?7h[?7l⢀⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢆⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡰ Joining worker nodes 🚜 [?7h[?7l⢎⡠ Joining worker nodes 🚜 [?7h[?7l⢎⡀ Joining worker nodes 🚜 [?7h[?7l⢎⠁ Joining worker nodes 🚜 [?7h[?7l⠎⠁ Joining worker nodes 🚜 [?7h[?7l⠊⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠁ Joining worker nodes 🚜 [?7h[?7l⠈⠑ Joining worker nodes 🚜 [?7h[?7l⠈⠱ Joining worker nodes 🚜 [?7h[?7l⠈⡱ Joining worker nodes 🚜 [?7h[?7l⢀⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢄⡱ Joining worker nodes 🚜 [?7h[?7l⢆⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡱ Joining worker nodes 🚜 [?7h[?7l⢎⡰ Joining worker nodes 🚜 [?7h[?7l⢎⡠ Joining worker nodes 🚜 [?7h[?7l⢎⡀ Joining worker nodes 🚜 [?7h [32m✓[0m Joining worker nodes 🚜
+Set kubectl context to "kind-couch"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-couch
+
+Have a nice day! 👋
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl get nodes[27m[17D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27mg[27me[27mt[27m [27mn[27mo[27md[27me[27ms[?2004l
+NAME                  STATUS   ROLES           AGE   VERSION
+couch-control-plane   Ready    control-plane   51s   v1.37.0
+couch-worker          Ready    <none>          41s   v1.37.0
+couch-worker2         Ready    <none>          41s   v1.37.0
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mhelm repo add kuberay https://ray-project.g[7mi[7mthub.io/kuberay-helm/[27m[K[A[24C[27mh[27me[27ml[27mm[27m [27mr[27me[27mp[27mo[27m [27ma[27md[27md[27m [27mk[27mu[27mb[27me[27mr[27ma[27my[27m [27mh[27mt[27mt[27mp[27ms[27m:[27m/[27m/[27mr[27ma[27my[27m-[27mp[27mr[27mo[27mj[27me[27mc[27mt[27m.[27mgi[27mt[27mh[27mu[27mb[27m.[27mi[27mo[27m/[27mk[27mu[27mb[27me[27mr[27ma[27my[27m-[27mh[27me[27ml[27mm[27m/[?2004l
+"kuberay" has been added to your repositories
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mhelm install kuberay-operator kuberay/kuber[7ma[7my-operator --version 1.8.0 --namespace kuberay-system --create-namespace[27m[K[A[27D[27mh[27me[27ml[27mm[27m [27mi[27mn[27ms[27mt[27ma[27ml[27ml[27m [27mk[27mu[27mb[27me[27mr[27ma[27my[27m-[27mo[27mp[27me[27mr[27ma[27mt[27mo[27mr[27m [27mk[27mu[27mb[27me[27mr[27ma[27my[27m/[27mk[27mu[27mb[27me[27mra[27my[27m-[27mo[27mp[27me[27mr[27ma[27mt[27mo[27mr[27m [27m-[27m-[27mv[27me[27mr[27ms[27mi[27mo[27mn[27m [27m1[27m.[27m8[27m.[27m0[27m [27m-[27m-[27mn[27ma[27mm[27me[27ms[27mp[27ma[27mc[27me[27m [27mk[27mu[27mb[27me[27mr[27ma[27my[27m-[27ms[27my[27ms[27mt[27me[27mm[27m [27m-[27m-[27mc[27mr[27me[27ma[27mt[27me[27m-[27mn[27ma[27mm[27me[27ms[27mp[27ma[27mc[27me[?2004l
+NAME: kuberay-operator
+LAST DEPLOYED: Wed Dec 16 23:53:09 2026
+NAMESPACE: [36mkuberay-system[0m
+STATUS: [32mdeployed[0m
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n kuberay-system rollout status de[7mp[7mloy/kuberay-operator[27m[K[A[25C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mk[27mu[27mb[27me[27mr[27ma[27my[27m-[27ms[27my[27ms[27mt[27me[27mm[27m [27mr[27mo[27ml[27ml[27mo[27mu[27mt[27m [27ms[27mt[27ma[27mt[27mu[27ms[27m [27md[27mep[27ml[27mo[27my[27m/[27mk[27mu[27mb[27me[27mr[27ma[27my[27m-[27mo[27mp[27me[27mr[27ma[27mt[27mo[27mr[?2004l
+deployment "kuberay-operator" successfully rolled out
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdocker tag couch-ray-sim couch-ray-sim:phas[7me[7m1[27m[K[A[44C[27md[27mo[27mc[27mk[27me[27mr[27m [27mt[27ma[27mg[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mr[27ma[27my[27m-[27ms[27mi[27mm[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mr[27ma[27my[27m-[27ms[27mi[27mm[27m:[27mp[27mh[27ma[27mse[27m1[?2004l
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkind load docker-image couch-ray-sim:phase1[7m [7m--name couch --nodes couch-worker,couch-worker2[27m[K[A[27mk[27mi[27mn[27md[27m [27ml[27mo[27ma[27md[27m [27md[27mo[27mc[27mk[27me[27mr[27m-[27mi[27mm[27ma[27mg[27me[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mr[27ma[27my[27m-[27ms[27mi[27mm[27m:[27mp[27mh[27ma[27ms[27me[27m1 [27m-[27m-[27mn[27ma[27mm[27me[27m [27mc[27mo[27mu[27mc[27mh[27m [27m-[27m-[27mn[27mo[27md[27me[27ms[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mw[27mo[27mr[27mk[27me[27mr[27m,[27mc[27mo[27mu[27mc[27mh[27m-[27mw[27mo[27mr[27mk[27me[27mr[27m2[?2004l
+Image: "couch-ray-sim:phase1" with ID "sha256:fd18f75c012e79620d9343da4f7d8fcce32b128db4852a20429b58ecbb532190" not yet present on node "couch-worker", loading...
+Image: "couch-ray-sim:phase1" with ID "sha256:fd18f75c012e79620d9343da4f7d8fcce32b128db4852a20429b58ecbb532190" not yet present on node "couch-worker2", loading...
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdocker exec couch-worker crictl images | gr[7me[7mp couch-ray-sim[27m[K[A[30C[27md[27mo[27mc[27mk[27me[27mr[27m [27me[27mx[27me[27mc[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mw[27mo[27mr[27mk[27me[27mr[27m [27mc[27mr[27mi[27mc[27mt[27ml[27m [27mi[27mm[27ma[27mg[27me[27ms[27m [27m|[27m [27mg[27mre[27mp[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mr[27ma[27my[27m-[27ms[27mi[27mm[?2004l
+docker.io/library/couch-ray-sim                 phase1               2b052cd673f4d       1.19GB
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdocker exec couch-worker2 crictl images | g[7mr[7mep couch-ray-sim[27m[K[A[29C[27md[27mo[27mc[27mk[27me[27mr[27m [27me[27mx[27me[27mc[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mw[27mo[27mr[27mk[27me[27mr[27m2[27m [27mc[27mr[27mi[27mc[27mt[27ml[27m [27mi[27mm[27ma[27mg[27me[27ms[27m [27m|[27m [27mgr[27me[27mp[27m [27mc[27mo[27mu[27mc[27mh[27m-[27mr[27ma[27my[27m-[27ms[27mi[27mm[?2004l
+docker.io/library/couch-ray-sim                 phase1               2b052cd673f4d       1.19GB
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdf -h /[27m[27md[27mf[27m [27m-[27mh[27m [27m/[?2004l
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   460Gi    19Gi   4.1Gi    83%    426k   43M    1%   /
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl apply -f deploy/kind/smoke-rayclust[7me[7mr.yaml[27m[K[A[39C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27ma[27mp[27mp[27ml[27my[27m [27m-[27mf[27m [27md[27me[27mp[27ml[27mo[27my[27m/[27mk[27mi[27mn[27md[27m/[27ms[27mm[27mo[27mk[27me[27m-[27mr[27ma[27my[27mc[27ml[27mu[27ms[27mte[27mr[27m.[27my[27ma[27mm[27ml[?2004l
+raycluster.ray.io/couch-smoke created
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl wait --for=condition=Ready pod -l r[7ma[7my.io/cluster=couch-smoke --timeout=300s[27m[K[A[6C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27mw[27ma[27mi[27mt[27m [27m-[27m-[27mf[27mo[27mr[27m=[27mc[27mo[27mn[27md[27mi[27mt[27mi[27mo[27mn[27m=[27mR[27me[27ma[27md[27my[27m [27mp[27mo[27md[27m [27m-[27ml[27m [27mra[27my[27m.[27mi[27mo[27m/[27mc[27ml[27mu[27ms[27mt[27me[27mr[27m=[27mc[27mo[27mu[27mc[27mh[27m-[27ms[27mm[27mo[27mk[27me[27m [27m-[27m-[27mt[27mi[27mm[27me[27mo[27mu[27mt[27m=[27m3[27m0[27m0[27ms[?2004l
+pod/couch-smoke-head-scvds condition met
+pod/couch-smoke-sim-worker-qxh44 condition met
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mHEAD=$(kubectl get pod -l ray.io/cluster=co[7mu[7mch-smoke,ray.io/node-type=head -o name); WORKER=$(kubectl get pod -l ray.io/cluster=couc[7mh[7m-smoke,ray.io/node-type=worker -o name); echo $HEAD $WORKER[27m[K[A[A[14D[27mH[27mE[27mA[27mD[27m=[27m$[27m([27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mi[27mo[27m/[27mc[27ml[27mu[27ms[27mt[27me[27mr[27m=[27mc[27mou[27mc[27mh[27m-[27ms[27mm[27mo[27mk[27me[27m,[27mr[27ma[27my[27m.[27mi[27mo[27m/[27mn[27mo[27md[27me[27m-[27mt[27my[27mp[27me[27m=[27mh[27me[27ma[27md[27m [27m-[27mo[27m [27mn[27ma[27mm[27me[27m)[27m;[27m [27mW[27mO[27mR[27mK[27mE[27mR[27m=[27m$[27m([27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mi[27mo[27m/[27mc[27ml[27mu[27ms[27mt[27me[27mr[27m=[27mc[27mo[27mu[27mch[27m-[27ms[27mm[27mo[27mk[27me[27m,[27mr[27ma[27my[27m.[27mi[27mo[27m/[27mn[27mo[27md[27me[27m-[27mt[27my[27mp[27me[27m=[27mw[27mo[27mr[27mk[27me[27mr[27m [27m-[27mo[27m [27mn[27ma[27mm[27me[27m)[27m;[27m [27me[27mc[27mh[27mo[27m [27m$[27mH[27mE[27mA[27mD[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[?2004l
+pod/couch-smoke-head-scvds pod/couch-smoke-sim-worker-qxh44
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $HEAD -- ray status[27m[32D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mH[27mE[27mA[27mD[27m [27m-[27m-[27m [27mr[27ma[27my[27m [27ms[27mt[27ma[27mt[27mu[27ms[?2004l
+======== Autoscaler status: 2026-12-16 20:58:14.691418 ========
+Node status
+---------------------------------------------------------------
+Active:
+ (no active nodes)
+Idle:
+ 1 sim
+ 1 headgroup
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 0.0/2.0 CPU
+ 0B/5.00GiB memory
+ 0B/1.28GiB object_store_memory
+
+From request_resources:
+ (none)
+Pending Demands:
+ (no resource demands)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- python -m service.s[7mi[7mmcore.cli --layout 4 --team-size 8 --episodes 2 --print-every 0 | tail -1[27m[K[A[28D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27mp[27my[27mt[27mh[27mo[27mn[27m [27m-[27mm[27m [27ms[27me[27mr[27mv[27mi[27mc[27me[27m.[27msi[27mm[27mc[27mo[27mr[27me[27m.[27mc[27ml[27mi[27m [27m-[27m-[27ml[27ma[27my[27mo[27mu[27mt[27m [27m4[27m [27m-[27m-[27mt[27me[27ma[27mm[27m-[27ms[27mi[27mz[27me[27m [27m8[27m [27m-[27m-[27me[27mp[27mi[27ms[27mo[27md[27me[27ms[27m [27m2[27m [27m-[27m-[27mp[27mr[27mi[27mn[27mt[27m-[27me[27mv[27me[27mr[27my[27m [27m0[27m [27m|[27m [27mt[27ma[27mi[27ml[27m [27m-[27m1[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+{"type": "result", "job_id": "local", "status": "succeeded", "layout": 4, "team_size": 8, "episodes": 2, "seed": 1094720710, "policy": "c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99", "successes": 2, "failures": 0, "unfinished": 0, "success_rate": 1.0, "ci95": [0.3424, 1.0], "mean_time_to_goal_s": 11.23, "mean_final_dist_failed_m": null, "steps": 233, "wall_time_s": 7.585, "batch_steps_per_s": 30.7}
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec -i $HEAD -- python - < deploy/[7mk[7mind/smoke_actor.py[27m[K[A[27C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m-[27mi[27m [27m$[27mH[27mE[27mA[27mD[27m [27m-[27m-[27m [27mp[27my[27mt[27mh[27mo[27mn[27m [27m-[27m [27m<[27m [27md[27me[27mp[27ml[27mo[27my[27m/k[27mi[27mn[27md[27m/[27ms[27mm[27mo[27mk[27me[27m_[27ma[27mc[27mt[27mo[27mr[27m.[27mp[27my[?2004l
+2026-12-16 20:58:57,434	INFO worker.py:1680 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-12-16 20:58:57,438	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 10.244.1.2:6379...
+2026-12-16 20:58:57,450	INFO worker.py:2016 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.244.1.2:8265 [39m[22m
+cluster: {'memory': 5368709120.0, 'CPU': 2.0}
+actor loaded v16: c13448dc5d1ef697 OK
+[36m(SimulationActor pid=190, ip=10.244.2.3)[0m INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- sh -c 'touch /data/[7mr[7meplays/.write-test && rm /data/replays/.write-test && echo writable'[27m[K[A[23D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27ms[27mh[27m [27m-[27mc[27m [27m'[27mt[27mo[27mu[27mc[27mh[27m [27m/[27md[27ma[27mt[27ma[27m/r[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27mr[27mm[27m [27m/[27md[27ma[27mt[27ma[27m/[27mr[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27mw[27mr[27mi[27mt[27ma[27mb[27ml[27me[27m'[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+writable
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mtail -f docs/proof/phase2_step1_*.log[27m[37D[27mt[27ma[27mi[27ml[27m [27m-[27mf[27m [27md[27mo[27mc[27ms[27m/[27mp[27mr[27mo[27mo[27mf[27m/[27mp[27mh[27ma[27ms[27me[27m2[27m_[27ms[27mt[27me[27mp[27m1[27m_[27m*[27m.[27ml[27mo[27mg[?2004l
+2026-12-16 20:58:57,434	INFO worker.py:1680 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-12-16 20:58:57,438	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 10.244.1.2:6379...
+2026-12-16 20:58:57,450	INFO worker.py:2016 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.244.1.2:8265 [39m[22m
+cluster: {'memory': 5368709120.0, 'CPU': 2.0}
+actor loaded v16: c13448dc5d1ef697 OK
+[36m(SimulationActor pid=190, ip=10.244.2.3)[0m INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- sh -c 'touch /data/[7mr[7meplays/.write-test && rm /data/replays/.write-test && echo writable'[27m[K[A[23D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27ms[27mh[27m [27m-[27mc[27m [27m'[27mt[27mo[27mu[27mc[27mh[27m [27m/[27md[27ma[27mt[27ma[27m/r[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27mr[27mm[27m [27m/[27md[27ma[27mt[27ma[27m/[27mr[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27mw[27mr[27mi[27mt[27ma[27mb[27ml[27me[27m'[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+writable
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mtail -f docs/proof/phase2_step1_*.log[27m[37D[27mt[27ma[27mi[27ml[27m [27m-[27mf[27m [27md[27mo[27mc[27ms[27m/[27mp[27mr[27mo[27mo[27mf[27m/[27mp[27mh[27ma[27ms[27me[27m2[27m_[27ms[27mt[27me[27mp[27m1[27m_[27m*[27m.[27ml[27mo[27mg[?2004l
+2026-12-16 20:58:57,434	INFO worker.py:1680 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-12-16 20:58:57,438	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 10.244.1.2:6379...
+2026-12-16 20:58:57,450	INFO worker.py:2016 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.244.1.2:8265 [39m[22m
+cluster: {'memory': 5368709120.0, 'CPU': 2.0}
+actor loaded v16: c13448dc5d1ef697 OK
+[36m(SimulationActor pid=190, ip=10.244.2.3)[0m INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- sh -c 'touch /data/[7mr[7meplays/.write-test && rm /data/replays/.write-test && echo writable'[27m[K[A[23D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27ms[27mh[27m [27m-[27mc[27m [27m'[27mt[27mo[27mu[27mc[27mh[27m [27m/[27md[27ma[27mt[27ma[27m/r[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27mr[27mm[27m [27m/[27md[27ma[27mt[27ma[27m/[27mr[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27mw[27mr[27mi[27mt[27ma[27mb[27ml[27me[27m'[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+writable
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mtail -f docs/proof/phase2_step1_*.log[27m[37D[27mt[27ma[27mi[27ml[27m [27m-[27mf[27m [27md[27mo[27mc[27ms[27m/[27mp[27mr[27mo[27mo[27mf[27m/[27mp[27mh[27ma[27ms[27me[27m2[27m_[27ms[27mt[27me[27mp[27m1[27m_[27m*[27m.[27ml[27mo[27mg[?2004l
+2026-12-16 20:58:57,434	INFO worker.py:1680 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-12-16 20:58:57,438	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 10.244.1.2:6379...
+2026-12-16 20:58:57,450	INFO worker.py:2016 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.244.1.2:8265 [39m[22m
+cluster: {'memory': 5368709120.0, 'CPU': 2.0}
+actor loaded v16: c13448dc5d1ef697 OK
+[36m(SimulationActor pid=190, ip=10.244.2.3)[0m INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- sh -c 'touch /data/[7mr[7meplays/.write-test && rm /data/replays/.write-test && echo writable'[27m[K[A[23D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27ms[27mh[27m [27m-[27mc[27m [27m'[27mt[27mo[27mu[27mc[27mh[27m [27m/[27md[27ma[27mt[27ma[27m/r[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27mr[27mm[27m [27m/[27md[27ma[27mt[27ma[27m/[27mr[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27mw[27mr[27mi[27mt[27ma[27mb[27ml[27me[27m'[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+writable
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h^[[200~kubectl get nodes -o wide; kubectl get raycluster; kubectl get pods -o wide; date^[[201~
+[7mtail -f docs/proof/phase2_step1_*.log[27m[37D[27mt[27ma[27mi[27ml[27m [27m-[27mf[27m [27md[27mo[27mc[27ms[27m/[27mp[27mr[27mo[27mo[27mf[27m/[27mp[27mh[27ma[27ms[27me[27m2[27m_[27ms[27mt[27me[27mp[27m1[27m_[27m*[27m.[27ml[27mo[27mg[?2004l
+2026-12-16 20:58:57,434	INFO worker.py:1680 -- Using address 127.0.0.1:6379 set in the environment variable RAY_ADDRESS
+2026-12-16 20:58:57,438	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: 10.244.1.2:6379...
+2026-12-16 20:58:57,450	INFO worker.py:2016 -- Connected to Ray cluster. View the dashboard at [1m[32mhttp://10.244.1.2:8265 [39m[22m
+cluster: {'memory': 5368709120.0, 'CPU': 2.0}
+actor loaded v16: c13448dc5d1ef697 OK
+[36m(SimulationActor pid=190, ip=10.244.2.3)[0m INFO service.simcore.policy: loaded policy /data/models/v16_s0_serving.pt (fingerprint c13448dc5d1ef697f2036a657379c54e2240e775065adbe81e239502f10deb99)
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl exec $WORKER -- sh -c 'touch /data/[7mr[7meplays/.write-test && rm /data/replays/.write-test && echo writable'[27m[K[A[23D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27me[27mx[27me[27mc[27m [27m$[27mW[27mO[27mR[27mK[27mE[27mR[27m [27m-[27m-[27m [27ms[27mh[27m [27m-[27mc[27m [27m'[27mt[27mo[27mu[27mc[27mh[27m [27m/[27md[27ma[27mt[27ma[27m/r[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27mr[27mm[27m [27m/[27md[27ma[27mt[27ma[27m/[27mr[27me[27mp[27ml[27ma[27my[27ms[27m/[27m.[27mw[27mr[27mi[27mt[27me[27m-[27mt[27me[27ms[27mt[27m [27m&[27m&[27m [27me[27mc[27mh[27mo[27m [27mw[27mr[27mi[27mt[27ma[27mb[27ml[27me[27m'[?2004l
+Defaulted container "ray-worker" out of: ray-worker, wait-gcs-ready (init)
+writable
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h^[[200~kubectl get nodes -o wide; kubectl get raycluster; kubectl get pods -o wide; date^[[201~
+
+
+
+
+^C
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004heexit[?2004l
+
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+
+Script done on Thu Dec 17 00:01:39 2026

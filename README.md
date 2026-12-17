@@ -39,7 +39,8 @@ This project asks: **can one shared policy, with no identities, no indices and n
 
 **Milestone 4 (in progress): a simulation service.** Users pick a layout, team size and number of episodes, then watch the run live in 3D in the browser.
 - **Phase 1 is done:** the whole service starts with one `docker compose up`. A FastAPI service puts jobs in a PostgreSQL queue, a dispatcher runs them on Ray actors, and Valkey and WebSockets carry the live frames to a React page. Leases, retries, time limits and cancellation are built in.
-- **Next, Phase 2:** the same system on Kubernetes (kind + KubeRay) with autoscaling, monitoring, a load test and CI. See `docs/production_plan_simulation_quick.md`.
+- **Phase 2 (in progress):** the same system on Kubernetes (kind + KubeRay) with autoscaling, monitoring, a load test and CI. See `docs/production_plan_simulation_quick.md`.
+  - **Step 1 is done:** a local kind cluster (1 control-plane node, 2 workers) with the KubeRay operator. A test Ray cluster from the `couch-ray-sim` image passed all four checks: the worker joined with token authentication on, a simulation ran, a `SimulationActor` loaded v16, and the replay folder could be written.
 - **Known limit:** the live view shows only the run started from that page. A list of all jobs is planned (stage I2).
 
 **3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
@@ -80,7 +81,8 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `service/contracts.md` | Job request, states, stream messages and Valkey keys |
 | `frontend/` | Web page (React, TypeScript, Three.js): job form, status, live 3D view and result |
 | `compose.yaml`, `compose.dev.yaml` | The whole service in containers; only PostgreSQL and Valkey, for development |
-| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start), the speed test write-up (`simcore_benchmark.md`) and run guides (`service_step2_howto.md`, `service_step4_howto.md`) |
+| `deploy/kind/` | Phase 2: the kind cluster (`cluster.yaml`, `create_cluster.sh`) and a test Ray cluster with its actor check (`smoke-raycluster.yaml`, `smoke_actor.py`) |
+| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start), the speed test write-up (`simcore_benchmark.md`) and run guides (`service_step2_howto.md`, `service_step4_howto.md`, `phase2_step1_howto.md`) |
 | `checkpoints/` | Trained policies for v10, v12, v13 and v16 (3 seeds each, `latest.pt`); v13 is the starting point for v16 |
 
 ## Main runs
@@ -168,6 +170,17 @@ Details and settings: `docs/service_step4_howto.md`. To run the API and the disp
 .venv/bin/python -m pytest tests/test_service_*.py      # all but the executor tests need Docker, and are skipped without it
 cd frontend && npm ci && npm test                       # playback tests
 ```
+
+### Run on Kubernetes (Phase 2, Step 1)
+
+Needs Docker, kind, Helm and kubectl, and about 25 GB of free disk. Creates the cluster, installs KubeRay and runs a test Ray cluster with four checks:
+
+```bash
+deploy/kind/create_cluster.sh                            # 1 control-plane node, 2 workers
+kubectl apply -f deploy/kind/smoke-raycluster.yaml       # after installing KubeRay and loading the image
+```
+
+Every command, the checks and clean-up: `docs/phase2_step1_howto.md`.
 
 ### Simulation core on its own
 

@@ -1,0 +1,60 @@
+# Phase 2 Step 1 test: a small Ray cluster from the couch-ray-sim image, managed by KubeRay.
+# It only proves that the image, Ray's token and the shared folders work in Kubernetes. Step 2 replaces it.
+#   kubectl apply -f deploy/kind/smoke-raycluster.yaml
+#   kubectl delete -f deploy/kind/smoke-raycluster.yaml
+apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  name: couch-smoke
+spec:
+  rayVersion: "2.61.0"
+  # KubeRay creates the secret token and gives it to every Ray pod, so the check stays on (as in Compose).
+  authOptions:
+    mode: token
+  headGroupSpec:
+    rayStartParams:
+      num-cpus: "0"                  # the head runs no simulations, as in the plan
+    template:
+      spec:
+        containers:
+          - name: ray-head
+            image: couch-ray-sim:phase1
+            imagePullPolicy: Never   # loaded with `kind load`; never fetched from the internet
+            env: &env
+              - name: SIM_MODEL_PATH
+                value: /data/models/v16_s0_serving.pt
+              - name: RAY_USAGE_STATS_ENABLED
+                value: "0"
+            resources:
+              requests: {cpu: 500m, memory: 1Gi}
+              limits: {memory: 2Gi}
+            volumeMounts: &mounts
+              - {name: models, mountPath: /data/models, readOnly: true}
+              - {name: replays, mountPath: /data/replays}
+              - {name: shm, mountPath: /dev/shm}
+        volumes: &volumes
+          - name: models
+            hostPath: {path: /data/models, type: Directory}
+          - name: replays
+            hostPath: {path: /data/replays, type: Directory}
+          - name: shm                  # Ray's object store; the default /dev/shm in a pod is only 64 MB
+            emptyDir: {medium: Memory, sizeLimit: 512Mi}
+  workerGroupSpecs:
+    - groupName: sim
+      replicas: 1
+      minReplicas: 1
+      maxReplicas: 1
+      rayStartParams: {}
+      template:
+        spec:
+          containers:
+            - name: ray-worker
+              image: couch-ray-sim:phase1
+              imagePullPolicy: Never
+              env: *env
+              # Ray takes its CPU count from the limit: 2 simulations at once on this worker.
+              resources:
+                requests: {cpu: "2", memory: 3Gi}
+                limits: {cpu: "2", memory: 3Gi}
+              volumeMounts: *mounts
+          volumes: *volumes
