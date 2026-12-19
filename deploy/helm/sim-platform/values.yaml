@@ -1,0 +1,43 @@
+# Settings for the Carry the Couch simulation service on kind. Install with `make deploy`.
+
+images:
+  # Our own images are loaded onto the kind workers with `make images`, so they are never downloaded.
+  api: couch-api:phase1
+  frontend: couch-frontend:phase1
+  raySim: couch-ray-sim:phase1          # Ray head, Ray workers and the dispatcher
+  ownPullPolicy: Never
+  # Third-party images are downloaded by the nodes once.
+  postgres: postgres:17
+  valkey: valkey/valkey:8
+
+postgres:
+  storage: 1Gi                          # the job database, on the kind node's disk
+
+api:
+  replicas: 1
+
+ray:
+  version: "2.61.0"
+  headMemory: 4Gi                       # limit; at 2Gi the head was killed while starting (OOMKilled)
+  workerCpus: 2                         # Ray runs one simulation per CPU
+  workerMemory: 3Gi
+  minWorkers: 1
+  maxWorkers: 2                         # 2 workers x 2 CPUs = up to 4 jobs at once
+  idleTimeoutSeconds: 60                # an extra worker with no simulations is removed after this long
+
+# Hosts on the kind nodes (deploy/kind/cluster.yaml mounts the project's folders there).
+hostPaths:
+  models: /data/models
+  replays: /data/replays
+modelFile: v16_s0_serving.pt
+
+# Service settings (service/settings.py). The dispatcher's job limit is set from the Ray settings above.
+service:
+  SIM_MAX_QUEUE: "100"
+  SIM_QUEUE_EXPIRY_S: "600"
+  SIM_START_TIMEOUT_S: "120"            # covers the time Ray needs to add a worker pod
+  SIM_JOB_TIME_LIMIT_S: "600"
+  SIM_MAX_ATTEMPTS: "3"
+  # One warm actor (1 CPU) fits on the first worker, so idle actors alone never make Ray add a pod, and once
+  # the jobs are done only one actor is left, so Ray can remove the extra pod.
+  SIM_WARM_POOL: "1"

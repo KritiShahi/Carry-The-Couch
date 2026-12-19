@@ -1,0 +1,38 @@
+{{- $p := dict "part" "frontend" "root" . }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels: {{- include "sim.labels" $p | nindent 4 }}
+spec:
+  selector: {{- include "sim.selector" $p | nindent 4 }}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+# Serves the page only. The Ingress sends /api to the API, so the page's own /api forwarding (for Compose) is not used.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels: {{- include "sim.labels" $p | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {{- include "sim.selector" $p | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "sim.labels" $p | nindent 8 }}
+    spec:
+      containers:
+        - name: frontend
+          image: {{ .Values.images.frontend }}
+          imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+          ports: [{name: http, containerPort: 80}]
+          readinessProbe:
+            httpGet: {path: /, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /, port: http}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {memory: 128Mi}

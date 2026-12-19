@@ -1,0 +1,45 @@
+{{- $p := dict "part" "api" "root" . }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "sim.labels" $p | nindent 4 }}
+spec:
+  selector: {{- include "sim.selector" $p | nindent 4 }}
+  ports: [{name: http, port: 8000, targetPort: http}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "sim.labels" $p | nindent 4 }}
+spec:
+  replicas: {{ .Values.api.replicas }}
+  selector:
+    matchLabels: {{- include "sim.selector" $p | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "sim.labels" $p | nindent 8 }}
+      annotations:
+        checksum/settings: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      containers:
+        - name: api
+          image: {{ .Values.images.api }}
+          imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+          envFrom: [{configMapRef: {name: {{ .Release.Name }}-settings}}]
+          env: {{- include "sim.serviceEnv" . | nindent 12 }}
+          ports: [{name: http, containerPort: 8000}]
+          startupProbe:                      # the database migrations run at start
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:                    # database and Valkey reachable
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {memory: 512Mi}

@@ -1,0 +1,61 @@
+{{- $r := .Values.ray }}
+# Ray runs the simulations. KubeRay's autoscaler adds worker pods (up to maxWorkers) while simulations wait for a
+# CPU, and removes a worker once it has had none for idleTimeoutSeconds.
+apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  name: {{ .Release.Name }}-ray
+  labels: {{- include "sim.labels" (dict "part" "ray" "root" .) | nindent 4 }}
+spec:
+  rayVersion: {{ $r.version | quote }}
+  enableInTreeAutoscaling: true
+  autoscalerOptions:
+    upscalingMode: Default
+    idleTimeoutSeconds: {{ $r.idleTimeoutSeconds }}
+    imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+    resources:
+      requests: {cpu: 100m, memory: 256Mi}
+      limits: {cpu: 500m, memory: 512Mi}
+  authOptions:
+    mode: token
+    secretName: {{ .Release.Name }}-ray-token
+  headGroupSpec:
+    rayStartParams:
+      num-cpus: "0"                       # no simulations on the head
+      object-store-memory: "100000000"
+    template:
+      spec:
+        containers:
+          - name: ray-head
+            image: {{ .Values.images.raySim }}
+            imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+            env: {{- include "sim.rayEnv" . | nindent 14 }}
+            ports:
+              - {name: gcs-server, containerPort: 6379}
+              - {name: dashboard, containerPort: 8265}
+              - {name: client, containerPort: 10001}
+            resources:
+              requests: {cpu: 500m, memory: 1Gi}
+              limits: {memory: {{ $r.headMemory }}}
+            volumeMounts: {{- include "sim.rayMounts" . | nindent 14 }}
+        volumes: {{- include "sim.rayVolumes" . | nindent 10 }}
+  workerGroupSpecs:
+    - groupName: sim
+      replicas: {{ $r.minWorkers }}            # the autoscaler changes this while it runs
+      minReplicas: {{ $r.minWorkers }}
+      maxReplicas: {{ $r.maxWorkers }}
+      rayStartParams:
+        object-store-memory: "200000000"
+      template:
+        spec:
+          containers:
+            - name: ray-worker
+              image: {{ .Values.images.raySim }}
+              imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+              env: {{- include "sim.rayEnv" . | nindent 16 }}
+              # Ray takes the number of simulations per worker from the CPU limit.
+              resources:
+                requests: {cpu: {{ $r.workerCpus | quote }}, memory: {{ $r.workerMemory }}}
+                limits: {cpu: {{ $r.workerCpus | quote }}, memory: {{ $r.workerMemory }}}
+              volumeMounts: {{- include "sim.rayMounts" . | nindent 16 }}
+          volumes: {{- include "sim.rayVolumes" . | nindent 12 }}

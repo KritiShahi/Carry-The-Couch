@@ -1,0 +1,14 @@
+# Traefik, the Ingress controller (Helm chart traefik/traefik 43.3.0). Installed by `make cluster`.
+# Port 80 on the Mac reaches node port 30080 on the control-plane node (deploy/kind/cluster.yaml).
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    nodePort: 30080
+    transport:
+      respondingTimeouts:
+        readTimeout: 0          # no limit, so live streams can stay open while a job waits in the queue
+  websecure:
+    expose:
+      default: false            # no HTTPS on the local cluster

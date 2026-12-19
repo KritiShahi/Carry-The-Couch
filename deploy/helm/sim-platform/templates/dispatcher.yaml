@@ -1,0 +1,60 @@
+{{- $p := dict "part" "dispatcher" "root" . }}
+{{- $head := printf "%s-ray-head-svc" .Release.Name }}
+# The dispatcher claims jobs from PostgreSQL and runs them on Ray actors. As in Compose, it joins the RayCluster
+# as a node with no CPUs, so no simulation ever runs in this pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-dispatcher
+  labels: {{- include "sim.labels" $p | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}                # one dispatcher at a time
+  selector:
+    matchLabels: {{- include "sim.selector" $p | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "sim.labels" $p | nindent 8 }}
+      annotations:
+        checksum/settings: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      terminationGracePeriodSeconds: 30     # time to hand its jobs back to the queue
+      containers:
+        - name: dispatcher
+          image: {{ .Values.images.raySim }}
+          imagePullPolicy: {{ .Values.images.ownPullPolicy }}
+          command:
+            - sh
+            - -c
+            - >-
+              until ray health-check --address={{ $head }}:6379 2>/dev/null; do echo "waiting for the Ray head"; sleep 3; done
+              && ray start --address={{ $head }}:6379 --num-cpus=0 --object-store-memory=100000000
+              && exec python -m service.dispatcher.main
+          envFrom: [{configMapRef: {name: {{ .Release.Name }}-settings}}]
+          env:
+            {{- include "sim.serviceEnv" . | nindent 12 }}
+            - {name: RAY_ADDRESS, value: auto}
+            - {name: RAY_USAGE_STATS_ENABLED, value: "0"}
+            - {name: RAY_AUTH_MODE, value: token}
+            - name: RAY_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef: {name: {{ .Release.Name }}-ray-token, key: auth_token}
+          ports: [{name: metrics, containerPort: 9101}]
+          startupProbe:                     # up to 10 minutes to wait for the Ray head and join it
+            httpGet: {path: /metrics, port: metrics}
+            periodSeconds: 5
+            failureThreshold: 120
+          livenessProbe:                    # starts only after the startup probe has passed
+            httpGet: {path: /metrics, port: metrics}
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 250m, memory: 768Mi}
+            limits: {memory: 1536Mi}
+          volumeMounts:
+            - {name: replays, mountPath: /data/replays}   # removes partial replays of failed jobs
+            - {name: shm, mountPath: /dev/shm}
+      volumes:
+        - name: replays
+          hostPath: {path: {{ .Values.hostPaths.replays }}, type: Directory}
+        - name: shm
+          emptyDir: {medium: Memory, sizeLimit: 256Mi}

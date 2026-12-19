@@ -1,0 +1,6 @@
+Carry the Couch is deploying in namespace {{ .Release.Namespace }}.
+
+  kubectl -n {{ .Release.Namespace }} get pods -w        # wait until all are Running
+  open http://localhost                                   # the page
+
+Ray can run up to {{ mul .Values.ray.maxWorkers .Values.ray.workerCpus }} simulations at once ({{ .Values.ray.maxWorkers }} workers x {{ .Values.ray.workerCpus }} CPUs).

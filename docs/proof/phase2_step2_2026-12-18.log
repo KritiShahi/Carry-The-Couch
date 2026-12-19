@@ -1,0 +1,218 @@
+Script started on Fri Dec 18 03:07:38 2026
+Restored session: Thu Dec 17 00:01:39 EST 2026
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mmake cluster[27m[12D[27mm[27ma[27mk[27me[27m [27mc[27ml[27mu[27ms[27mt[27me[27mr[?2004l
+helm repo add kuberay https://ray-project.github.io/kuberay-helm/ --force-update
+"kuberay" has been added to your repositories
+helm repo add traefik https://traefik.github.io/charts --force-update
+"traefik" has been added to your repositories
+helm upgrade --install kuberay-operator kuberay/kuberay-operator --version 1.8.0 \
+	  --namespace kuberay-system --create-namespace --wait
+Release "kuberay-operator" has been upgraded. Happy Helming!
+NAME: kuberay-operator
+LAST DEPLOYED: Fri Dec 18 03:07:47 2026
+NAMESPACE: [36mkuberay-system[0m
+STATUS: [32mdeployed[0m
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+helm upgrade --install traefik traefik/traefik --version 43.3.0 \
+	  --namespace traefik --create-namespace -f deploy/kind/traefik-values.yaml --wait
+Release "traefik" does not exist. Installing it now.
+I1218 03:07:48.740615   61236 warnings.go:107] "Warning: x-kubernetes-list-type: set for items of type \"object\" is not supported by server-side apply or CEL validation rules"
+NAME: traefik
+LAST DEPLOYED: Fri Dec 18 03:07:49 2026
+NAMESPACE: [36mtraefik[0m
+STATUS: [32mdeployed[0m
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+traefik with docker.io/traefik:v3.8.2 has been deployed successfully on traefik namespace!
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mmake images[27m[11D[27mm[27ma[27mk[27me[27m [27mi[27mm[27ma[27mg[27me[27ms[?2004l
+tagged couch-ray-sim:phase1
+tagged couch-api:phase1
+tagged couch-frontend:phase1
+Image: "couch-ray-sim:phase1" with ID "sha256:fd18f75c012e79620d9343da4f7d8fcce32b128db4852a20429b58ecbb532190" not yet present on node "couch-worker", loading...
+Image: "couch-ray-sim:phase1" with ID "sha256:fd18f75c012e79620d9343da4f7d8fcce32b128db4852a20429b58ecbb532190" not yet present on node "couch-worker2", loading...
+Image: "couch-api:phase1" with ID "sha256:e23874413739439d161cf67cabb7a813597d187422e08e70e0bcbee390257741" not yet present on node "couch-worker", loading...
+Image: "couch-api:phase1" with ID "sha256:e23874413739439d161cf67cabb7a813597d187422e08e70e0bcbee390257741" not yet present on node "couch-worker2", loading...
+Image: "couch-frontend:phase1" with ID "sha256:bae775947c248cc3f053895906f316ff8b930659a58a98feb55a3e7f9f470e1f" not yet present on node "couch-worker", loading...
+Image: "couch-frontend:phase1" with ID "sha256:bae775947c248cc3f053895906f316ff8b930659a58a98feb55a3e7f9f470e1f" not yet present on node "couch-worker2", loading...
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mmake deploy[27m[11D[27mm[27ma[27mk[27me[27m [27md[27me[27mp[27ml[27mo[27my[?2004l
+helm upgrade --install couch deploy/helm/sim-platform --namespace couch --create-namespace
+Release "couch" does not exist. Installing it now.
+NAME: couch
+LAST DEPLOYED: Fri Dec 18 03:10:06 2026
+NAMESPACE: [36mcouch[0m
+STATUS: [32mdeployed[0m
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Carry the Couch is deploying in namespace couch.
+
+  kubectl -n couch get pods -w        # wait until all are Running
+  open http://localhost                                   # the page
+
+Ray can run up to 4 simulations at once (2 workers x 2 CPUs).
+Watch the pods start with: kubectl -n couch get pods -w
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch get pods -w[27m[28D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27ms[27m [27m-[27mw[?2004l
+NAME                                READY   STATUS             RESTARTS      AGE
+couch-api-787ffcf9d6-ct8ng          1/1     Running            2 (21s ago)   23s
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            0             23s
+couch-frontend-6c8bdb8578-ct92c     1/1     Running            0             23s
+couch-postgres-0                    1/1     Running            0             23s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   1 (13s ago)   23s
+couch-ray-sim-worker-mrfcj          0/1     Running            0             23s
+couch-valkey-756cc7f58f-jkn5p       1/1     Running            0             23s
+couch-ray-head-xfdz7                1/2     Running            2 (13s ago)   23s
+couch-ray-head-xfdz7                1/2     OOMKilled          2 (17s ago)   27s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   2 (5s ago)    31s
+couch-ray-head-xfdz7                1/2     Running            3 (21s ago)   47s
+couch-ray-head-xfdz7                1/2     OOMKilled          3 (24s ago)   50s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   3 (1s ago)    51s
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            0             69s
+couch-ray-head-xfdz7                1/2     Running            4 (43s ago)   93s
+couch-ray-head-xfdz7                1/2     OOMKilled          4 (46s ago)   96s
+couch-ray-sim-worker-mrfcj          0/1     Running            0             98s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   4 (5s ago)    101s
+couch-ray-head-xfdz7                0/2     Error              4 (61s ago)   2m37s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   5 (1s ago)    2m38s
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            1 (0s ago)    3m
+couch-ray-head-xfdz7                1/2     Running            6 (25s ago)   3m2s
+couch-ray-head-xfdz7                1/2     OOMKilled          6 (27s ago)   3m4s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   6 (2s ago)    3m6s
+couch-ray-head-xfdz7                1/2     Running            7 (2m55s ago)   5m59s
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            2 (0s ago)      6m
+couch-ray-head-xfdz7                1/2     OOMKilled          7 (2m58s ago)   6m2s
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   7 (5s ago)      6m6s
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            3 (0s ago)      9m
+couch-ray-sim-worker-mrfcj          0/1     Running            1 (0s ago)      11m
+couch-ray-head-xfdz7                1/2     Running            8 (5m6s ago)    11m
+couch-ray-head-xfdz7                1/2     OOMKilled          8 (5m10s ago)   11m
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   8 (5s ago)      11m
+couch-dispatcher-5d74c69947-qp9d8   1/1     Running            4 (0s ago)      12m
+couch-ray-head-xfdz7                0/2     Error              8 (63s ago)     12m
+couch-ray-head-xfdz7                0/2     CrashLoopBackOff   8 (15s ago)     12m
+couch-ray-head-xfdz7                1/2     CrashLoopBackOff   9 (16s ago)     12m
+^C[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch describe pod -l ray.io/nod[7me[7m-type=head | grep -E '^  [a-z-]+:$|State:|Reason:|Exit Code:|Restart Count:|memory:'[27m[K[A[39D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27md[27me[27ms[27mc[27mr[27mi[27mb[27me[27m [27mp[27mo[27md[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mi[27mo[27m/[27mn[27mo[27mde[27m-[27mt[27my[27mp[27me[27m=[27mh[27me[27ma[27md[27m [27m|[27m [27mg[27mr[27me[27mp[27m [27m-[27mE[27m [27m'[27m^[27m [27m [27m[[27ma[27m-[27mz[27m-[27m][27m+[27m:[27m$[27m|[27mS[27mt[27ma[27mt[27me[27m:[27m|[27mR[27me[27ma[27ms[27mo[27mn[27m:[27m|[27mE[27mx[27mi[27mt[27m [27mC[27mo[27md[27me[27m:[27m|[27mR[27me[27ms[27mt[27ma[27mr[27mt[27m [27mC[27mo[27mu[27mn[27mt[27m:[27m|[27mm[27me[27mm[27mo[27mr[27my[27m:[27m'[?2004l
+  ray-head:
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+    Restart Count:  7
+      memory:  2Gi
+      memory:   1Gi
+  autoscaler:
+    State:          Running
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    1
+    Restart Count:  2
+      memory:  512Mi
+      memory:  256Mi
+  models:
+  replays:
+  shm:
+  ray-logs:
+  kube-api-access-sknmw:
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch logs -l ray.io/node-type=h[7me[7mad -c autoscaler --previous --tail=30[27m[K[A[8C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27ml[27mo[27mg[27ms[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mi[27mo[27m/[27mn[27mo[27md[27me[27m-[27mt[27my[27mp[27me[27m=[27mhe[27ma[27md[27m [27m-[27mc[27m [27ma[27mu[27mt[27mo[27ms[27mc[27ma[27ml[27me[27mr[27m [27m-[27m-[27mp[27mr[27me[27mv[27mi[27mo[27mu[27ms[27m [27m-[27m-[27mt[27ma[27mi[27ml[27m=[27m3[27m0[?2004l
+    return cli()
+           ^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/click/core.py", line 1631, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/click/core.py", line 1552, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/click/core.py", line 2032, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/click/core.py", line 1415, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/click/core.py", line 910, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ray/anaconda3/lib/python3.12/site-packages/ray/scripts/scripts.py", line 2785, in healthcheck
+    gcs_client = ray._raylet.GcsClient(address=address)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python/ray/_raylet.pyx", line 3264, in ray._raylet.GcsClient.__cinit__
+  File "python/ray/includes/gcs_client.pxi", line 78, in ray._raylet.InnerGcsClient.standalone
+  File "python/ray/includes/common.pxi", line 145, in ray._raylet.check_status_timeout_as_rpc_error
+ray.exceptions.RpcError: Timed out while waiting for GCS to become available.
+2026-12-18 00:20:46,215	WARNING run_autoscaler.py:92 -- The Ray head is not ready. Will check again in 5 seconds.
+[2026-12-18 00:20:58,595 W 287 287] rpc_client.h:153: Failed to connect to GCS at address 10.244.2.5:6379 within 5 seconds.
+[2026-12-18 00:21:03,601 W 287 287] rpc_client.h:638: Failed to connect to the observability pubsub at address 10.244.2.5:6379 within 5 seconds.
+2026-12-18 00:21:17,498	INFO run_autoscaler.py:89 -- The Ray head is ready. Starting the autoscaler.
+[2026-12-18 00:22:19,614 W 1 314] retryable_grpc_client.cc:85: GCS has been unavailable for more than 60 seconds
+[2026-12-18 00:22:19,614 E 1 314] rpc_client.h:204: Failed to connect to GCS within 60 seconds. GCS may have been killed. It's either GCS is terminated by `ray stop` or is killed unexpectedly. If it is killed unexpectedly, see the log file gcs_server.out. https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#logging-directory-structure. The program will terminate.
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch logs -l ray.io/node-type=h[7me[7mad -c ray-head --previous --tail=30[27m[K[A[10C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27ml[27mo[27mg[27ms[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mi[27mo[27m/[27mn[27mo[27md[27me[27m-[27mt[27my[27mp[27me[27m=[27mhe[27ma[27md[27m [27m-[27mc[27m [27mr[27ma[27my[27m-[27mh[27me[27ma[27md[27m [27m-[27m-[27mp[27mr[27me[27mv[27mi[27mo[27mu[27ms[27m [27m-[27m-[27mt[27ma[27mi[27ml[27m=[27m3[27m0[?2004l
+2026-12-18 00:21:15,094	INFO usage_lib.py:512 -- Usage stats collection is disabled.
+2026-12-18 00:21:15,094	INFO scripts.py:1042 -- [37mLocal node IP[39m: [1m10.244.2.5[22m
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mdocker info --format '{{.MemTotal}}'[27m[36D[27md[27mo[27mc[27mk[27me[27mr[27m [27mi[27mn[27mf[27mo[27m [27m-[27m-[27mf[27mo[27mr[27mm[27ma[27mt[27m [27m'[27m{[27m{[27m.[27mM[27me[27mm[27mT[27mo[27mt[27ma[27ml[27m}[27m}[27m'[?2004l
+10419761152
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mscript -t 0 docs/proof/phase2_step2_$(date [7m+[7m%Y-%m-%d)_run2.log[27m[K[A[27C[27ms[27mc[27mr[27mi[27mp[27mt[27m [27m-[27mt[27m [27m0[27m [27md[27mo[27mc[27ms[27m/[27mp[27mr[27mo[27mo[27mf[27m/[27mp[27mh[27ma[27ms[27me[27m2[27m_[27ms[27mt[27me[27mp[27m2[27m_[27m$[27m([27md[27ma[27mt[27me[27m +[27m%[27mY[27m-[27m%[27mm[27m-[27m%[27md[27m)[27m_[27mr[27mu[27mn[27m2[27m.[27ml[27mo[27mg[?2004l
+Script started, output file is docs/proof/phase2_step2_2026-12-18_run2.log
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mmake undeploy[27m[13D[27mm[27ma[27mk[27me[27m [27mu[27mn[27md[27me[27mp[27ml[27mo[27my[?2004l
+helm uninstall couch --namespace couch
+release "couch" uninstalled
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch delete pvc data-couch-post[7mg[7mres-0[27m[K[A[40C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27md[27me[27ml[27me[27mt[27me[27m [27mp[27mv[27mc[27m [27md[27ma[27mt[27ma[27m-[27mc[27mo[27mu[27mc[27mh[27m-[27mp[27mo[27ms[27mtg[27mr[27me[27ms[27m-[27m0[?2004l
+persistentvolumeclaim "data-couch-postgres-0" deleted
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch get pods -w[27m[28D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27ms[27m [27m-[27m                     k  [7mmake deploy[27m[11D[27mm[27ma[27mk[27me[27m [27md[27me[27mp[27ml[27mo[27my[?2004l
+helm upgrade --install couch deploy/helm/sim-platform --namespace couch --create-namespace
+Release "couch" does not exist. Installing it now.
+NAME: couch
+LAST DEPLOYED: Fri Dec 18 03:31:32 2026
+NAMESPACE: [36mcouch[0m
+STATUS: [32mdeployed[0m
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Carry the Couch is deploying in namespace couch.
+
+  kubectl -n couch get pods -w        # wait until all are Running
+  open http://localhost                                   # the page
+
+Ray can run up to 4 simulations at once (2 workers x 2 CPUs).
+Watch the pods start with: kubectl -n couch get pods -w
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch get pods -w[27m[28D[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27ms[27m [27m-[27mw[?2004l
+NAME                                READY   STATUS             RESTARTS     AGE
+couch-api-787ffcf9d6-hfd2m          0/1     CrashLoopBackOff   1 (1s ago)   6s
+couch-dispatcher-59d745f666-ch7p4   0/1     Running            0            6s
+couch-frontend-6c8bdb8578-xmv8h     1/1     Running            0            6s
+couch-postgres-0                    0/1     Running            0            6s
+couch-ray-head-mmbxz                1/2     Running            0            6s
+couch-ray-sim-worker-p5sk2          0/1     Init:0/1           0            6s
+couch-valkey-756cc7f58f-8j67c       1/1     Running            0            6s
+couch-postgres-0                    1/1     Running            0            9s
+couch-postgres-0                    1/1     Running            0            9s
+couch-dispatcher-59d745f666-ch7p4   0/1     Running            0            10s
+couch-dispatcher-59d745f666-ch7p4   1/1     Running            0            10s
+couch-ray-sim-worker-p5sk2          0/1     PodInitializing    0            10s
+couch-ray-sim-worker-p5sk2          0/1     Running            0            10s
+couch-ray-head-mmbxz                2/2     Running            0            13s
+couch-ray-head-mmbxz                2/2     Running            0            13s
+couch-api-787ffcf9d6-hfd2m          0/1     Running            2 (10s ago)   15s
+couch-api-787ffcf9d6-hfd2m          0/1     Running            2 (11s ago)   16s
+couch-api-787ffcf9d6-hfd2m          1/1     Running            2 (12s ago)   17s
+couch-ray-sim-worker-p5sk2          1/1     Running            0             21s
+couch-ray-sim-worker-p5sk2          1/1     Running            0             21s
+couch-ray-sim-worker-6dcf2          0/1     Pending            0             0s
+couch-ray-sim-worker-6dcf2          0/1     Pending            0             0s
+couch-ray-sim-worker-6dcf2          0/1     Init:0/1           0             0s
+couch-ray-sim-worker-6dcf2          0/1     Init:0/1           0             0s
+couch-ray-sim-worker-6dcf2          0/1     Init:0/1           0             1s
+couch-ray-sim-worker-6dcf2          0/1     PodInitializing    0             12s
+couch-ray-sim-worker-6dcf2          0/1     Running            0             12s
+couch-ray-sim-worker-6dcf2          1/1     Running            0             23s
+couch-ray-sim-worker-6dcf2          1/1     Running            0             23s
+couch-ray-sim-worker-6dcf2          1/1     Terminating        0             106s
+couch-ray-sim-worker-6dcf2          1/1     Terminating        0             106s
+couch-ray-sim-worker-6dcf2          0/1     Error              0             106s
+couch-ray-sim-worker-6dcf2          0/1     Error              0             107s
+couch-ray-sim-worker-6dcf2          0/1     Error              0             107s
+[1m[7m%[27m[1m[0m                                                                                         ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h

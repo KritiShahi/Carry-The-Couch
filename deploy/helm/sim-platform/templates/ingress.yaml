@@ -1,0 +1,42 @@
+{{- $mw := printf "%s-strip-api" .Release.Name }}
+# http://localhost/ is the page; http://localhost/api/... goes to the API without the /api prefix, WebSockets too.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: {{ $mw }}
+  labels: {{- include "sim.labels" (dict "part" "ingress" "root" .) | nindent 4 }}
+spec:
+  stripPrefix:
+    prefixes: [/api]
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "sim.labels" (dict "part" "ingress" "root" .) | nindent 4 }}
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-{{ $mw }}@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: {{ .Release.Name }}-api, port: {name: http}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}-frontend
+  labels: {{- include "sim.labels" (dict "part" "ingress" "root" .) | nindent 4 }}
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: {{ .Release.Name }}-frontend, port: {name: http}}

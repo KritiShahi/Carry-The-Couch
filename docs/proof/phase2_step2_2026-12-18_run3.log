@@ -1,0 +1,59 @@
+Script started on Fri Dec 18 03:39:15 2026
+[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch logs deploy/couch[7m-[7mdispatcher | grep ready[27m[K[A[22C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27ml[27mo[27mg[27ms[27m [27md[27me[27mp[27ml[27mo[27my[27m/[27mc[27mo[27mu[27mc[27mh-[27md[27mi[27ms[27mp[27ma[27mt[27mc[27mh[27me[27mr[27m [27m|[27m [27mg[27mr[27me[27mp[27m [27mr[27me[27ma[27md[27my[?2004l
+2026-12-18 00:31:46,836 INFO dispatcher: dispatcher couch-dispatcher-59d745f666-ch7p4-1-5b8068 ready: up to 4 jobs at once, 1 warm actors
+[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch exec deploy/couch[7m-[7mdispatcher -- ray status[27m[K[A[21C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27me[27mx[27me[27mc[27m [27md[27me[27mp[27ml[27mo[27my[27m/[27mc[27mo[27mu[27mc[27mh-[27md[27mi[27ms[27mp[27ma[27mt[27mc[27mh[27me[27mr[27m [27m-[27m-[27m [27mr[27ma[27my[27m [27ms[27mt[27ma[27mt[27mu[27ms[?2004l
+======== Autoscaler status: 2026-12-18 00:39:29.432549 ========
+Node status
+---------------------------------------------------------------
+Active:
+ 1 sim
+Idle:
+ 1 node_ad4d7109f8f752e8153cc313db42229a74c9be81c12de4d63cc2be46
+ 1 headgroup
+Pending:
+ (no pending nodes)
+Recent failures:
+ (no failures)
+
+Resources
+---------------------------------------------------------------
+Total Usage:
+ 1.0/2.0 CPU
+ 0B/8.29GiB memory
+ 0B/381.47MiB object_store_memory
+
+From request_resources:
+ (none)
+Pending Demands:
+ (no resource demands)
+[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mcurl -s localhost/api/readyz[27m[28D[27mc[27mu[27mr[27ml[27m [27m-[27ms[27m [27ml[27mo[27mc[27ma[27ml[27mh[27mo[27ms[27mt[27m/[27ma[27mp[27mi[27m/[27mr[27me[27ma[27md[27my[27mz[?2004l
+{"database":"ok","valkey":"ok"}[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004h[7mkubectl -n couch get pods -l ray.i[7mo[7m/node-type=worker -w[27m[K[A[25C[27mk[27mu[27mb[27me[27mc[27mt[27ml[27m [27m-[27mn[27m [27mc[27mo[27mu[27mc[27mh[27m [27mg[27me[27mt[27m [27mp[27mo[27md[27ms[27m [27m-[27ml[27m [27mr[27ma[27my[27m.[27mio[27m/[27mn[27mo[27md[27me[27m-[27mt[27my[27mp[27me[27m=[27mw[27mo[27mr[27mk[27me[27mr[27m [27m-[27mw[?2004l
+NAME                         READY   STATUS    RESTARTS   AGE
+couch-ray-sim-worker-p5sk2   1/1     Running   0          10m
+couch-ray-sim-worker-6dcf2   0/1     Pending   0          0s
+couch-ray-sim-worker-6dcf2   0/1     Pending   0          0s
+couch-ray-sim-worker-6dcf2   0/1     Init:0/1   0          0s
+
+couch-ray-sim-worker-6dcf2   0/1     Init:0/1   0          0s
+couch-ray-sim-worker-6dcf2   0/1     Init:0/1   0          1s
+couch-ray-sim-worker-6dcf2   0/1     PodInitializing   0          12s
+couch-ray-sim-worker-6dcf2   0/1     Running           0          12s
+couch-ray-sim-worker-6dcf2   1/1     Running           0          23s
+couch-ray-sim-worker-6dcf2   1/1     Running           0          23s
+couch-ray-sim-worker-6dcf2   1/1     Terminating       0          106s
+couch-ray-sim-worker-6dcf2   1/1     Terminating       0          106s
+couch-ray-sim-worker-6dcf2   0/1     Error             0          106s
+couch-ray-sim-worker-6dcf2   0/1     Error             0          107s
+couch-ray-sim-worker-6dcf2   0/1     Error             0          107s
+^C[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004hddate[?2004l
+Fri Dec 18 03:46:40 EST 2026
+[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004heend[?2004l
+zsh: parse error near `end'
+[1m[7m%[27m[1m[0m                                                                                ]7;file://Kritis-MacBook-Pro-116.local/Users/kritishahi/Desktop/Humanitarians%20AI/rl[0m[27m[24m[J(base) kritishahi@Kritis-MacBook-Pro-116 rl % [K[?2004hdatekubectl -n couch get pods -l ray.io/node-type=worker -w[K[A[25Ccurl -s localhost/api/readyz[K[1B[K[A[74C[28Dkubectl -n couch exec deploy/couch-dispatcher -- ray status[K[A[38Clogs[1B[55D| grep ready[K[A[22Cexit[K[1B[K[A[50Ctail -f docs/proof/phase2_step1_*.log[K[A[43Ckubectl exec $WORKER -- sh -c 'touch /data/replays/.write-test && rm /data/replays/.write-test && echo writable'[A[32Dtail -f docs/proof/phase2_step1_*.log                                                                           [75D[A[43Cexit[K[1B[K[A[50C[?2004l[1B
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+Deleting expired sessions...none found.
+
+Script done on Fri Dec 18 03:47:02 2026
