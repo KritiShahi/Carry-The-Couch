@@ -5,6 +5,8 @@
 -r service/requirements/api.txt
 -r service/requirements/sim.txt
 
-# Tests only
+# Tests and checks only (`make ci`)
 httpx==0.29.0
 testcontainers==4.15.0
+pytest-xdist==3.8.0
+ruff==0.17.8

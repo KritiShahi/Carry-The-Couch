@@ -1,0 +1,185 @@
+# Copied by hand from the terminal window on 2026-12-21. Not a direct `script` recording.
+
+Last login: Mon Dec 21 01:49:13 on ttys005
+(base) kritishahi@Kritis-MacBook-Pro-116 ~ % cd "/Users/kritishahi/Desktop/Humanitarians AI/rl"
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % .venv/bin/pip install -r requirements-service.txt
+Requirement already satisfied: pydantic==2.14.2 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 2)) (2.14.2)
+Requirement already satisfied: psycopg==3.3.10 in ./.venv/lib/python3.12/site-packages (from psycopg[binary,pool]==3.3.10->-r service/requirements/common.txt (line 3)) (3.3.10)
+Requirement already satisfied: psycopg-pool==3.3.4 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 4)) (3.3.4)
+Requirement already satisfied: valkey==6.2.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 5)) (6.2.0)
+Requirement already satisfied: prometheus-client==0.26.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 6)) (0.26.0)
+Requirement already satisfied: alembic==1.20.1 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 7)) (1.20.1)
+Requirement already satisfied: SQLAlchemy==2.1.10 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/common.txt (line 8)) (2.1.10)
+Requirement already satisfied: fastapi==0.166.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/api.txt (line 3)) (0.166.0)
+Requirement already satisfied: starlette==1.10.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/api.txt (line 4)) (1.10.0)
+Requirement already satisfied: uvicorn==0.56.0 in ./.venv/lib/python3.12/site-packages (from uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (0.56.0)
+Requirement already satisfied: websockets==17.4 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/api.txt (line 6)) (17.4)
+Requirement already satisfied: ray==2.61.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 4)) (2.61.0)
+Requirement already satisfied: torch==2.15.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 5)) (2.15.0)
+Requirement already satisfied: numpy==2.5.4 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 6)) (2.5.4)
+Requirement already satisfied: vmas==1.5.2 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 7)) (1.5.2)
+Requirement already satisfied: msgpack==1.2.4 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 8)) (1.2.4)
+Requirement already satisfied: zstandard==0.26.0 in ./.venv/lib/python3.12/site-packages (from -r service/requirements/sim.txt (line 9)) (0.26.0)
+Requirement already satisfied: httpx==0.29.0 in ./.venv/lib/python3.12/site-packages (from -r requirements-service.txt (line 9)) (0.29.0)
+Requirement already satisfied: testcontainers==4.15.0 in ./.venv/lib/python3.12/site-packages (from -r requirements-service.txt (line 10)) (4.15.0)
+Collecting pytest-xdist==3.8.0 (from -r requirements-service.txt (line 11))
+  Using cached pytest_xdist-3.8.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting ruff==0.17.8 (from -r requirements-service.txt (line 12))
+  Using cached ruff-0.17.8-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.12/site-packages (from pydantic==2.14.2->-r service/requirements/common.txt (line 2)) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.2 in ./.venv/lib/python3.12/site-packages (from pydantic==2.14.2->-r service/requirements/common.txt (line 2)) (2.50.2)
+Requirement already satisfied: typing-extensions>=4.16.0 in ./.venv/lib/python3.12/site-packages (from pydantic==2.14.2->-r service/requirements/common.txt (line 2)) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.4 in ./.venv/lib/python3.12/site-packages (from pydantic==2.14.2->-r service/requirements/common.txt (line 2)) (0.4.4)
+Requirement already satisfied: Mako in ./.venv/lib/python3.12/site-packages (from alembic==1.20.1->-r service/requirements/common.txt (line 7)) (1.4.3)
+Requirement already satisfied: anyio>=4.1.0 in ./.venv/lib/python3.12/site-packages (from fastapi==0.166.0->-r service/requirements/api.txt (line 3)) (4.16.0)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv/lib/python3.12/site-packages (from fastapi==0.166.0->-r service/requirements/api.txt (line 3)) (0.0.7)
+Requirement already satisfied: opentelemetry-api>=1.44.0 in ./.venv/lib/python3.12/site-packages (from fastapi==0.166.0->-r service/requirements/api.txt (line 3)) (1.46.1)
+Requirement already satisfied: click>=7.0 in ./.venv/lib/python3.12/site-packages (from uvicorn==0.56.0->uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (8.5.1)
+Requirement already satisfied: h11>=0.8 in ./.venv/lib/python3.12/site-packages (from uvicorn==0.56.0->uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (0.16.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (4.2.6)
+Requirement already satisfied: jsonschema in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (4.26.0)
+Requirement already satisfied: packaging>=24.2 in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (26.3)
+Requirement already satisfied: protobuf>=3.20.3 in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (7.37.0)
+Requirement already satisfied: pyyaml in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (6.0.4)
+Requirement already satisfied: requests in ./.venv/lib/python3.12/site-packages (from ray==2.61.0->-r service/requirements/sim.txt (line 4)) (2.34.2)
+Requirement already satisfied: setuptools>=77.0.3 in ./.venv/lib/python3.12/site-packages (from torch==2.15.0->-r service/requirements/sim.txt (line 5)) (84.2.1)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv/lib/python3.12/site-packages (from torch==2.15.0->-r service/requirements/sim.txt (line 5)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./.venv/lib/python3.12/site-packages (from torch==2.15.0->-r service/requirements/sim.txt (line 5)) (3.7)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch==2.15.0->-r service/requirements/sim.txt (line 5)) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in ./.venv/lib/python3.12/site-packages (from torch==2.15.0->-r service/requirements/sim.txt (line 5)) (2026.9.0)
+Requirement already satisfied: pyglet<=1.5.27 in ./.venv/lib/python3.12/site-packages (from vmas==1.5.2->-r service/requirements/sim.txt (line 7)) (1.5.27)
+Requirement already satisfied: gym in ./.venv/lib/python3.12/site-packages (from vmas==1.5.2->-r service/requirements/sim.txt (line 7)) (0.26.2)
+Requirement already satisfied: gym-notices==0.0.8 in ./.venv/lib/python3.12/site-packages (from vmas==1.5.2->-r service/requirements/sim.txt (line 7)) (0.0.8)
+Requirement already satisfied: six in ./.venv/lib/python3.12/site-packages (from vmas==1.5.2->-r service/requirements/sim.txt (line 7)) (1.17.0)
+Requirement already satisfied: certifi in ./.venv/lib/python3.12/site-packages (from httpx==0.29.0->-r requirements-service.txt (line 9)) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.12/site-packages (from httpx==0.29.0->-r requirements-service.txt (line 9)) (1.0.9)
+Requirement already satisfied: idna in ./.venv/lib/python3.12/site-packages (from httpx==0.29.0->-r requirements-service.txt (line 9)) (3.21)
+Requirement already satisfied: docker in ./.venv/lib/python3.12/site-packages (from testcontainers==4.15.0->-r requirements-service.txt (line 10)) (7.2.0)
+Requirement already satisfied: python-dotenv in ./.venv/lib/python3.12/site-packages (from testcontainers==4.15.0->-r requirements-service.txt (line 10)) (1.2.4)
+Requirement already satisfied: urllib3 in ./.venv/lib/python3.12/site-packages (from testcontainers==4.15.0->-r requirements-service.txt (line 10)) (2.8.0)
+Requirement already satisfied: wrapt in ./.venv/lib/python3.12/site-packages (from testcontainers==4.15.0->-r requirements-service.txt (line 10)) (2.5.2)
+Collecting execnet>=2.1 (from pytest-xdist==3.8.0->-r requirements-service.txt (line 11))
+  Using cached execnet-2.1.2-py3-none-any.whl.metadata (2.9 kB)
+Requirement already satisfied: pytest>=7.0.0 in ./.venv/lib/python3.12/site-packages (from pytest-xdist==3.8.0->-r requirements-service.txt (line 11)) (9.2.0)
+Requirement already satisfied: psycopg-binary==3.3.10 in ./.venv/lib/python3.12/site-packages (from psycopg[binary,pool]==3.3.10->-r service/requirements/common.txt (line 3)) (3.3.10)
+Requirement already satisfied: httptools>=0.8.0 in ./.venv/lib/python3.12/site-packages (from uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (0.9.0)
+Requirement already satisfied: uvloop>=0.15.1 in ./.venv/lib/python3.12/site-packages (from uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (0.24.0)
+Requirement already satisfied: watchfiles>=0.20 in ./.venv/lib/python3.12/site-packages (from uvicorn[standard]==0.56.0->-r service/requirements/api.txt (line 5)) (1.3.0)
+Requirement already satisfied: iniconfig>=2 in ./.venv/lib/python3.12/site-packages (from pytest>=7.0.0->pytest-xdist==3.8.0->-r requirements-service.txt (line 11)) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.6 in ./.venv/lib/python3.12/site-packages (from pytest>=7.0.0->pytest-xdist==3.8.0->-r requirements-service.txt (line 11)) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in ./.venv/lib/python3.12/site-packages (from pytest>=7.0.0->pytest-xdist==3.8.0->-r requirements-service.txt (line 11)) (2.21.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy>=1.13.3->torch==2.15.0->-r service/requirements/sim.txt (line 5)) (1.3.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.12/site-packages (from requests->ray==2.61.0->-r service/requirements/sim.txt (line 4)) (3.5.3)
+Requirement already satisfied: cloudpickle>=1.2.0 in ./.venv/lib/python3.12/site-packages (from gym->vmas==1.5.2->-r service/requirements/sim.txt (line 7)) (3.1.2)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch==2.15.0->-r service/requirements/sim.txt (line 5)) (3.0.4)
+Requirement already satisfied: attrs>=22.2.0 in ./.venv/lib/python3.12/site-packages (from jsonschema->ray==2.61.0->-r service/requirements/sim.txt (line 4)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./.venv/lib/python3.12/site-packages (from jsonschema->ray==2.61.0->-r service/requirements/sim.txt (line 4)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./.venv/lib/python3.12/site-packages (from jsonschema->ray==2.61.0->-r service/requirements/sim.txt (line 4)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./.venv/lib/python3.12/site-packages (from jsonschema->ray==2.61.0->-r service/requirements/sim.txt (line 4)) (2026.9.1)
+Using cached pytest_xdist-3.8.0-py3-none-any.whl (46 kB)
+Using cached ruff-0.17.8-py3-none-macosx_11_0_arm64.whl (9.6 MB)
+Using cached execnet-2.1.2-py3-none-any.whl (40 kB)
+Installing collected packages: ruff, execnet, pytest-xdist
+Successfully installed execnet-2.1.2 pytest-xdist-3.8.0 ruff-0.17.8
+
+[notice] A new release of pip is available: 24.2 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % make ci
+
+=== lint
+All checks passed!
+
+=== serving model
+models/v16_s0_serving.pt is there
+
+=== project tests
+bringing up nodes...
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 100.84s (0:01:40)
+
+=== service tests
+........................................................              [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/kritishahi/Desktop/Humanitarians AI/rl/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_service_api.py::TestAPI::test_cancel_queued_and_conflict
+  /Users/kritishahi/Desktop/Humanitarians AI/rl/tests/service_infra.py:38: DeprecationWarning: testcontainers.postgres is deprecated, use testcontainers.community.postgres instead
+    from testcontainers.postgres import PostgresContainer
+
+tests/test_service_api.py::TestAPI::test_cancel_queued_and_conflict
+  /Users/kritishahi/Desktop/Humanitarians AI/rl/tests/service_infra.py:46: DeprecationWarning: The wait_for_logs function with string or callable predicates is deprecated and will be removed in a future version. Use structured wait strategies instead: container.waiting_for(LogMessageWaitStrategy('ready')) or container.waiting_for(LogMessageWaitStrategy(re.compile(r'pattern')))
+    wait_for_logs(vk, "Ready to accept connections", timeout=30)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 passed, 3 warnings, 3 subtests passed in 62.35s (0:01:02)
+
+=== frontend
+
+added 37 packages, and audited 38 packages in 1s
+
+8 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> carry-the-couch-frontend@0.1.0 test
+> node --test 'src/**/*.test.ts'
+
+(node:6372) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ waits for the delay, then plays at real time (0.806917ms)
+✔ runs dry, waits for a second of frames, then goes on (0.467542ms)
+✔ plays to the last frame after the result arrives (0.14525ms)
+✔ a result without frames finishes at once (the job ended before the viewer came) (0.340792ms)
+✔ cancelling stops where playback is (0.211834ms)
+✔ a retried job starts again from its first frame (0.11225ms)
+✔ a job handed back by a clean shutdown reruns under the same attempt (0.134375ms)
+✔ the start message sent twice changes nothing (0.036375ms)
+✔ a viewer who joins partway starts from the first frame received (0.235917ms)
+✔ a hidden tab goes on from the same place (0.521084ms)
+✔ blends between frames, but never between two episodes (0.169417ms)
+✔ robots face the way they travel (0.0525ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 91.268708
+
+> carry-the-couch-frontend@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+✓ 28 modules transformed.
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:   0.27 kB
+dist/assets/index-BLRzR6ie.css    5.15 kB │ gzip:   1.77 kB
+dist/assets/index-B5J059xy.js   801.97 kB │ gzip: 214.50 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 252ms
+
+=== chart
+==> Linting deploy/helm/sim-platform
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+rendered: 16 objects, 22 with monitoring
+
+=== Summary
+ok      lint                      1s
+ok      serving model             0s
+ok      project tests           101s
+ok      service tests            63s
+ok      frontend                  3s
+ok      chart                     0s
+CI PASSED

@@ -1,8 +1,7 @@
-# Pinned CPU dependencies for Carry the Couch Together
-python_version >= "3.10"
+# CPU dependencies for Carry the Couch Together. Needs Python 3.10 or newer (3.12 with requirements-service.txt).
 
 # Core Physics & Vectorized Multi-Agent Simulation (CPU)
-torch>=2.2.0,<2.5.0
+torch>=2.2.0
 vmas>=1.4.0
 gymnasium>=0.29.0
 tensordict>=0.4.0

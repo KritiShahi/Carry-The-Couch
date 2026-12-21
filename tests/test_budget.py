@@ -1,10 +1,9 @@
 """Unit tests for Budget Module, constraint auditing, and candidate generator."""
 import unittest
-from pathlib import Path
 
 from src.body.design import BodyDesign
 from src.budget.checker import BudgetChecker, BudgetConfig
-from src.budget.generator import BodyCandidateGenerator, ARCHETYPES
+from src.budget.generator import BodyCandidateGenerator
 
 
 class TestBudgetChecker(unittest.TestCase):

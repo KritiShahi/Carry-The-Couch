@@ -10,6 +10,10 @@
 #   make undeploy   remove the service, keep the cluster
 #   make destroy    delete the whole cluster (the project's models/ and data/replays/ stay)
 # Build the images first with `docker compose build`.
+#
+# Checks (they don't touch the cluster):
+#   make ci         lint, all tests, the frontend build and the chart. Needs .venv, node and helm, and Docker running
+#   make ci-images  build all three images
 
 CLUSTER   := couch
 NAMESPACE := couch
@@ -21,7 +25,7 @@ PROMSTACK := 96.8.2
 IMAGES    := couch-ray-sim:phase2 couch-api:phase1 couch-frontend:phase1
 WORKERS   := $(CLUSTER)-worker,$(CLUSTER)-worker2
 
-.PHONY: cluster images monitoring deploy grafana prometheus smoke load status undeploy destroy
+.PHONY: cluster images monitoring deploy grafana prometheus smoke load status undeploy destroy ci ci-images
 
 cluster:
 	@kind get clusters 2>/dev/null | grep -qx $(CLUSTER) || deploy/kind/create_cluster.sh
@@ -65,3 +69,9 @@ undeploy:
 
 destroy:
 	kind delete cluster --name $(CLUSTER)
+
+ci:
+	@scripts/ci.sh
+
+ci-images:
+	docker compose build

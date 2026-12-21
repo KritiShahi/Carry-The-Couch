@@ -8,7 +8,6 @@ import unittest
 import torch
 
 from src.body.design import BodyDesign
-from src.env.couch_transport import CouchTransportScenario
 from src.env.layouts import LayoutConfig
 from src.env.wrappers import make_couch_env
 

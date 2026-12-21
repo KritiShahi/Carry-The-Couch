@@ -2,9 +2,8 @@
 import unittest
 import tempfile
 from pathlib import Path
-import json
 
-from src.body.design import BodyDesign, BOUNDS
+from src.body.design import BodyDesign
 from src.body.factory import CreatureFactory
 
 

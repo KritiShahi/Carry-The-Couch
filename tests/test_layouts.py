@@ -4,8 +4,6 @@ import unittest
 import torch
 
 from src.env.layouts import (
-    LayoutConfig,
-    BaseLayout,
     OpenFloorLayout,
     ObstacleWallLayout,
     NarrowCorridorLayout,

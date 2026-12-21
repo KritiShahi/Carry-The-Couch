@@ -1,0 +1,7 @@
+# Lint settings for `make ci`, which checks service/ and tests/.
+# Only likely mistakes: syntax errors, unused imports and variables, undefined names. No style rules.
+target-version = "py312"
+line-length = 120
+
+[lint]
+select = ["E9", "F"]
