@@ -79,7 +79,8 @@ class TestJobStore(unittest.TestCase):
         c = js.claim_next(self.conn, "w1")
         self.assertFalse(js.mark_running(self.conn, j["id"], "w2", 1))      # not the owner
         self.assertFalse(js.mark_running(self.conn, j["id"], "w1", 2))      # wrong attempt
-        self.assertTrue(js.mark_running(self.conn, j["id"], "w1", c["attempts"]))
+        row = js.mark_running(self.conn, j["id"], "w1", c["attempts"])
+        self.assertGreaterEqual(float(row["since_submit_s"]), 0.0)
         self.assertFalse(js.finish(self.conn, j["id"], "w2", 1, "succeeded"))
         self.assertTrue(js.finish(self.conn, j["id"], "w1", 1, "succeeded", result={"type": "result"},
                                   policy="abc", replay="/x"))

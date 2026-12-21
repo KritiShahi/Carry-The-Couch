@@ -1,0 +1,2 @@
+- `carry-the-couch.json`: our dashboard (queue, jobs, waits, Ray workers, memory).
+- `ray-default.json`: Ray's default dashboard, unchanged from KubeRay v1.8.0 (`config/grafana/default_grafana_dashboard.json`, Apache License 2.0).

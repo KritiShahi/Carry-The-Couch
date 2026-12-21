@@ -51,8 +51,8 @@ make cluster
 
 ## 2. Load the images
 
-Tags `couch-ray-sim`, `couch-api` and `couch-frontend` as `:phase1` and loads them onto both workers.
-`couch-ray-sim` is already there from Step 1 and is skipped.
+Tags `couch-ray-sim`, `couch-api` and `couch-frontend` with the versions the chart uses and loads them onto both
+workers. An image that is already there is skipped.
 
 ```bash
 make images

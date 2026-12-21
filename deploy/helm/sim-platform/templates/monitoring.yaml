@@ -1,0 +1,58 @@
+{{- /* Only when Prometheus is installed (`make monitoring`), because it brings these object types. */ -}}
+{{- if .Capabilities.APIVersions.Has "monitoring.coreos.com/v1" }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Release.Name }}-api
+  labels: {{- include "sim.labels" (dict "part" "api" "root" .) | nindent 4 }}
+spec:
+  selector:
+    matchLabels: {{- include "sim.selector" (dict "part" "api" "root" .) | nindent 6 }}
+  endpoints: [{port: http, path: /metrics}]
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ .Release.Name }}-dispatcher
+  labels: {{- include "sim.labels" (dict "part" "dispatcher" "root" .) | nindent 4 }}
+spec:
+  selector:
+    matchLabels: {{- include "sim.selector" (dict "part" "dispatcher" "root" .) | nindent 6 }}
+  podMetricsEndpoints: [{port: metrics}]
+{{- /* Ray asks for its token on its metrics pages too; Prometheus reads it from the same Secret. */}}
+{{- range $node, $ports := dict "head" (list "metrics" "as-metrics" "dash-metrics") "worker" (list "metrics") }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: {{ $.Release.Name }}-ray-{{ $node }}
+  labels: {{- include "sim.labels" (dict "part" "ray" "root" $) | nindent 4 }}
+spec:
+  selector:
+    matchLabels:
+      ray.io/cluster: {{ $.Release.Name }}-ray
+      ray.io/node-type: {{ $node }}
+  podMetricsEndpoints:
+    {{- range $ports }}
+    - port: {{ . }}
+      authorization:
+        type: Bearer
+        credentials: {name: {{ $.Release.Name }}-ray-token, key: auth_token}
+      relabelings:
+        - {sourceLabels: [__meta_kubernetes_pod_label_ray_io_cluster], targetLabel: ray_io_cluster}
+    {{- end }}
+{{- end }}
+{{- range $name, $file := dict "couch" "carry-the-couch.json" "ray" "ray-default.json" }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $.Release.Name }}-dashboard-{{ $name }}
+  labels:
+    {{- include "sim.labels" (dict "part" "dashboard" "root" $) | nindent 4 }}
+    grafana_dashboard: "1"                # Grafana loads every ConfigMap with this label
+data:
+  {{ $file }}: |-
+{{ $.Files.Get (printf "dashboards/%s" $file) | replace "__NAMESPACE__" $.Release.Namespace | replace "__RELEASE__" $.Release.Name | indent 4 }}
+{{- end }}
+{{- end }}

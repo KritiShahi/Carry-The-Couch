@@ -4,7 +4,7 @@ images:
   # Our own images are loaded onto the kind workers with `make images`, so they are never downloaded.
   api: couch-api:phase1
   frontend: couch-frontend:phase1
-  raySim: couch-ray-sim:phase1          # Ray head, Ray workers and the dispatcher
+  raySim: couch-ray-sim:phase2          # Ray head, Ray workers and the dispatcher
   ownPullPolicy: Never
   # Third-party images are downloaded by the nodes once.
   postgres: postgres:17

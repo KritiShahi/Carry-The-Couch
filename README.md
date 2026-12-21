@@ -42,7 +42,8 @@ This project asks: **can one shared policy, with no identities, no indices and n
 - **Phase 2 (in progress):** the same system on Kubernetes (kind + KubeRay) with autoscaling, monitoring, a load test and CI. See `docs/production_plan_simulation_quick.md`.
   - **Step 1 is done:** a local kind cluster (1 control-plane node, 2 workers) with the KubeRay operator. A test Ray cluster from the `couch-ray-sim` image passed all four checks: the worker joined with token authentication on, a simulation ran, a `SimulationActor` loaded v16, and the replay folder could be written.
   - **Step 2 is done:** the whole service runs on that cluster from one Helm chart (`make deploy`) at `http://localhost`. With five jobs submitted at once, Ray added a second worker pod, every job succeeded, and Ray removed the extra pod once idle.
-  - **Next, Step 3:** monitoring (Prometheus, Grafana) and the k6 load test.
+  - **Step 3 is done:** Prometheus and Grafana monitor the service, and k6 loads it. With 1 to 20 users over 10 minutes on one laptop, all 345 jobs succeeded, 95% of them showed their first frame within 25 s (limit 60 s), and Ray scaled from 1 to 2 workers and back.
+  - **Next, Step 4:** CI.
 - **Known limit:** the live view shows only the run started from that page. A list of all jobs is planned (stage I2).
 
 **3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
@@ -83,9 +84,10 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `service/contracts.md` | Job request, states, stream messages and Valkey keys |
 | `frontend/` | Web page (React, TypeScript, Three.js): job form, status, live 3D view and result |
 | `compose.yaml`, `compose.dev.yaml` | The whole service in containers; only PostgreSQL and Valkey, for development |
-| `deploy/kind/` | Phase 2: the kind cluster (`cluster.yaml`, `create_cluster.sh`) and a test Ray cluster with its actor check (`smoke-raycluster.yaml`, `smoke_actor.py`), and the Traefik settings |
-| `deploy/helm/sim-platform/`, `Makefile` | Phase 2: the Helm chart for the whole service, and the commands to install, update and remove it |
-| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start), the speed test write-up (`simcore_benchmark.md`) and run guides (`service_step2_howto.md`, `service_step4_howto.md`, `phase2_step1_howto.md`, `phase2_step2_howto.md`). `docs/proof/` has the terminal logs and screenshots of the manual runs |
+| `deploy/kind/` | Phase 2: the kind cluster (`cluster.yaml`, `create_cluster.sh`) and a test Ray cluster with its actor check (`smoke-raycluster.yaml`, `smoke_actor.py`), and the Traefik and monitoring settings |
+| `deploy/helm/sim-platform/`, `Makefile` | Phase 2: the Helm chart for the whole service with its Grafana dashboards, and the commands to install, update and remove it |
+| `loadtest/` | k6 smoke and load test |
+| `docs/` | Service plans (`production_plan_simulation_service.md` full, `production_plan_simulation_quick.md` quick start), the speed test write-up (`simcore_benchmark.md`) and run guides (`service_step2_howto.md`, `service_step4_howto.md`, `phase2_step1_howto.md`, `phase2_step2_howto.md`, `phase2_step3_howto.md`). `docs/proof/` has the terminal logs and screenshots of the manual runs |
 | `checkpoints/` | Trained policies for v10, v12, v13 and v16 (3 seeds each, `latest.pt`); v13 is the starting point for v16 |
 
 ## Main runs
@@ -182,10 +184,13 @@ Needs Docker with 10 GB of memory, kind, Helm, kubectl and about 25 GB of free d
 make cluster      # kind cluster (1 control-plane node, 2 workers), KubeRay and Traefik
 make images       # load the three images onto the workers
 make deploy       # install the service, then open http://localhost
+make monitoring   # optional: Prometheus and Grafana, then `make deploy` again
+make grafana      # dashboard at http://localhost:3000/d/carry-the-couch
+make smoke        # k6: 1 user, 3 jobs; `make load` goes from 1 to 20 users. Needs k6
 make destroy      # delete the cluster; keeps models/ and data/replays/
 ```
 
-Every command, the checks and clean-up: `docs/phase2_step1_howto.md` (cluster and KubeRay) and `docs/phase2_step2_howto.md` (the whole service).
+Every command, the checks and clean-up: `docs/phase2_step1_howto.md` (cluster and KubeRay), `docs/phase2_step2_howto.md` (the whole service) and `docs/phase2_step3_howto.md` (monitoring and load test).
 
 ### Simulation core on its own
 

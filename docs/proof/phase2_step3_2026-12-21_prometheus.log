@@ -1,0 +1,13 @@
+# Copied by hand from the terminal window on 2026-12-21. Not a direct `script` recording: the file named below was
+# overwritten by a later recording with the same name.
+
+Last login: Mon Dec 21 01:36:26 on ttys000
+(base) kritishahi@Kritis-MacBook-Pro-116 ~ % cd "/Users/kritishahi/Desktop/Humanitarians AI/rl"
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % script -t 0 docs/proof/phase2_step3_$(date +%Y-%m-%d).log
+Script started, output file is docs/proof/phase2_step3_2026-12-21.log
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % make prometheus
+Prometheus: http://localhost:9090/targets  (Ctrl+C closes it)
+kubectl -n monitoring port-forward svc/monitoring-prometheus 9090:9090
+Forwarding from 127.0.0.1:9090 -> 9090
+Forwarding from [::1]:9090 -> 9090
+Handling connection for 9090

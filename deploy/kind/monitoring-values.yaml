@@ -1,0 +1,50 @@
+# Prometheus and Grafana for the local cluster (Helm chart prometheus-community/kube-prometheus-stack 96.8.2).
+# Installed by `make monitoring`. Kept small: the whole cluster shares Docker's memory with the simulations.
+fullnameOverride: monitoring
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 10s
+    retention: 1d                       # no volume: the history is lost when the Prometheus pod restarts
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+      limits: {memory: 1Gi}
+    # Collect from every ServiceMonitor and PodMonitor in the cluster, not only this chart's own.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+
+grafana:
+  defaultDashboardsEnabled: false       # ours and Ray's come from deploy/helm/sim-platform
+  resources:
+    requests: {cpu: 50m, memory: 192Mi}
+    limits: {memory: 512Mi}
+  # Grafana is reachable only through `make grafana` on this Mac, so viewing needs no login. Editing does.
+  sidecar:
+    datasources:
+      alertmanager: {enabled: false}
+  grafana.ini:
+    auth.anonymous: {enabled: true, org_role: Viewer}
+    analytics: {reporting_enabled: false, check_for_updates: false}
+
+prometheusOperator:
+  admissionWebhooks: {enabled: false}
+  tls: {enabled: false}
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}
+
+kube-state-metrics:                     # how many Ray workers are ready
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {memory: 128Mi}
+
+# Not needed here: no alerts yet, and kind does not expose most control-plane metrics.
+alertmanager: {enabled: false}
+nodeExporter: {enabled: false}
+defaultRules: {create: false}
+kubeApiServer: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeProxy: {enabled: false}
+kubeEtcd: {enabled: false}
+coreDns: {enabled: false}

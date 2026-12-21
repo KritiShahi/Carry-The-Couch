@@ -50,6 +50,11 @@ IN_FLIGHT = Gauge("sim_dispatcher_jobs_in_flight", "Jobs currently starting or r
 IDLE = Gauge("sim_dispatcher_idle_actors", "Warm actors waiting for a job")
 START_DELAY = Histogram("sim_dispatcher_start_delay_seconds", "Claim to started event",
                         buckets=(0.1, 0.25, 0.5, 1, 2, 5, 10, 30, 60, 120))
+# What a user waits for. First attempts only: a retried job would count the crashed attempt as waiting.
+WAIT_BUCKETS = (0.25, 0.5, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600)
+QUEUE_WAIT = Histogram("sim_dispatcher_queue_wait_seconds", "Submit to claim, first attempts", buckets=WAIT_BUCKETS)
+FIRST_FRAME = Histogram("sim_dispatcher_time_to_first_frame_seconds",
+                        "Submit to the first message a viewer gets, first attempts", buckets=WAIT_BUCKETS)
 
 
 @dataclass
@@ -176,7 +181,9 @@ class Dispatcher:
             if f.started is None:
                 f.started = time.monotonic()
                 START_DELAY.observe(f.started - f.claimed)
-                js.mark_running(self.db, f.job["id"], self.worker, f.attempt)
+                row = js.mark_running(self.db, f.job["id"], self.worker, f.attempt)
+                if row is not None and f.attempt == 1:
+                    FIRST_FRAME.observe(float(row["since_submit_s"]))
 
     def _claim(self):
         while not self.stopping and len(self.inflight) < self.max_concurrent:
@@ -184,6 +191,8 @@ class Dispatcher:
             if row is None:
                 return
             CLAIMED.inc()
+            if row["attempts"] == 1:
+                QUEUE_WAIT.observe((row["claimed_at"] - row["created_at"]).total_seconds())
             job_id = str(row["id"])
             # Clear keys from an earlier attempt; the cancel key is left alone (the user may have just set it).
             self.vk.delete(start_key(job_id), result_key(job_id), progress_key(job_id))

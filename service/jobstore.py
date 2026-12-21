@@ -58,7 +58,7 @@ RETURNING {JOB_COLUMNS}"""
 MARK_RUNNING = """
 UPDATE jobs SET status = 'running', started_at = now(), heartbeat_at = now()
 WHERE id = %(id)s AND status = 'starting' AND worker_id = %(worker)s AND attempts = %(attempt)s
-RETURNING id"""
+RETURNING id, extract(epoch FROM started_at - created_at) AS since_submit_s"""
 
 RENEW_LEASES = """
 UPDATE jobs SET heartbeat_at = now()
@@ -145,8 +145,9 @@ def claim_next(conn, worker: str) -> Optional[Dict]:
     return _one(conn, CLAIM_NEXT, dict(worker=worker))
 
 
-def mark_running(conn, job_id, worker: str, attempt: int) -> bool:
-    return _one(conn, MARK_RUNNING, dict(id=job_id, worker=worker, attempt=attempt)) is not None
+def mark_running(conn, job_id, worker: str, attempt: int) -> Optional[Dict]:
+    """The job's id and since_submit_s (submit -> started, by the database's clock); None if it is not ours."""
+    return _one(conn, MARK_RUNNING, dict(id=job_id, worker=worker, attempt=attempt))
 
 
 def renew_leases(conn, worker: str, ids: Sequence) -> List[Dict]:

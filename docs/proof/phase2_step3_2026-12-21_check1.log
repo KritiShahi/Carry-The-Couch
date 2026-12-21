@@ -1,0 +1,31 @@
+# Copied by hand from the terminal window on 2026-12-21. Not a direct `script` recording.
+
+Last login: Mon Dec 21 01:47:17 on ttys002
+(base) kritishahi@Kritis-MacBook-Pro-116 ~ % cd "/Users/kritishahi/Desktop/Humanitarians AI/rl"
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % curl -s 'localhost:9090/api/v1/targets?state=active' | python3 -c "import json,sys; [print(t['health'], t['scrapePool'], t['lastError']) for t in json.load(sys.stdin)['data']['activeTargets'] if '/couch/' in t['scrapePool']]"
+up podMonitor/couch/couch-dispatcher/0 
+up podMonitor/couch/couch-ray-head/0 
+up podMonitor/couch/couch-ray-head/1 
+up podMonitor/couch/couch-ray-head/2 
+up podMonitor/couch/couch-ray-worker/0 
+up serviceMonitor/couch/couch-api/0 
+(base) kritishahi@Kritis-MacBook-Pro-116 rl % make grafana
+Grafana: http://localhost:3000/d/carry-the-couch  (Ctrl+C closes it)
+kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80
+Forwarding from 127.0.0.1:3000 -> 3000
+Forwarding from [::1]:3000 -> 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000
+Handling connection for 3000

@@ -1,4 +1,10 @@
 {{- $r := .Values.ray }}
+{{- /* On an update, keep the number of workers the autoscaler has chosen, so running simulations are not stopped. */}}
+{{- $workers := $r.minWorkers }}
+{{- $old := lookup "ray.io/v1" "RayCluster" .Release.Namespace (printf "%s-ray" .Release.Name) }}
+{{- range (dig "spec" "workerGroupSpecs" list $old) }}
+{{- if eq .groupName "sim" }}{{ $workers = max $r.minWorkers (min $r.maxWorkers (int .replicas)) }}{{ end }}
+{{- end }}
 # Ray runs the simulations. KubeRay's autoscaler adds worker pods (up to maxWorkers) while simulations wait for a
 # CPU, and removes a worker once it has had none for idleTimeoutSeconds.
 apiVersion: ray.io/v1
@@ -8,6 +14,7 @@ metadata:
   labels: {{- include "sim.labels" (dict "part" "ray" "root" .) | nindent 4 }}
 spec:
   rayVersion: {{ $r.version | quote }}
+  upgradeStrategy: {type: Recreate}       # a new image or setting restarts the Ray pods; a worker count does not
   enableInTreeAutoscaling: true
   autoscalerOptions:
     upscalingMode: Default
@@ -34,6 +41,9 @@ spec:
               - {name: gcs-server, containerPort: 6379}
               - {name: dashboard, containerPort: 8265}
               - {name: client, containerPort: 10001}
+              - {name: metrics, containerPort: 8080}
+              - {name: as-metrics, containerPort: 44217}     # autoscaler
+              - {name: dash-metrics, containerPort: 44227}   # dashboard
             resources:
               requests: {cpu: 500m, memory: 1Gi}
               limits: {memory: {{ $r.headMemory }}}
@@ -41,7 +51,7 @@ spec:
         volumes: {{- include "sim.rayVolumes" . | nindent 10 }}
   workerGroupSpecs:
     - groupName: sim
-      replicas: {{ $r.minWorkers }}            # the autoscaler changes this while it runs
+      replicas: {{ $workers }}            # the autoscaler changes this while it runs
       minReplicas: {{ $r.minWorkers }}
       maxReplicas: {{ $r.maxWorkers }}
       rayStartParams:
