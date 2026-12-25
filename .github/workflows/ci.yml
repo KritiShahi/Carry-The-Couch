@@ -1,0 +1,61 @@
+# The checks of `make ci`, on GitHub: on every pull request and on every push to main.
+# The machine is ARM, like the Mac the project is developed on.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:                      # the "Run workflow" button
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request stops the older run. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Checks (make ci)
+    runs-on: ubuntu-24.04-arm             # 2 CPUs, 8 GB. Has Docker and Helm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            service/requirements/*.txt
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"              # as in frontend/Dockerfile
+
+      # PyTorch first and from its CPU-only index: the default Linux build brings gigabytes of GPU packages.
+      # The version is read from sim.txt, so it stays the one the service uses.
+      - name: Install Python packages
+        run: |
+          pip install "$(grep '^torch==' service/requirements/sim.txt)" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-service.txt
+
+      # Fails on a failed check, and also when a test was skipped.
+      - name: Run all checks
+        env:
+          PYTHON: python
+          CI_JOBS: "2"
+        run: scripts/ci.sh
+
+  images:
+    name: Build the three images
+    if: github.ref == 'refs/heads/main'   # not on pull requests: the Ray image is large
+    needs: checks
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build (not published)
+        run: docker compose build
+      - run: docker image ls
