@@ -1,27 +1,37 @@
 import { useState } from 'react';
-import { cancelJob, submitJob } from './api';
+import { cancelJob, getConfig, getJobs, submitJob } from './api';
 import { JobForm } from './JobForm';
+import { JobList } from './JobList';
 import { LiveView } from './LiveView';
 import { StatusCard } from './StatusCard';
-import { isFinished, type Job, type JobRequest } from './types';
+import type { Job, JobRequest } from './types';
 import { useJob } from './useJob';
+import { usePolled } from './usePolled';
 
+const LIST_POLL_MS = 3000;
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function App() {
-  const [submitted, setSubmitted] = useState<Job | null>(null);
+  const [opened, setOpened] = useState<Job | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const { job, problem } = useJob(submitted);
-  const busy = submitting || (job !== null && !isFinished(job.status));
+  const { job, problem } = useJob(opened);
+  const config = usePolled(getConfig, LIST_POLL_MS, true);
+  const list = usePolled(getJobs, LIST_POLL_MS);
+
+  const open = (next: Job) => {
+    setError(null);
+    if (next.id === opened?.id) return;
+    setCancelling(false);
+    setOpened(next);
+  };
 
   const run = async (req: JobRequest) => {
     setSubmitting(true);
-    setCancelling(false);
     setError(null);
     try {
-      setSubmitted(await submitJob(req));
+      open(await submitJob(req));
     } catch (e) {
       setError(message(e));
     } finally {
@@ -49,11 +59,13 @@ export function App() {
       </header>
       <main>
         <div className="side">
-          <JobForm busy={busy} onSubmit={run} />
+          {config.value ? <JobForm config={config.value} busy={submitting} onSubmit={run} />
+            : <p className="card" role="status">{config.problem ? 'Could not reach the simulation service. Still trying…' : 'Loading…'}</p>}
           {error && <p className="card problem" role="alert">{error}</p>}
           {job && <StatusCard job={job} problem={problem} cancelling={cancelling} onCancel={cancel} />}
+          <JobList jobs={list.value} problem={list.problem} openId={opened?.id} onOpen={open} />
         </div>
-        {submitted ? <LiveView key={submitted.id} jobId={submitted.id} />
+        {opened ? <LiveView key={opened.id} jobId={opened.id} />
           : <section className="view empty" aria-label="Simulation view">
               <div className="stage"><p className="notice">Run a simulation to watch it here.</p></div>
             </section>}

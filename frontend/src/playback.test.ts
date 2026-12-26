@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Playback } from './playback.ts';
-import type { FrameMessage, ResultMessage, StartMessage } from './types.ts';
+import type { EpisodeState, FrameMessage, ResultMessage, StartMessage } from './types.ts';
 
 const start = (attempt = 1, delay = 2): StartMessage => ({
   type: 'start', attempt, team_size: 1, episodes: 2, max_steps: 500, dt: 0.05, playback_delay_s: delay,
@@ -167,4 +167,59 @@ test('robots face the way they travel', () => {
   p.push(start(1, 0), 0);
   for (let i = 1; i <= 10; i++) p.push(frame(i, { frame: [0, 0, 0, 0, i * 0.1, 0] }), 0);
   close(p.view()!.headings[0], Math.PI / 2, 1e-6);        // known from the very first frame
+});
+
+const status = (...states: EpisodeState[]) => ({ status: states.map((state, episode) => ({ episode, state, dist: 1 })) });
+
+test('tiles show the episodes at the moment being played, not the newest frame', () => {
+  const p = new Playback();
+  assert.deepEqual(p.tiles(), []);
+  p.push(start(1, 0), 0);
+  assert.deepEqual(p.tiles(), ['running', 'running']);
+  for (let i = 1; i <= 40; i++) p.push(frame(i, i === 30 ? status('success', 'running') : i === 40 ? status('success', 'failed') : {}), 0);
+  play(p, 0, 1);                                          // about frame 20
+  assert.deepEqual(p.tiles(), ['running', 'running']);
+  play(p, 1, 1.6);                                        // past frame 30
+  assert.deepEqual(p.tiles(), ['success', 'running']);
+  play(p, 1.6, 3);
+  assert.deepEqual(p.tiles(), ['success', 'failed']);
+});
+
+test('an episode can be picked until the simulation has ended it, even if playback is behind', () => {
+  const p = new Playback();
+  assert.equal(p.canPick(0), false);
+  p.push(start(1, 5), 0);
+  assert.equal(p.canPick(1), true);
+  p.push(frame(1), 0);
+  p.push(frame(2, status('running', 'failed')), 0);
+  assert.deepEqual([p.canPick(0), p.canPick(1), p.canPick(2)], [true, false, false]);
+  p.push(result(), 0);
+  assert.equal(p.canPick(0), false);
+});
+
+test('a picked episode is pending until playback reaches it', () => {
+  const p = new Playback();
+  p.push(start(1, 0), 0);
+  for (let i = 1; i <= 20; i++) p.push(frame(i), 0);
+  play(p, 0, 0.5);
+  p.pick(1);
+  assert.equal(p.pending, 1);
+  for (let i = 21; i <= 60; i++) p.push(frame(i, { focus: 1 }), 0.5);
+  play(p, 0.5, 0.8);
+  assert.equal(p.pending, 1);                             // received, not shown yet
+  play(p, 0.8, 1.3);
+  assert.equal(p.view()!.focus, 1);
+  assert.equal(p.pending, null);
+});
+
+test('a picked episode that ends before it is streamed is given up', () => {
+  const p = new Playback();
+  p.push(start(1, 0), 0);
+  p.push(frame(1), 0);
+  p.pick(1);
+  p.push(frame(2, status('running', 'success')), 0);
+  assert.equal(p.pending, null);
+  p.pick(0);
+  p.pick(null);                                           // the server said no
+  assert.equal(p.pending, null);
 });

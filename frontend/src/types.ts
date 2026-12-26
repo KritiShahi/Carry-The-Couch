@@ -17,10 +17,23 @@ export interface Job extends JobRequest {
   created_at: string;
   error: string | null;
   progress: { episodes_done: number; successes: number; t: number } | null;
+  /** 1 = next; null once the job has left the queue. */
+  queue_position: number | null;
+  result: ResultMessage | null;
 }
 
 const TERMINAL: readonly JobStatus[] = ['succeeded', 'failed', 'cancelled', 'expired'];
 export const isFinished = (status: JobStatus) => TERMINAL.includes(status);
+
+export const STATUS_LABEL: Record<JobStatus, string> = {
+  queued: 'Waiting in the queue',
+  starting: 'Starting',
+  running: 'Running',
+  succeeded: 'Finished',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  expired: 'Expired in the queue',
+};
 
 export const LAYOUTS = [
   { level: 1, name: 'Open floor' },
@@ -30,10 +43,16 @@ export const LAYOUTS = [
   { level: 5, name: 'L-corner' },
 ] as const;
 
-// Keep in step with LIMITS in service/simcore/config.py. Stage I2 replaces this copy with GET /config.
-export const MIN_TEAM = 2;
-export const MAX_TEAM = 12;
-export const maxEpisodes = (teamSize: number) => (teamSize <= 6 ? 50 : 20);
+/** What a job may ask for (GET /config). */
+export interface Config {
+  layouts: number[];
+  min_team: number;
+  max_team: number;
+  /** Smallest teams first; each applies to teams up to max_team_size. */
+  episode_caps: { max_team_size: number; max_episodes: number }[];
+}
+export const maxEpisodes = (config: Config, teamSize: number) =>
+  config.episode_caps.find((c) => teamSize <= c.max_team_size)?.max_episodes ?? 1;
 
 // ---------------------------------------------------------------- messages on WS /jobs/{id}/stream
 
@@ -55,6 +74,8 @@ export interface StartMessage {
   frame: Pose;
 }
 
+export type EpisodeState = 'running' | 'success' | 'failed';
+
 export interface FrameMessage {
   type: 'frame';
   attempt: number;
@@ -64,6 +85,8 @@ export interface FrameMessage {
   frame: Pose;
   episodes_done: number;
   successes: number;
+  /** Every episode, on every 10th frame and the last one. */
+  status?: { episode: number; state: EpisodeState; dist: number }[];
 }
 
 export interface ResultMessage {

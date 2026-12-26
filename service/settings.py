@@ -85,3 +85,8 @@ def progress_key(job_id) -> str:
 
 def cancel_key(job_id) -> str:
     return f"job:{job_id}:cancel"
+
+
+def focus_key(job_id) -> str:
+    """The episode a viewer asked to watch."""
+    return f"job:{job_id}:focus"

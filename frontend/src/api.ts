@@ -1,4 +1,4 @@
-import type { Job, JobRequest, StreamMessage } from './types';
+import type { Config, Job, JobRequest, StreamMessage } from './types';
 
 const BASE = '/api';
 
@@ -33,6 +33,15 @@ export const submitJob = (req: JobRequest) =>
   call<Job>('/jobs', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(req) });
 
 export const getJob = (id: string, signal?: AbortSignal) => call<Job>(`/jobs/${id}`, { signal });
+
+export const getJobs = (signal?: AbortSignal) =>
+  call<{ jobs: Job[] }>('/jobs?limit=20', { signal }).then((r) => r.jobs);
+
+export const getConfig = (signal?: AbortSignal) => call<Config>('/config', { signal });
+
+/** Ask for another episode (from 0) to be streamed. */
+export const focusEpisode = (id: string, episode: number) =>
+  call<Job>(`/jobs/${id}/focus`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ episode }) });
 
 export const cancelJob = (id: string) => call<Job>(`/jobs/${id}/cancel`, { method: 'POST' });
 

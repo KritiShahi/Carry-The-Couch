@@ -24,13 +24,15 @@ RUNNING, SUCCESS, FAILED = "running", "success", "failed"
 class SimulationRunner:
     def __init__(self, request: JobRequest, policy: ServingPolicy, job_id: str = "local",
                  settings: SimSettings = SETTINGS, limits: Limits = LIMITS,
-                 should_stop: Optional[Callable[[], bool]] = None):
+                 should_stop: Optional[Callable[[], bool]] = None,
+                 pick_focus: Optional[Callable[[], Optional[int]]] = None):
         self.req = request
         self.policy = policy
         self.job_id = job_id
         self.settings = settings
         self.limits = limits
         self.should_stop = should_stop or (lambda: False)
+        self.pick_focus = pick_focus or (lambda: None)   # the episode a viewer asked for, if any
         self.seed = request.seed if request.seed is not None else secrets.randbelow(2**31 - 1)
         self.focus = 0
         self.result: Optional[Dict] = None
@@ -91,6 +93,9 @@ class SimulationRunner:
             if self.should_stop():
                 cancelled = True
                 break
+            wanted = self.pick_focus()
+            if wanted is not None and 0 <= wanted < B and not done[wanted]:   # an ended episode has nothing to show
+                self.focus = wanted
             obs, _, dones, infos = env.step(self.policy.act(obs, env))
             steps = t + 1
             info = infos[0]

@@ -36,8 +36,8 @@ from ray.exceptions import GetTimeoutError, RayActorError, RayTaskError
 
 from .. import jobstore as js
 from ..migrate import upgrade
-from ..settings import (EVENTS_CHANNEL, SERVICE, ServiceSettings, cancel_key, channel, progress_key, result_key,
-                        start_key)
+from ..settings import (EVENTS_CHANNEL, SERVICE, ServiceSettings, cancel_key, channel, focus_key, progress_key,
+                        result_key, start_key)
 from ..simcore.config import PROJECT_ROOT
 from .executor import remove_partial_replays
 
@@ -195,7 +195,7 @@ class Dispatcher:
                 QUEUE_WAIT.observe((row["claimed_at"] - row["created_at"]).total_seconds())
             job_id = str(row["id"])
             # Clear keys from an earlier attempt; the cancel key is left alone (the user may have just set it).
-            self.vk.delete(start_key(job_id), result_key(job_id), progress_key(job_id))
+            self.vk.delete(start_key(job_id), result_key(job_id), progress_key(job_id), focus_key(job_id))
             cold = not self.idle
             actor = self._new_actor() if cold else self.idle.pop()
             job = {"id": job_id, "layout": row["layout"], "team_size": row["team_size"],

@@ -22,7 +22,7 @@ checkpoints/*
 checkpoints/*/best_*.pt
 
 # Serving copies of the weights (made by `python -m service.simcore.cli export`)
-models/
+/models/
 
 # Simulation service: replays, and the frontend's packages and build
 data/
@@ -31,3 +31,4 @@ dist/
 
 # Design decision notes, kept locally
 docs/adr/
+docs/decisions_a1.md

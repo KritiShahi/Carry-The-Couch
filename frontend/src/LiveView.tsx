@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { openStream } from './api';
+import { focusEpisode, openStream } from './api';
+import { EpisodeTiles } from './EpisodeTiles';
 import { Playback, type Phase } from './playback';
 import { ResultCard } from './ResultCard';
 import { CouchScene, type Camera } from './scene';
-import type { EndMessage, ResultMessage } from './types';
+import type { EndMessage, EpisodeState, ResultMessage } from './types';
 
 const HUD_EVERY_S = 0.1;    // the scene redraws every frame, the numbers ten times a second
 const CAMERAS: { mode: Camera; name: string }[] = [
@@ -21,11 +22,16 @@ interface Hud {
   distance: number | null;
   successes: number;
   last: ResultMessage | EndMessage | null;
+  recorded: boolean;        // false: the job ended before this viewer came, so there are no frames
+  tiles: EpisodeState[];
+  pickable: boolean[];
+  pending: number | null;
 }
 
 function readHud(p: Playback, now: number): Hud {
   const view = p.view();
   const goal = view && p.start ? p.start.goals[view.focus] : null;
+  const tiles = p.tiles();
   const done = p.phase === 'finished' && p.last?.type === 'result';
   return {
     phase: p.phase,
@@ -38,6 +44,10 @@ function readHud(p: Playback, now: number): Hud {
     distance: view && goal ? Math.hypot(view.pose[0] - goal[0], view.pose[1] - goal[1]) : null,
     successes: done ? (p.last as ResultMessage).successes : p.current?.successes ?? 0,
     last: p.last,
+    recorded: p.frames.length > 0,
+    tiles,
+    pickable: tiles.map((_, k) => p.canPick(k)),
+    pending: p.pending,
   };
 }
 
@@ -46,7 +56,7 @@ function notice(h: Hud | null, connected: boolean): string | null {
     return h?.restarting ? 'The run was interrupted. Waiting for it to start again…' : 'Waiting for the simulation to start…';
   }
   if (h.phase === 'finished') {
-    if (h.last?.status === 'succeeded') return null;
+    if (h.last?.status === 'succeeded') return h.recorded ? null : 'This run has ended. Only its result can be shown.';
     return h.last?.status === 'cancelled' ? 'Simulation cancelled' : 'The simulation ended early';
   }
   if (!connected && !h.last) return 'Connection lost. Reconnecting…';
@@ -59,6 +69,7 @@ export function LiveView({ jobId }: { jobId: string }) {
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<CouchScene | null>(null);
+  const player = useRef<Playback | null>(null);
   const [hud, setHud] = useState<Hud | null>(null);
   const [connected, setConnected] = useState(true);
   const [camera, setCamera] = useState<Camera>('angled');
@@ -67,6 +78,7 @@ export function LiveView({ jobId }: { jobId: string }) {
   useEffect(() => {
     const clock = () => performance.now() / 1000;
     const playback = new Playback();
+    player.current = playback;
     try {
       scene.current = new CouchScene(canvas.current!);
     } catch {
@@ -111,6 +123,10 @@ export function LiveView({ jobId }: { jobId: string }) {
     setCamera(mode);
     scene.current?.setCamera(mode);
   };
+  const pickEpisode = (episode: number) => {
+    player.current?.pick(episode);
+    focusEpisode(jobId, episode).catch(() => player.current?.pick(null));   // it ended in the meantime
+  };
   const text = notice(hud, connected);
   const result = hud?.phase === 'finished' && hud.last?.type === 'result' && hud.last.status === 'succeeded' ? hud.last : null;
 
@@ -129,6 +145,10 @@ export function LiveView({ jobId }: { jobId: string }) {
         <div><dt>Distance to goal</dt><dd>{hud && hud.distance !== null ? `${hud.distance.toFixed(2)} m` : '–'}</dd></div>
         <div><dt>Reached the goal</dt><dd>{hud?.episodes ? `${hud.successes} of ${hud.episodes}` : '–'}</dd></div>
       </dl>
+      {hud && hud.tiles.length > 0 && (
+        <EpisodeTiles states={hud.tiles} showing={hud.episode - 1} pending={hud.pending} pickable={hud.pickable}
+          computed={hud.last !== null} onPick={pickEpisode} />
+      )}
       <div className="viewbar">
         <div className="seg cams" role="group" aria-label="Camera">
           {CAMERAS.map((c) => (

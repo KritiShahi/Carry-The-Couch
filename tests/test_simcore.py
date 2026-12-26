@@ -121,6 +121,25 @@ class TestSimulationRunner(unittest.TestCase):
         self.assertEqual(focuses[0], 0)
         self.assertEqual(focuses, sorted(focuses))  # focus only moves forward, to the lowest running episode
 
+    def test_viewer_picks_the_focus(self):
+        req = JobRequest(layout=1, team_size=2, episodes=4, seed=3)
+        auto = run_all(req, self.policy)
+        # Ask for episode 2 all the time: it is shown until it ends, then the lowest running episode is.
+        picked = run_all(req, self.policy, pick_focus=lambda: 2)
+        frames = [m for m in picked if m["type"] == "frame"]
+        self.assertEqual(frames[0]["focus"], 2)
+        ended = next((i for i, m in enumerate(frames) if m["focus"] != 2), len(frames))
+        for m in frames[ended:]:                      # an ended episode is not shown again
+            self.assertNotEqual(m["focus"], 2)
+        self.assertEqual(picked[-1]["successes"], auto[-1]["successes"])   # watching changes nothing
+        self.assertEqual(picked[-1]["steps"], auto[-1]["steps"])
+
+    def test_focus_outside_the_job_is_ignored(self):
+        req = JobRequest(layout=1, team_size=2, episodes=2, seed=3)
+        for k in (2, -1):
+            msgs = run_all(req, self.policy, pick_focus=lambda k=k: k)
+            self.assertEqual(msgs[1]["focus"], 0)
+
     def test_cancel_stops_job(self):
         calls = {"n": 0}
 

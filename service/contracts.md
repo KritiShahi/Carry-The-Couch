@@ -17,6 +17,18 @@ The API, the dispatcher, the Ray actors and the frontend agree on everything bel
 Answers: `201` with the job, `422` for an invalid request, `429` (with `Retry-After`) when `SIM_MAX_QUEUE` jobs are
 already queued.
 
+`GET /config` returns the same limits for the page: `{layouts, min_team, max_team, episode_caps: [{max_team_size,
+max_episodes}]}`.
+
+A queued job also has `queue_position` (1 = next) in `GET /jobs` and `GET /jobs/{id}`.
+
+## Choosing the episode to watch
+
+`POST /jobs/{id}/focus` with `{episode}` (from 0): `202`, or `404` unknown job, `409` job not running, `422` no such
+episode. The stream switches within 0.2 s of simulation work; a viewer sees it once playback reaches that point. The
+choice applies to everyone watching the job. An episode that has already ended is ignored. When the chosen episode
+ends, the focus moves to the lowest-numbered episode still running.
+
 ## Job states
 
 ```
@@ -60,6 +72,8 @@ All JSON. Runner messages carry `attempt`; a retried job starts again with a new
 | `end` | last, when the job ended without an actor result | `job_id, status, error` |
 | `requeued` | after a crash, before the retry | `job_id, attempt, error` |
 
+The server pings every viewer every 15 s and drops one that does not answer within 20 s.
+
 The stream closes after `result` or `end`. A viewer that connects late gets the stored `start` message and, if the
 job has ended, the stored terminal message (Valkey first, PostgreSQL once the key has expired).
 
@@ -70,6 +84,7 @@ job has ended, the stored terminal message (Valkey first, PostgreSQL once the ke
 | `job:{id}:start` | actor | the latest attempt's start message | `SIM_KEY_TTL_S` |
 | `job:{id}:result` | actor (result), dispatcher or API (end) | the terminal message, stored before it is published | `SIM_KEY_TTL_S` |
 | `job:{id}:progress` | actor | `{episodes_done, successes, t}`, every 10th frame | `SIM_KEY_TTL_S` |
+| `job:{id}:focus` | API | the episode a viewer asked for; cleared when an attempt starts | `SIM_KEY_TTL_S` |
 | `job:{id}:cancel` | API, dispatcher | set when the user cancels a running job | `SIM_KEY_TTL_S` |
 
 ## Replays

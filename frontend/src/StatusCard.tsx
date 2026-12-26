@@ -1,14 +1,5 @@
-import { isFinished, type Job, type JobStatus } from './types';
+import { isFinished, STATUS_LABEL, type Job } from './types';
 
-const LABEL: Record<JobStatus, string> = {
-  queued: 'Waiting in the queue',
-  starting: 'Starting',
-  running: 'Running',
-  succeeded: 'Finished',
-  failed: 'Failed',
-  cancelled: 'Cancelled',
-  expired: 'Expired in the queue',
-};
 const STEPS = ['queued', 'starting', 'running', 'succeeded'] as const;
 
 export function StatusCard({ job, problem, cancelling, onCancel }: {
@@ -19,7 +10,7 @@ export function StatusCard({ job, problem, cancelling, onCancel }: {
   return (
     <section className="card" aria-label="Simulation status">
       <div className="statushead">
-        <strong className={`state ${job.status}`} role="status">{LABEL[job.status]}</strong>
+        <strong className={`state ${job.status}`} role="status">{STATUS_LABEL[job.status]}</strong>
         {!isFinished(job.status) && (
           <button type="button" onClick={onCancel} disabled={cancelling}>{cancelling ? 'Cancelling…' : 'Cancel'}</button>
         )}
@@ -30,6 +21,7 @@ export function StatusCard({ job, problem, cancelling, onCancel }: {
         </ol>
       )}
       <dl>
+        {job.queue_position && <><dt>Place in the queue</dt><dd>{job.queue_position}</dd></>}
         <dt>Setup</dt><dd>L{job.layout}, {job.team_size} robots</dd>
         <dt>Episodes done</dt><dd>{p ? p.episodes_done : 0} of {job.episodes}</dd>
         <dt>Reached the goal</dt><dd>{p ? p.successes : 0}</dd>

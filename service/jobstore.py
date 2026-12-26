@@ -30,10 +30,14 @@ SELECT %(layout)s, %(team_size)s, %(episodes)s, %(seed)s
 WHERE (SELECT count(*) FROM jobs WHERE status = 'queued') < %(max_queue)s
 RETURNING {JOB_COLUMNS}"""
 
-GET_JOB = f"SELECT {JOB_COLUMNS} FROM jobs WHERE id = %(id)s"
+# 1 = next to be claimed: jobs are claimed in the order of created_at (CLAIM_NEXT). NULL once a job has left the queue.
+QUEUE_POSITION = """CASE WHEN status = 'queued' THEN
+    (SELECT count(*) + 1 FROM jobs q WHERE q.status = 'queued' AND q.created_at < jobs.created_at) END AS queue_position"""
+
+GET_JOB = f"SELECT {JOB_COLUMNS}, {QUEUE_POSITION} FROM jobs WHERE id = %(id)s"
 
 LIST_JOBS = f"""
-SELECT {JOB_COLUMNS} FROM jobs
+SELECT {JOB_COLUMNS}, {QUEUE_POSITION} FROM jobs
 WHERE (%(status)s::text IS NULL OR status = %(status)s)
 ORDER BY created_at DESC LIMIT %(limit)s"""
 

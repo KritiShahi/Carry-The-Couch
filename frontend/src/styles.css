@@ -19,6 +19,7 @@ body { margin: 0; background: var(--bg); color: var(--text);
   font: 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 button, input { font: inherit; color: inherit; }
 p { margin: 0; }
+h2 { margin: 0 0 .6rem; font-size: 1rem; font-weight: 650; }
 
 header { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; padding: .8rem 1.25rem;
   border-bottom: 1px solid var(--line); }
@@ -31,7 +32,7 @@ main { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 1rem; pa
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: 1rem; }
 .view { display: grid; gap: .7rem; position: sticky; top: 1rem; container-type: inline-size; }
 .stagewrap { position: relative; }
-.stage { position: relative; height: calc(100dvh - 14rem); min-height: 20rem; overflow: hidden;
+.stage { position: relative; height: calc(100dvh - 19rem); min-height: 20rem; overflow: hidden;
   border: 1px solid var(--line); border-radius: .8rem; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .notice { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); width: max-content; max-width: 90%;
@@ -43,6 +44,14 @@ main { display: grid; grid-template-columns: 23rem minmax(0, 1fr); gap: 1rem; pa
 .hud div { padding: .45rem .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
 .hud dt { font-size: .88rem; }
 .hud dd { text-align: left; font-size: 1.1rem; font-weight: 650; white-space: nowrap; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr)); gap: .3rem; margin-bottom: .35rem; }
+.tile { min-height: 1.9rem; padding: .1rem .2rem; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.tile span { margin-left: .15rem; font-size: .8em; }
+.tile.running:enabled { color: var(--text); }
+.tile.success { background: #14532b; border-color: var(--good); color: #d9fbe4; }
+.tile.failed { background: #5a211a; border-color: var(--bad); color: #ffe1dc; }
+.tile[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 650; }
+.tile.pending { border: 1px dashed var(--accent); }
 .viewbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.5rem; }
 .seg.cams { grid-template-columns: repeat(3, 5.5rem); }
 .legend { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; padding: 0; list-style: none; color: var(--text-2);
@@ -85,6 +94,12 @@ output { font-variant-numeric: tabular-nums; white-space: nowrap; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; margin: .7rem 0; font-variant-numeric: tabular-nums; }
 dt { color: var(--text-2); }
 dd { margin: 0; text-align: right; }
+.jobs { display: grid; gap: .35rem; max-height: 20rem; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.jobs button { display: grid; grid-template-columns: 1fr auto; gap: 0 .6rem; width: 100%; text-align: left; }
+.jobs button[aria-pressed="true"] { border-color: var(--accent); }
+.jobs time { color: var(--text-2); font-size: .88rem; }
+.jobs .state { grid-column: 1 / -1; font-size: .88rem; }
+.jobs .state.queued, .jobs .state.cancelled { color: var(--text-2); }
 .problem { color: var(--bad); overflow-wrap: anywhere; }
 .id { margin-top: .6rem; overflow-wrap: anywhere; }
 
