@@ -41,6 +41,13 @@ jobs:
           pip install "$(grep '^torch==' service/requirements/sim.txt)" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt -r requirements-service.txt
 
+      # The browser for the browser test, with the system libraries it needs. The version is in package-lock.json.
+      - name: Install the page's packages and a browser
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+
       # Fails on a failed check, and also when a test was skipped.
       - name: Run all checks
         env:

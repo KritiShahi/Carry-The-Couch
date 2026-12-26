@@ -9,7 +9,8 @@ check of the project on this Mac. It doesn't touch the kind cluster.
 | serving model | Creates `models/v16_s0_serving.pt` if it is missing. An existing one is never overwritten |
 | project tests | Bodies, layouts, physics and training, on 4 processes |
 | service tests | Simulation core, API, job store and dispatcher. They start their own PostgreSQL and Valkey containers and remove them afterwards |
-| frontend | Playback tests, type check and build |
+| frontend | ESLint, page types up to date with the API, playback tests, type check and build |
+| browser test | The whole service in a real browser: submit a job, see it move, see the result. Starts its own containers and Ray |
 | chart | `helm lint`, then renders the chart with and without monitoring |
 
 It keeps going after a failure and ends with a summary:
@@ -22,13 +23,14 @@ It keeps going after a failure and ends with a summary:
 
 The script is [scripts/ci.sh](../scripts/ci.sh).
 
-**Not included yet:** running this on GitHub for every pull request, and publishing the images. Phase 2's goal "CI
-passes on a pull request" stays open until then.
+GitHub runs the same checks on every pull request ([ci.yml](../.github/workflows/ci.yml)). Publishing the images is not
+included yet.
 
 ## 0. Before you start
 
 - Docker is running. If memory is short, pause the cluster first:
   `docker stop couch-control-plane couch-worker couch-worker2`.
+- Node 24 or newer (`node -v`).
 - The project's Python packages are up to date. This adds `ruff` and `pytest-xdist`:
 
 ```bash
@@ -43,7 +45,7 @@ script -t 0 docs/proof/phase2_step4_$(date +%Y-%m-%d).log
 
 ## 1. Checks
 
-**Check 1: everything passes.** Takes about 3 minutes, plus the database and dispatcher tests. Expect six lines with
+**Check 1: everything passes.** Takes about 3 minutes, plus the database and dispatcher tests. Expect seven lines with
 `ok`, then `CI PASSED`.
 
 ```bash

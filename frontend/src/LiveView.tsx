@@ -26,9 +26,10 @@ interface Hud {
   tiles: EpisodeState[];
   pickable: boolean[];
   pending: number | null;
+  no3d: boolean;            // the browser cannot show the 3D view; the numbers and the result still work
 }
 
-function readHud(p: Playback, now: number): Hud {
+function readHud(p: Playback, now: number, no3d: boolean): Hud {
   const view = p.view();
   const goal = view && p.start ? p.start.goals[view.focus] : null;
   const tiles = p.tiles();
@@ -48,6 +49,7 @@ function readHud(p: Playback, now: number): Hud {
     tiles,
     pickable: tiles.map((_, k) => p.canPick(k)),
     pending: p.pending,
+    no3d,
   };
 }
 
@@ -73,7 +75,6 @@ export function LiveView({ jobId }: { jobId: string }) {
   const [hud, setHud] = useState<Hud | null>(null);
   const [connected, setConnected] = useState(true);
   const [camera, setCamera] = useState<Camera>('angled');
-  const [no3d, setNo3d] = useState(false);
 
   useEffect(() => {
     const clock = () => performance.now() / 1000;
@@ -82,7 +83,7 @@ export function LiveView({ jobId }: { jobId: string }) {
     try {
       scene.current = new CouchScene(canvas.current!);
     } catch {
-      setNo3d(true);        // the numbers and the result still work
+      scene.current = null;
     }
     const stop = openStream(jobId, (msg) => playback.push(msg, clock()), setConnected);
 
@@ -102,7 +103,7 @@ export function LiveView({ jobId }: { jobId: string }) {
       s?.render();
       if (now - hudAt >= HUD_EVERY_S) {
         hudAt = now;
-        setHud(readHud(playback, now));
+        setHud(readHud(playback, now, s === null));
       }
     };
     draw();
@@ -135,7 +136,7 @@ export function LiveView({ jobId }: { jobId: string }) {
       <div className="stagewrap">
         <div className="stage">
           <canvas ref={canvas} aria-label="3D view of robots carrying a couch" />
-          {no3d ? <p className="notice">This browser cannot show the 3D view.</p> : text && <p className="notice" role="status">{text}</p>}
+          {hud?.no3d ? <p className="notice">This browser cannot show the 3D view.</p> : text && <p className="notice" role="status">{text}</p>}
         </div>
         {result && <ResultCard result={result} />}
       </div>

@@ -4,7 +4,7 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from .simcore.messages import JobRequest
 
@@ -33,6 +33,9 @@ class Progress(BaseModel):
 
 
 class JobOut(BaseModel):
+    # Answers always carry every field, so the page's generated types need not treat any as missing.
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
+
     id: UUID
     status: JobStatus
     layout: int

@@ -1,26 +1,13 @@
-// The API contract the page uses (service/contracts.md, service/models.py).
+// The API contract the page uses. Requests and answers come from api-types.ts, which scripts/api_types.sh generates from
+// the API. The live messages further down are not part of FastAPI's description; service/contracts.md defines them.
+import type { components } from './api-types';
 
-export type JobStatus = 'queued' | 'starting' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'expired';
-
-export interface JobRequest {
-  layout: number;
-  team_size: number;
-  episodes: number;
-}
-
-export interface Job extends JobRequest {
-  id: string;
-  status: JobStatus;
-  seed: number;
-  attempts: number;
-  cancel_requested: boolean;
-  created_at: string;
-  error: string | null;
-  progress: { episodes_done: number; successes: number; t: number } | null;
-  /** 1 = next; null once the job has left the queue. */
-  queue_position: number | null;
-  result: ResultMessage | null;
-}
+type Api = components['schemas'];
+export type JobStatus = Api['JobStatus'];
+export type JobRequest = Api['JobRequest'];
+/** What a job may ask for (GET /config). */
+export type Config = Api['Config'];
+export type Job = Omit<Api['JobOut'], 'result'> & { result: ResultMessage | null };
 
 const TERMINAL: readonly JobStatus[] = ['succeeded', 'failed', 'cancelled', 'expired'];
 export const isFinished = (status: JobStatus) => TERMINAL.includes(status);
@@ -43,14 +30,7 @@ export const LAYOUTS = [
   { level: 5, name: 'L-corner' },
 ] as const;
 
-/** What a job may ask for (GET /config). */
-export interface Config {
-  layouts: number[];
-  min_team: number;
-  max_team: number;
-  /** Smallest teams first; each applies to teams up to max_team_size. */
-  episode_caps: { max_team_size: number; max_episodes: number }[];
-}
+/** The caps are ordered by team size; each applies to teams up to max_team_size. */
 export const maxEpisodes = (config: Config, teamSize: number) =>
   config.episode_caps.find((c) => teamSize <= c.max_team_size)?.max_episodes ?? 1;
 

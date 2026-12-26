@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { Playback } from './playback.ts';
 import type { EpisodeState, FrameMessage, ResultMessage, StartMessage } from './types.ts';
 

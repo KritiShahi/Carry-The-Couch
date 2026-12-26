@@ -7,7 +7,8 @@ Approved on 2026-12-26. It covers the improvement stages of [production_plan_sim
 | Step | State |
 |---|---|
 | A1. Finish the page | Built and tried in the browser on 2026-12-26. Pull request not merged yet. |
-| A2 to A4, B, C | Not started |
+| A2. Page quality | Built on 2026-12-26, in the same pull request as A1. The browser test has not run with the real service yet |
+| A3, A4, B, C | Not started |
 
 ## Context
 
