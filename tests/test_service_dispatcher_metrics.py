@@ -41,7 +41,8 @@ class TestDispatcherMetrics(unittest.TestCase):
             self.d._claim()
             self.d._drain_events()
         after = read(m.QUEUE_WAIT), read(m.FIRST_FRAME)
-        return [tuple(a - b for a, b in zip(x, y)) for x, y in zip(after, before)]
+        # Rounded: other tests in this process already added to the sums, so subtracting leaves a tiny float error.
+        return [tuple(round(a - b, 6) for a, b in zip(x, y)) for x, y in zip(after, before)]
 
     def test_first_attempt_is_counted_once_from_submit(self):
         self.assertEqual(self.run_job(attempts=1, events=2), [(1, 4.0), (1, 7.5)])
