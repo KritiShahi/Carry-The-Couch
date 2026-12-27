@@ -18,8 +18,7 @@ x-ray-sim: &ray-sim
   init: true
   shm_size: 512mb            # Ray keeps its object store here
   restart: unless-stopped
-  volumes:
-    - ./models:/data/models:ro
+  volumes:                   # the model is inside the image
     - ./data/replays:/data/replays
     - ray-token:/home/ray/.ray     # the secret that lets Ray's containers talk to each other
 
@@ -75,7 +74,6 @@ services:
       <<: *service-env
       RAY_ADDRESS: auto
       SIM_DATA_DIR: /data
-      SIM_MODEL_PATH: /data/models/v16_s0_serving.pt
     stop_grace_period: 30s   # time to hand its jobs back to the queue
     depends_on:
       postgres: {condition: service_healthy}
@@ -86,6 +84,8 @@ services:
     image: couch-api
     build: {context: ., dockerfile: service/api/Dockerfile}
     init: true
+    read_only: true          # nothing can be changed in the container but /tmp
+    tmpfs: [/tmp]
     restart: unless-stopped
     environment: *service-env
     depends_on:
@@ -102,7 +102,9 @@ services:
     image: couch-frontend
     build: ./frontend
     restart: unless-stopped
-    ports: ["127.0.0.1:8080:80"]
+    read_only: true
+    tmpfs: [/tmp]
+    ports: ["127.0.0.1:8080:8080"]
     depends_on:
       api: {condition: service_healthy}
 

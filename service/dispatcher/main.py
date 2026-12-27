@@ -25,7 +25,6 @@ import signal
 import socket
 import time
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Dict, List, Optional
 
 import psycopg
@@ -36,6 +35,7 @@ from ray.exceptions import GetTimeoutError, RayActorError, RayTaskError
 
 from .. import jobstore as js
 from ..migrate import upgrade
+from ..replay_store import open_store
 from ..settings import (EVENTS_CHANNEL, SERVICE, ServiceSettings, cancel_key, channel, focus_key, progress_key,
                         result_key, start_key)
 from ..simcore.config import PROJECT_ROOT
@@ -84,6 +84,7 @@ class Dispatcher:
         self.s = settings
         self.worker = f"{socket.gethostname()}-{os.getpid()}-{secrets.token_hex(3)}"
         self.vk = valkey.Valkey.from_url(settings.valkey_url)
+        self.replays = open_store(settings.replay_store, settings.replay_dir)
         self.pubsub = None
         self._db: Optional[psycopg.Connection] = None
         self.inflight: Dict[str, InFlight] = {}
@@ -107,7 +108,7 @@ class Dispatcher:
     def _new_actor(self):
         from .actor import SimulationActor
         return SimulationActor.remote(self.s.valkey_url, str(self.s.replay_dir), str(self.s.model_path),
-                                      self.s.key_ttl_s)
+                                      self.s.key_ttl_s, self.s.replay_store)
 
     def _fill_pool(self):
         """Keep `warm_pool` idle actors, without exceeding max_concurrent actors in total."""
@@ -235,7 +236,10 @@ class Dispatcher:
             if f.started is None:
                 err = "started event lost: the actor finished but its started event never arrived"
                 if out.get("replay"):   # failed jobs keep no replay
-                    Path(out["replay"]).unlink(missing_ok=True)
+                    try:
+                        self.replays.delete(out["replay"])
+                    except Exception:
+                        log.exception("job %s: its replay %s could not be removed", f.key, out["replay"])
                 self._finish(f, "failed", error=err, out=out)
                 self._end(f.key, "failed", err)
                 continue

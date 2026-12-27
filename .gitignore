@@ -32,3 +32,9 @@ dist/
 # Design decision notes, kept locally
 docs/adr/
 docs/decisions_a1.md
+
+# Terraform: downloads, local state and your own values. .terraform.lock.hcl is committed
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars

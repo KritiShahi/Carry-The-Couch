@@ -23,23 +23,36 @@ app.kubernetes.io/instance: {{ .root.Release.Name }}
   value: redis://{{ .Release.Name }}-valkey:6379/0
 {{- end -}}
 
-{{/* The model and replay folders, and a larger /dev/shm for Ray's object store. */}}
+{{/* The replay folder (with S3 it only holds replays being written), and a larger /dev/shm for Ray's object store. */}}
 {{- define "sim.rayVolumes" -}}
-- name: models
-  hostPath: {path: {{ .Values.hostPaths.models }}, type: Directory}
-- name: replays
-  hostPath: {path: {{ .Values.hostPaths.replays }}, type: Directory}
+{{ include "sim.replayVolume" . }}
 - name: shm
   emptyDir: {medium: Memory, sizeLimit: 512Mi}
 {{- end -}}
 
+{{- define "sim.replayVolume" -}}
+- name: replays
+  {{- if .Values.replays.store }}
+  emptyDir: {sizeLimit: 1Gi}
+  {{- else }}
+  hostPath: {path: {{ .Values.replays.hostPath }}, type: Directory}
+  {{- end }}
+{{- end -}}
+
+{{/* For the API and the page: a normal user, no extra rights, and a file system that cannot be changed. */}}
+{{- define "sim.locked" -}}
+allowPrivilegeEscalation: false
+readOnlyRootFilesystem: true
+runAsNonRoot: true
+capabilities: {drop: [ALL]}
+seccompProfile: {type: RuntimeDefault}
+{{- end -}}
+
 {{- define "sim.rayMounts" -}}
-- {name: models, mountPath: /data/models, readOnly: true}
 - {name: replays, mountPath: /data/replays}
 - {name: shm, mountPath: /dev/shm}
 {{- end -}}
 
 {{- define "sim.rayEnv" -}}
-- {name: SIM_MODEL_PATH, value: /data/models/{{ .Values.modelFile }}}
 - {name: RAY_USAGE_STATS_ENABLED, value: "0"}
 {{- end -}}

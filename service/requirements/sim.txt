@@ -7,3 +7,4 @@ numpy==2.5.4
 vmas==1.5.2
 msgpack==1.2.4
 zstandard==0.26.0
+boto3==1.45.8

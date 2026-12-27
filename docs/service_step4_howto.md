@@ -12,13 +12,12 @@ service from [compose.yaml](../compose.yaml).
 | `api` | `couch-api` ([Dockerfile](../service/api/Dockerfile)) | FastAPI, without torch or Ray |
 | `frontend` | `couch-frontend` ([Dockerfile](../frontend/Dockerfile)) | nginx: the page, and `/api` forwarded to the API |
 
-Only the page is reachable from the Mac, at http://localhost:8080. `models/` is mounted read-only at `/data/models`,
+Only the page is reachable from the Mac, at http://localhost:8080. The model is inside the Ray image,
 and replays are written to `data/replays/` as before.
 
 ## Before the first start
 
 - Stop the API and the dispatcher if they run in a terminal (Ctrl-C). Otherwise two dispatchers share the queue.
-- `models/v16_s0_serving.pt` must exist. If not: `.venv/bin/python -m service.simcore.cli export`.
 - The images need several GB of disk. Ray's base image alone is about 0.9 GB to download.
 
 ## Run it

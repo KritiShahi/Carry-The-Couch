@@ -8,6 +8,6 @@ data:
   {{ $k }}: {{ $v | quote }}
   {{- end }}
   SIM_DATA_DIR: /data
-  SIM_MODEL_PATH: /data/models/{{ .Values.modelFile }}
+  SIM_REPLAY_STORE: {{ .Values.replays.store | quote }}
   # Every CPU the RayCluster can grow to. With fewer, the dispatcher would never ask Ray for another worker.
   SIM_MAX_CONCURRENT: {{ mul .Values.ray.maxWorkers .Values.ray.workerCpus | quote }}

@@ -2,9 +2,9 @@
 
 images:
   # Our own images are loaded onto the kind workers with `make images`, so they are never downloaded.
-  api: couch-api:phase1
-  frontend: couch-frontend:phase1
-  raySim: couch-ray-sim:phase2          # Ray head, Ray workers and the dispatcher
+  api: couch-api:a3
+  frontend: couch-frontend:a3
+  raySim: couch-ray-sim:a3              # Ray head, Ray workers and the dispatcher
   ownPullPolicy: Never
   # Third-party images are downloaded by the nodes once.
   postgres: postgres:17
@@ -25,11 +25,11 @@ ray:
   maxWorkers: 2                         # 2 workers x 2 CPUs = up to 4 jobs at once
   idleTimeoutSeconds: 60                # an extra worker with no simulations is removed after this long
 
-# Hosts on the kind nodes (deploy/kind/cluster.yaml mounts the project's folders there).
-hostPaths:
-  models: /data/models
-  replays: /data/replays
-modelFile: v16_s0_serving.pt
+# Where finished replays go. Empty: the folder below on the node, which deploy/kind/cluster.yaml mounts from the
+# project's data/replays. s3://bucket/folder: S3, and the node's folder is not used. The model is inside the image.
+replays:
+  store: ""
+  hostPath: /data/replays
 
 # Service settings (service/settings.py). The dispatcher's job limit is set from the Ray settings above.
 service:

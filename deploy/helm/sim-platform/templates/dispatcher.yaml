@@ -54,7 +54,6 @@ spec:
             - {name: replays, mountPath: /data/replays}   # removes partial replays of failed jobs
             - {name: shm, mountPath: /dev/shm}
       volumes:
-        - name: replays
-          hostPath: {path: {{ .Values.hostPaths.replays }}, type: Directory}
+        {{- include "sim.replayVolume" . | nindent 8 }}
         - name: shm
           emptyDir: {medium: Memory, sizeLimit: 256Mi}

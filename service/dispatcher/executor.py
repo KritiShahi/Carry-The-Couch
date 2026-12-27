@@ -7,7 +7,8 @@ For each job it:
   2. publishes every frame on job:{id} and keeps job:{id}:progress current;
   3. stores the result under job:{id}:result BEFORE publishing it, so a viewer that subscribes just after the
      result went out still finds it;
-  4. writes every message to a replay file, msgpack + zstd, renamed into place only when the job completes;
+  4. writes every message to a partial replay file, msgpack + zstd, and stores it only when the job succeeds
+     (service/replay_store.py). A replay that cannot be stored is logged; the job still succeeds;
   5. stops between steps when job:{id}:cancel is set, and streams the episode named in job:{id}:focus.
 """
 import json
@@ -19,6 +20,7 @@ from typing import Dict, Optional
 import msgpack
 import zstandard
 
+from ..replay_store import LocalReplays
 from ..settings import EVENTS_CHANNEL, cancel_key, channel, focus_key, progress_key, result_key, start_key
 from ..simcore import JobRequest, SimulationRunner
 from ..simcore.policy import ServingPolicy
@@ -26,10 +28,6 @@ from ..simcore.policy import ServingPolicy
 log = logging.getLogger(__name__)
 CANCEL_CHECK_S = 0.2   # look for a cancel request at most this often (well inside the 1 s target)
 FOCUS_CHECK_S = 0.2    # the same for a request to watch another episode
-
-
-def replay_path(replay_dir: Path, job_id) -> Path:
-    return Path(replay_dir) / f"{job_id}.msgpack.zst"
 
 
 def partial_replay_path(replay_dir: Path, job_id, attempt: int) -> Path:
@@ -52,10 +50,11 @@ def read_replay(path: Path):
 
 
 class JobExecutor:
-    def __init__(self, valkey, policy: ServingPolicy, replay_dir: Path, key_ttl_s: int = 3600):
+    def __init__(self, valkey, policy: ServingPolicy, replay_dir: Path, key_ttl_s: int = 3600, store=None):
         self.vk = valkey
         self.policy = policy
-        self.replay_dir = Path(replay_dir)
+        self.replay_dir = Path(replay_dir)            # partial files, always local
+        self.store = store or LocalReplays(replay_dir)
         self.key_ttl_s = key_ttl_s
         self.jobs_run = 0
 
@@ -130,11 +129,11 @@ class JobExecutor:
 
         final: Optional[str] = None
         if result is not None and result["status"] == "succeeded":
-            dst = replay_path(self.replay_dir, job_id)
-            partial.replace(dst)
-            final = str(dst)
-        else:
-            partial.unlink(missing_ok=True)
+            try:
+                final = self.store.save(partial, job_id)
+            except Exception:       # viewers already have the result, so a lost replay must not fail the job
+                log.exception("job %s: its replay could not be stored", job_id)
+        partial.unlink(missing_ok=True)
         return {"result": result, "replay": final, "policy": self.policy.fingerprint,
                 "time_to_first_frame_s": round(ttff, 3) if ttff is not None else None,
                 "duration_s": round(time.perf_counter() - t_call, 3)}

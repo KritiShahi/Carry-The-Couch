@@ -89,6 +89,8 @@ job has ended, the stored terminal message (Valkey first, PostgreSQL once the ke
 
 ## Replays
 
-`$SIM_DATA_DIR/replays/{id}.msgpack.zst`: every message of the job (start, frames, result) as consecutive msgpack
-objects, zstd-compressed. Written to `{id}.a{attempt}.partial` and renamed only when the job succeeds; partial files
-of crashed, cancelled or failed attempts are deleted. Read with `service.dispatcher.executor.read_replay`.
+`{id}.msgpack.zst`: every message of the job (start, frames, result) as consecutive msgpack
+objects, zstd-compressed. An attempt writes to `$SIM_DATA_DIR/replays/{id}.a{attempt}.partial`. Only when the job
+succeeds is it stored where `SIM_REPLAY_STORE` says: in the same folder (empty, the default) or in S3
+(`s3://bucket/folder`). `replay_path` of the job holds the place. If storing fails, the job still succeeds and
+`replay_path` stays empty. Partial files of crashed, cancelled or failed attempts are deleted. Read with `service.dispatcher.executor.read_replay`.

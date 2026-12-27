@@ -43,7 +43,7 @@ This project asks: **can one shared policy, with no identities, no indices and n
   - **Step 1 is done:** a local kind cluster (1 control-plane node, 2 workers) with the KubeRay operator. A test Ray cluster from the `couch-ray-sim` image passed all four checks: the worker joined with token authentication on, a simulation ran, a `SimulationActor` loaded v16, and the replay folder could be written.
   - **Step 2 is done:** the whole service runs on that cluster from one Helm chart (`make deploy`) at `http://localhost`. With five jobs submitted at once, Ray added a second worker pod, every job succeeded, and Ray removed the extra pod once idle.
   - **Step 3 is done:** Prometheus and Grafana monitor the service, and k6 loads it. With 1 to 20 users over 10 minutes on one laptop, all 345 jobs succeeded, 95% of them showed their first frame within 25 s (limit 60 s), and Ray scaled from 1 to 2 workers and back.
-  - **Step 4 is done:** `make ci` runs the linters, all Python tests, the frontend tests and build, a browser test of the whole service, and the chart checks. GitHub runs the same checks on every pull request. Publishing the images is still to do.
+  - **Step 4 is done:** `make ci` runs the linters, all Python tests, the frontend tests and build, a browser test of the whole service, and the chart checks. GitHub runs the same checks on every pull request. After a merge it builds the images, scans them, and publishes them to AWS once that is set up (`docs/a3_part1_howto.md`).
 - **Next:** stages I2 to I7 and test sessions on AWS, planned in `docs/plan_i2_i7_aws.md`. The page now lists the latest jobs and shows every episode as a tile; clicking a running one switches the live view to it.
 - **Known limit:** a finished job shows only its result. Its 3D view cannot be played again.
 
@@ -79,7 +79,9 @@ _Update this section, and the Overview and Problem statement if needed, whenever
 | `artifacts/demo3d/` | 3D replay page (`web/` for hosting, `carry_the_couch_v16_demo.html` works offline) and recorded episodes |
 | `runs/` | Training logs (`metrics.csv`, `eval.csv`) for v10, v11, v12, v13 and v16 |
 | `service/simcore/` | Simulation core for the service: `SimulationRunner`, weights-only policy loading, request limits, message formats, command line and speed test |
-| `service/api/` | FastAPI: submit, list, read and cancel jobs, live WebSocket stream, health and metrics |
+| `service/api/` | FastAPI: submit, list, read and cancel jobs, live WebSocket stream, health; metrics on a private port |
+| `service/replay_store.py` | Where finished replays are kept: a local folder or S3 |
+| `deploy/aws/` | Terraform for AWS. `base/` stays between test sessions: data bucket, image registry, GitHub's access |
 | `service/dispatcher/` | Dispatcher and Ray `SimulationActor`: claims jobs, runs them, handles leases, retries and time limits |
 | `service/jobstore.py`, `service/migrations/` | The PostgreSQL job queue and its Alembic migrations |
 | `service/contracts.md` | Job request, states, stream messages and Valkey keys |
@@ -162,10 +164,9 @@ The scripted controller has no obstacle avoidance, so it isn't run on L2. The sa
 
 ### Run the whole service
 
-Needs Docker. Create the serving copy of the weights once, then start everything:
+Needs Docker. The images include the policy:
 
 ```bash
-.venv/bin/python -m service.simcore.cli export    # one-time: write models/v16_s0_serving.pt
 docker compose up --build -d                      # then open http://localhost:8080
 docker compose down                               # stop; keeps the jobs and the replays
 ```
@@ -213,7 +214,7 @@ Details: `docs/phase2_step4_howto.md`.
 .venv/bin/python -m pytest tests/test_simcore.py                                    # 13 tests
 ```
 
-- **Weights-only copy:** the training checkpoint holds more than weights and can't be read with `torch.load(weights_only=True)`. `export` writes `models/v16_s0_serving.pt` (not committed; regenerate it with the command above), which the service loads with `weights_only=True` and rejects if the fingerprint doesn't match.
+- **Weights-only copy:** the training checkpoint holds more than weights and can't be read with `torch.load(weights_only=True)`. `export` writes `models/v16_s0_serving.pt` (not committed; regenerate it with the command above; the Ray image makes its own copy when it is built), which the service loads with `weights_only=True` and rejects if the fingerprint doesn't match.
 - **Limits:** layouts 1–5, teams of 2–12, at most 50 episodes per job for up to 6 agents and 20 above.
 - **Speed (one CPU thread, Apple M4):** every layout runs at real time or faster with 12 agents; L5 with 12 agents is the closest. Details in `docs/simcore_benchmark.md`.
 

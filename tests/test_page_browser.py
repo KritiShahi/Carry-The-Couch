@@ -42,6 +42,7 @@ class TestPageInBrowser(unittest.TestCase):
         cls.url = f"http://127.0.0.1:{page}"
         env = {**os.environ, "DATABASE_URL": db_url, "VALKEY_URL": vk_url, "RAY_ADDRESS": "", "SIM_DATA_DIR": cls.tmp.name,
                "SIM_MAX_CONCURRENT": "1", "SIM_WARM_POOL": "1", "SIM_DISPATCHER_METRICS_PORT": str(free_port()),
+               "SIM_API_METRICS_PORT": str(free_port()),
                "SIM_API_URL": f"http://127.0.0.1:{api}"}
         cls.start("api", env, sys.executable, "-m", "uvicorn", "service.api.app:app", "--port", str(api))
         cls.start("dispatcher", env, sys.executable, "-m", "service.dispatcher.main")

@@ -6,9 +6,18 @@ Approved on 2026-12-26. It covers the improvement stages of [production_plan_sim
 
 | Step | State |
 |---|---|
-| A1. Finish the page | Built and tried in the browser on 2026-12-26. Pull request not merged yet. |
-| A2. Page quality | Built on 2026-12-26, in the same pull request as A1. The browser test has not run with the real service yet |
-| A3, A4, B, C | Not started |
+| A1. Finish the page | Done, merged on 2026-12-27 |
+| A2. Page quality | Done, merged with A1. `make ci` passed with the real service on 2026-12-26 |
+| A3 part 1. Images, replay storage, AWS base | Written on 2026-12-27. Not yet run in Docker or on AWS |
+| A3 parts 2 and 3, first AWS session, C | Not started |
+
+**Changed on 2026-12-27:** the AWS work is done together with A3, so nothing is built twice. A3 now has three parts:
+
+1. Images and storage, with B1's `base/` and B2.
+2. The chart for kind and AWS, with A4 (CloudNativePG and backups).
+3. B1's `session/` and B3 (the EKS cluster and its commands).
+
+Then comes the first AWS session (B4). The steps below keep their original names.
 
 ## Context
 

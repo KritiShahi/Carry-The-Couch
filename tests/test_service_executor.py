@@ -9,7 +9,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from service.dispatcher.executor import JobExecutor, read_replay, replay_path  # noqa: E402
+from service.dispatcher.executor import JobExecutor, read_replay  # noqa: E402
+from service.replay_store import replay_name  # noqa: E402
 from service.settings import (EVENTS_CHANNEL, cancel_key, channel, focus_key, progress_key, result_key,  # noqa: E402
                               start_key)
 from service.simcore.config import DEFAULT_MODEL_PATH  # noqa: E402
@@ -96,10 +97,22 @@ class TestJobExecutor(unittest.TestCase):
     def test_replay_written_and_readable(self):
         j = job()
         out = self.ex.run(j)
-        self.assertEqual(out["replay"], str(replay_path(self.dir, j["id"])))
+        self.assertEqual(out["replay"], str(self.dir / replay_name(j["id"])))
         msgs = read_replay(out["replay"])
         self.assertEqual(msgs, self.vk.published(channel(j["id"])))
         self.assertEqual(list(self.dir.glob("*.partial")), [])
+
+    def test_replay_that_cannot_be_stored_does_not_fail_the_job(self):
+        class NoStore:
+            def save(self, partial, job_id):
+                raise OSError("bucket not reachable")
+
+        ex = JobExecutor(self.vk, self.policy, self.dir, store=NoStore())
+        with self.assertLogs("service.dispatcher.executor", "ERROR"):
+            out = ex.run(job())
+        self.assertEqual(out["result"]["status"], "succeeded")
+        self.assertIsNone(out["replay"])
+        self.assertEqual(list(self.dir.iterdir()), [])      # the partial file is gone too
 
     def test_cancel_stops_and_leaves_no_replay(self):
         j = job(layout=5, episodes=2)
