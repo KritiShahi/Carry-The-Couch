@@ -1,26 +1,26 @@
-// The API contract the page uses (service/contracts.md, service/models.py).
+// The API contract the page uses. Requests and answers come from api-types.ts, which scripts/api_types.sh generates from
+// the API. The live messages further down are not part of FastAPI's description; service/contracts.md defines them.
+import type { components } from './api-types';
 
-export type JobStatus = 'queued' | 'starting' | 'running' | 'succeeded' | 'failed' | 'cancelled' | 'expired';
-
-export interface JobRequest {
-  layout: number;
-  team_size: number;
-  episodes: number;
-}
-
-export interface Job extends JobRequest {
-  id: string;
-  status: JobStatus;
-  seed: number;
-  attempts: number;
-  cancel_requested: boolean;
-  created_at: string;
-  error: string | null;
-  progress: { episodes_done: number; successes: number; t: number } | null;
-}
+type Api = components['schemas'];
+export type JobStatus = Api['JobStatus'];
+export type JobRequest = Api['JobRequest'];
+/** What a job may ask for (GET /config). */
+export type Config = Api['Config'];
+export type Job = Omit<Api['JobOut'], 'result'> & { result: ResultMessage | null };
 
 const TERMINAL: readonly JobStatus[] = ['succeeded', 'failed', 'cancelled', 'expired'];
 export const isFinished = (status: JobStatus) => TERMINAL.includes(status);
+
+export const STATUS_LABEL: Record<JobStatus, string> = {
+  queued: 'Waiting in the queue',
+  starting: 'Starting',
+  running: 'Running',
+  succeeded: 'Finished',
+  failed: 'Failed',
+  cancelled: 'Cancelled',
+  expired: 'Expired in the queue',
+};
 
 export const LAYOUTS = [
   { level: 1, name: 'Open floor' },
@@ -30,10 +30,9 @@ export const LAYOUTS = [
   { level: 5, name: 'L-corner' },
 ] as const;
 
-// Keep in step with LIMITS in service/simcore/config.py. Stage I2 replaces this copy with GET /config.
-export const MIN_TEAM = 2;
-export const MAX_TEAM = 12;
-export const maxEpisodes = (teamSize: number) => (teamSize <= 6 ? 50 : 20);
+/** The caps are ordered by team size; each applies to teams up to max_team_size. */
+export const maxEpisodes = (config: Config, teamSize: number) =>
+  config.episode_caps.find((c) => teamSize <= c.max_team_size)?.max_episodes ?? 1;
 
 // ---------------------------------------------------------------- messages on WS /jobs/{id}/stream
 
@@ -55,6 +54,8 @@ export interface StartMessage {
   frame: Pose;
 }
 
+export type EpisodeState = 'running' | 'success' | 'failed';
+
 export interface FrameMessage {
   type: 'frame';
   attempt: number;
@@ -64,6 +65,8 @@ export interface FrameMessage {
   frame: Pose;
   episodes_done: number;
   successes: number;
+  /** Every episode, on every 10th frame and the last one. */
+  status?: { episode: number; state: EpisodeState; dist: number }[];
 }
 
 export interface ResultMessage {

@@ -4,11 +4,12 @@ from enum import Enum
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, Field
 
 from .simcore.messages import JobRequest
 
-__all__ = ["JobRequest", "JobStatus", "TERMINAL", "ACTIVE", "JobOut", "JobList", "Progress"]
+__all__ = ["JobRequest", "JobStatus", "TERMINAL", "ACTIVE", "JobOut", "JobList", "Progress", "FocusRequest", "EpisodeCap",
+           "Config"]
 
 
 class JobStatus(str, Enum):
@@ -32,6 +33,9 @@ class Progress(BaseModel):
 
 
 class JobOut(BaseModel):
+    # Answers always carry every field, so the page's generated types need not treat any as missing.
+    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
+
     id: UUID
     status: JobStatus
     layout: int
@@ -49,7 +53,25 @@ class JobOut(BaseModel):
     result: Optional[Dict[str, Any]] = None
     replay_path: Optional[str] = None
     progress: Optional[Progress] = None
+    queue_position: Optional[int] = None    # 1 = next; only while queued
 
 
 class JobList(BaseModel):
     jobs: List[JobOut]
+
+
+class FocusRequest(BaseModel):
+    episode: int = Field(ge=0)              # counted from 0, as in the messages
+
+
+class EpisodeCap(BaseModel):
+    max_team_size: int                      # applies to teams up to this size (and above the previous cap's)
+    max_episodes: int
+
+
+class Config(BaseModel):
+    """What a user may request, for the page's form."""
+    layouts: List[int]
+    min_team: int
+    max_team: int
+    episode_caps: List[EpisodeCap]

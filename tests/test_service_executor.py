@@ -10,7 +10,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from service.dispatcher.executor import JobExecutor, read_replay, replay_path  # noqa: E402
-from service.settings import EVENTS_CHANNEL, cancel_key, channel, progress_key, result_key, start_key  # noqa: E402
+from service.settings import (EVENTS_CHANNEL, cancel_key, channel, focus_key, progress_key, result_key,  # noqa: E402
+                              start_key)
 from service.simcore.config import DEFAULT_MODEL_PATH  # noqa: E402
 
 HAVE_MODEL = DEFAULT_MODEL_PATH.exists()
@@ -107,6 +108,13 @@ class TestJobExecutor(unittest.TestCase):
         self.assertEqual(out["result"]["status"], "cancelled")
         self.assertIsNone(out["replay"])
         self.assertEqual(list(self.dir.iterdir()), [])
+
+    def test_focus_key_picks_the_episode(self):
+        j = job(episodes=3)
+        self.vk.kv[focus_key(j["id"])] = b"1"          # as the real client returns it
+        self.ex.run(j)
+        frames = [m for m in self.vk.published(channel(j["id"])) if m["type"] == "frame"]
+        self.assertEqual(frames[0]["focus"], 1)
 
     def test_exception_removes_partial_replay(self):
         class Boom(FakeValkey):

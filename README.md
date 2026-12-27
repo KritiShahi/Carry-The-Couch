@@ -43,8 +43,9 @@ This project asks: **can one shared policy, with no identities, no indices and n
   - **Step 1 is done:** a local kind cluster (1 control-plane node, 2 workers) with the KubeRay operator. A test Ray cluster from the `couch-ray-sim` image passed all four checks: the worker joined with token authentication on, a simulation ran, a `SimulationActor` loaded v16, and the replay folder could be written.
   - **Step 2 is done:** the whole service runs on that cluster from one Helm chart (`make deploy`) at `http://localhost`. With five jobs submitted at once, Ray added a second worker pod, every job succeeded, and Ray removed the extra pod once idle.
   - **Step 3 is done:** Prometheus and Grafana monitor the service, and k6 loads it. With 1 to 20 users over 10 minutes on one laptop, all 345 jobs succeeded, 95% of them showed their first frame within 25 s (limit 60 s), and Ray scaled from 1 to 2 workers and back.
-  - **Step 4 is done locally:** `make ci` runs the linter, all 147 Python tests, the frontend tests and build, and the chart checks. Running it on GitHub for every pull request, and publishing the images, are still to do.
-- **Known limit:** the live view shows only the run started from that page. A list of all jobs is planned (stage I2).
+  - **Step 4 is done:** `make ci` runs the linters, all Python tests, the frontend tests and build, a browser test of the whole service, and the chart checks. GitHub runs the same checks on every pull request. Publishing the images is still to do.
+- **Next:** stages I2 to I7 and test sessions on AWS, planned in `docs/plan_i2_i7_aws.md`. The page now lists the latest jobs and shows every episode as a tile; clicking a running one switches the live view to it.
+- **Known limit:** a finished job shows only its result. Its 3D view cannot be played again.
 
 **3D demo:** [interactive v16 replay](https://claude.ai/artifact/PYC69PffRjWjdZw2bjXEDp). Pick a layout and team size to watch a typical success or failure, with the results for every cell. The same page is in `artifacts/demo3d/` (`carry_the_couch_v16_demo.html` opens offline).
 
@@ -197,7 +198,7 @@ Every command, the checks and clean-up: `docs/phase2_step1_howto.md` (cluster an
 
 ```bash
 .venv/bin/pip install -r requirements-service.txt
-make ci           # lint, tests, frontend and chart; about 3 minutes. Needs Node, Helm and Docker running
+make ci           # lint, tests, frontend, browser test and chart. Needs Node 24, Helm and Docker running
 make ci-images    # build the three images
 ```
 

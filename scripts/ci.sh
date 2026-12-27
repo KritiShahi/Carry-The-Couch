@@ -54,8 +54,14 @@ frontend() (
     cd frontend || exit 1
     # Reinstall only when the lock file changed since the last install.
     if [ ! node_modules/.package-lock.json -nt package-lock.json ]; then npm ci || exit 1; fi
-    npm test && npm run build
+    npm run lint && ../scripts/api_types.sh --check && npm test && npm run build
 )
+
+# The whole service in a real browser. Needs the page built by the check above.
+browser_test() {
+    (cd frontend && npx playwright install --only-shell chromium) || return 1     # does nothing if it is there already
+    tests browser tests/test_page_browser.py
+}
 
 chart() {
     helm lint --strict "$CHART" || return 1
@@ -81,6 +87,7 @@ PROJECT=()
 SERVICE=()
 for f in tests/test_*.py; do
     case $f in
+        tests/test_page_browser.py) ;;      # its own check, after the page is built
         tests/test_service_*|tests/test_simcore.py) SERVICE+=("$f") ;;
         *) PROJECT+=("$f") ;;
     esac
@@ -91,6 +98,7 @@ check "serving model" model
 check "project tests" project_tests
 check "service tests" service_tests
 check "frontend" frontend
+check "browser test" browser_test
 check "chart" chart
 
 printf '\n=== Summary\n'

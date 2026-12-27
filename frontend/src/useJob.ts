@@ -6,12 +6,11 @@ const POLL_MS = 500;
 
 /** Follow one job by polling its status until it finishes. `problem` is set while the API cannot be reached. */
 export function useJob(initial: Job | null) {
-  const [job, setJob] = useState<Job | null>(initial);
-  const [problem, setProblem] = useState<string | null>(null);
+  // What polling last found, and for which job, so nothing of the previous job is shown after a switch.
+  const [latest, setLatest] = useState<{ of: Job | null; job: Job | null; problem: string | null }>(
+    { of: null, job: null, problem: null });
 
   useEffect(() => {
-    setJob(initial);
-    setProblem(null);
     if (!initial || isFinished(initial.status)) return;
 
     const abort = new AbortController();
@@ -21,12 +20,12 @@ export function useJob(initial: Job | null) {
       try {
         const next = await getJob(initial.id, abort.signal);
         if (abort.signal.aborted) return;
-        setJob(next);
-        setProblem(null);
+        setLatest({ of: initial, job: next, problem: null });
         finished = isFinished(next.status);
       } catch (e) {
         if (abort.signal.aborted) return;
-        setProblem(e instanceof Error ? e.message : String(e));
+        const problem = e instanceof Error ? e.message : String(e);
+        setLatest((l) => ({ of: initial, job: l.of === initial ? l.job : initial, problem }));
       }
       if (!finished) timer = window.setTimeout(poll, POLL_MS);   // keep trying through short outages
     };
@@ -37,5 +36,5 @@ export function useJob(initial: Job | null) {
     };
   }, [initial]);
 
-  return { job, problem };
+  return latest.of === initial ? { job: latest.job, problem: latest.problem } : { job: initial, problem: null };
 }

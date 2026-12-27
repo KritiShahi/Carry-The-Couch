@@ -12,4 +12,5 @@ RUN python -c "import service.api.app"
 RUN useradd --create-home app
 USER app
 EXPOSE 8000
-CMD ["uvicorn", "service.api.app:app", "--host", "0.0.0.0", "--port", "8000"]
+# The pings keep quiet live streams open through proxies and load balancers, and find viewers who vanished.
+CMD ["uvicorn", "service.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--ws-ping-interval", "15", "--ws-ping-timeout", "20"]

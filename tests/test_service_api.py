@@ -2,6 +2,7 @@
 cancellation, health, metrics and the WebSocket stream. Skipped when Docker is not running."""
 import json
 import sys
+import time
 import unittest
 import uuid
 from pathlib import Path
@@ -13,7 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import valkey  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
-from service.settings import ServiceSettings, cancel_key, channel, progress_key, result_key, start_key  # noqa: E402
+from service.settings import (ServiceSettings, cancel_key, channel, focus_key, progress_key, result_key,  # noqa: E402
+                              start_key)
 from service_infra import infra, reset  # noqa: E402
 
 GOOD = {"layout": 4, "team_size": 8, "episodes": 10}
@@ -91,6 +93,36 @@ class TestAPI(unittest.TestCase):
         self.assertEqual((r.status_code, r.json()["status"], r.json()["cancel_requested"]), (202, "running", True))
         self.assertTrue(self.vk.exists(cancel_key(jid)))
 
+    def test_queue_position(self):
+        ids = [self.submit().json()["id"] for _ in range(3)]
+        position = lambda jid: self.client.get(f"/jobs/{jid}").json()["queue_position"]
+        self.assertEqual([position(i) for i in ids], [1, 2, 3])
+        self.client.post(f"/jobs/{ids[0]}/cancel")
+        self.assertEqual([position(i) for i in ids], [None, 1, 2])
+        listed = {j["id"]: j["queue_position"] for j in self.client.get("/jobs").json()["jobs"]}
+        self.assertEqual([listed[i] for i in ids], [None, 1, 2])
+
+    def test_config_matches_validation(self):
+        c = self.client.get("/config").json()
+        self.assertEqual((c["layouts"], c["min_team"], c["max_team"]), ([1, 2, 3, 4, 5], 2, 12))
+        for cap in c["episode_caps"]:
+            body = {"layout": 1, "team_size": cap["max_team_size"], "episodes": cap["max_episodes"]}
+            self.assertEqual(self.submit(body).status_code, 201)
+            self.assertEqual(self.submit({**body, "episodes": body["episodes"] + 1}).status_code, 422)
+
+    def test_focus(self):
+        import psycopg
+        jid = self.submit().json()["id"]
+        focus = lambda episode, job=jid: self.client.post(f"/jobs/{job}/focus", json={"episode": episode}).status_code
+        self.assertEqual(focus(3), 409)                  # still queued
+        with psycopg.connect(self.db_url, autocommit=True) as c:
+            c.execute("UPDATE jobs SET status = 'running' WHERE id = %s", (jid,))
+        self.assertEqual(focus(3), 202)
+        self.assertEqual(self.vk.get(focus_key(jid)), b"3")
+        self.assertEqual((focus(10), focus(-1)), (422, 422))   # episodes 0 to 9
+        self.assertEqual(self.vk.get(focus_key(jid)), b"3")
+        self.assertEqual(focus(0, uuid.uuid4()), 404)
+
     def test_progress_shown_for_active_jobs(self):
         import psycopg
         jid = self.submit().json()["id"]
@@ -133,6 +165,21 @@ class TestAPI(unittest.TestCase):
         with self.client.websocket_connect(f"/jobs/{jid}/stream") as ws:
             msg = json.loads(ws.receive_text())
         self.assertEqual((msg["type"], msg["status"]), ("end", "cancelled"))
+
+    def test_viewer_who_leaves_a_queued_job_is_released(self):
+        viewers = lambda: next(float(line.split()[1]) for line in self.client.get("/metrics").text.splitlines()
+                               if line.startswith("sim_api_stream_viewers "))
+        jid = self.submit().json()["id"]
+        before = viewers()
+        with self.client.websocket_connect(f"/jobs/{jid}/stream"):
+            deadline = time.monotonic() + 5
+            while viewers() != before + 1 and time.monotonic() < deadline:
+                time.sleep(0.05)
+            self.assertEqual(viewers(), before + 1)
+        deadline = time.monotonic() + 5
+        while viewers() != before and time.monotonic() < deadline:
+            time.sleep(0.05)
+        self.assertEqual(viewers(), before)
 
     def test_stream_unknown_job_closes(self):
         from starlette.websockets import WebSocketDisconnect

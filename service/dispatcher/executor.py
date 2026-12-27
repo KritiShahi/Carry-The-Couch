@@ -8,7 +8,7 @@ For each job it:
   3. stores the result under job:{id}:result BEFORE publishing it, so a viewer that subscribes just after the
      result went out still finds it;
   4. writes every message to a replay file, msgpack + zstd, renamed into place only when the job completes;
-  5. stops between steps when job:{id}:cancel is set.
+  5. stops between steps when job:{id}:cancel is set, and streams the episode named in job:{id}:focus.
 """
 import json
 import logging
@@ -19,12 +19,13 @@ from typing import Dict, Optional
 import msgpack
 import zstandard
 
-from ..settings import EVENTS_CHANNEL, cancel_key, channel, progress_key, result_key, start_key
+from ..settings import EVENTS_CHANNEL, cancel_key, channel, focus_key, progress_key, result_key, start_key
 from ..simcore import JobRequest, SimulationRunner
 from ..simcore.policy import ServingPolicy
 
 log = logging.getLogger(__name__)
 CANCEL_CHECK_S = 0.2   # look for a cancel request at most this often (well inside the 1 s target)
+FOCUS_CHECK_S = 0.2    # the same for a request to watch another episode
 
 
 def replay_path(replay_dir: Path, job_id) -> Path:
@@ -70,13 +71,27 @@ class JobExecutor:
             return bool(self.vk.exists(key))
         return should_stop
 
+    def _focus_check(self, job_id):
+        last = [0.0]
+        key = focus_key(job_id)
+
+        def pick_focus() -> Optional[int]:
+            now = time.monotonic()
+            if now - last[0] < FOCUS_CHECK_S:
+                return None
+            last[0] = now
+            raw = self.vk.get(key)
+            return int(raw) if raw is not None else None
+        return pick_focus
+
     def run(self, job: Dict) -> Dict:
         """job: {id, layout, team_size, episodes, seed, attempt}. Returns the result and timings."""
         t_call = time.perf_counter()
         job_id, attempt = str(job["id"]), int(job["attempt"])
         req = JobRequest(layout=job["layout"], team_size=job["team_size"], episodes=job["episodes"],
                          seed=job["seed"])
-        runner = SimulationRunner(req, self.policy, job_id=job_id, should_stop=self._stop_check(job_id))
+        runner = SimulationRunner(req, self.policy, job_id=job_id, should_stop=self._stop_check(job_id),
+                                  pick_focus=self._focus_check(job_id))
         ch, ttl = channel(job_id), self.key_ttl_s
         self.replay_dir.mkdir(parents=True, exist_ok=True)
         partial = partial_replay_path(self.replay_dir, job_id, attempt)

@@ -2,7 +2,7 @@
 //
 // The simulation can run slower than real time, so frames are collected for `playback_delay_s` (sent by the server)
 // before playing at real time. If playback still catches up, it waits for more frames and then goes on.
-import type { EndMessage, FrameMessage, Pose, ResultMessage, StartMessage, StreamMessage } from './types';
+import type { EndMessage, EpisodeState, FrameMessage, Pose, ResultMessage, StartMessage, StreamMessage } from './types';
 
 const REBUFFER_S = 1;       // after running dry, collect this much before going on
 const MAX_TICK_S = 0.25;    // a hidden tab stops ticking; go on from the same place instead of jumping ahead
@@ -34,6 +34,8 @@ export class Playback {
   private index = 0;
   private segment: number[] = [];            // per frame: first frame of the same episode's stretch
   private headings: Float32Array[] = [];
+  private statusAt: number[] = [];           // per frame: the latest frame up to it that carries the episodes' status
+  private wanted: { episode: number; arrives: number | null } | null = null;   // arrives: its first frame
   private playAt: number | null = null;      // first start of playback; null once it has played
   private lastTick: number | null = null;
 
@@ -123,11 +125,42 @@ export class Playback {
     };
   }
 
+  /** Every episode's state at the moment being shown. Empty when there is nothing to show. */
+  tiles(): EpisodeState[] {
+    if (!this.start || (this.last && !this.frames.length)) return [];
+    return this.states(this.index);
+  }
+
+  /** Can the stream still move to this episode? Decided by the newest frame received, not the one being shown. */
+  canPick(episode: number): boolean {
+    return this.start !== null && this.last === null && this.states(this.frames.length - 1)[episode] === 'running';
+  }
+
+  /** The viewer asked for this episode (null: the server said no). */
+  pick(episode: number | null) {
+    this.wanted = episode === null ? null : { episode, arrives: null };
+  }
+
+  /** The episode asked for, until playback reaches it or it ends before it could be streamed. */
+  get pending(): number | null {
+    if (!this.wanted) return null;
+    const { episode, arrives } = this.wanted;
+    return (arrives === null ? this.canPick(episode) : this.index < arrives) ? episode : null;
+  }
+
+  private states(frame: number): EpisodeState[] {
+    const out = new Array<EpisodeState>(this.start!.episodes).fill('running');
+    for (const s of this.frames[this.statusAt[frame] ?? -1]?.status ?? []) out[s.episode] = s.state;
+    return out;
+  }
+
   private reset(start: StartMessage | null) {
     this.start = start;
     this.frames = [];
     this.segment = [];
     this.headings = [];
+    this.statusAt = [];
+    this.wanted = null;
     this.last = null;
     this.phase = 'waiting';
     this.restarting = false;
@@ -143,6 +176,8 @@ export class Playback {
     const from = i > 0 && this.frames[i - 1].focus === msg.focus ? this.segment[i - 1] : i;
     this.frames.push(msg);
     this.segment.push(from);
+    this.statusAt.push(msg.status ? i : this.statusAt[i - 1] ?? -1);
+    if (this.wanted?.arrives === null && msg.focus === this.wanted.episode) this.wanted.arrives = i;
     const known = i > from ? this.headings[i - 1] : null;
     const h = new Float32Array((msg.frame.length - 3) / 3);
     const ref = this.frames[Math.max(from, i - HEADING_SPAN)].frame;

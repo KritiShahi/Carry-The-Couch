@@ -7,6 +7,8 @@ Endpoints (see service/contracts.md):
     GET  /jobs?status=&limit=    list jobs, newest first
     GET  /jobs/{id}              status, progress and result
     POST /jobs/{id}/cancel       cancel a queued job, or ask a running one to stop; 202, 404, 409
+    POST /jobs/{id}/focus        choose which episode of a running job is streamed; 202, 404, 409, 422
+    GET  /config                 what a job may ask for: layouts, team sizes, episode limits
     WS   /jobs/{id}/stream       start message, live frames, then the result (or an end message)
     GET  /healthz  /readyz  /metrics
 """
@@ -26,8 +28,11 @@ from psycopg_pool import AsyncConnectionPool
 
 from .. import jobstore as js
 from ..migrate import upgrade
-from ..models import TERMINAL, JobList, JobOut, JobRequest, JobStatus, Progress
-from ..settings import SERVICE, ServiceSettings, cancel_key, channel, progress_key, result_key, start_key
+from ..models import (TERMINAL, Config, EpisodeCap, FocusRequest, JobList, JobOut, JobRequest, JobStatus,
+                      Progress)
+from ..settings import (SERVICE, ServiceSettings, cancel_key, channel, focus_key, progress_key, result_key,
+                        start_key)
+from ..simcore.config import LIMITS
 
 REQUESTS = Counter("sim_api_requests_total", "HTTP requests", ["method", "route", "status"])
 LATENCY = Histogram("sim_api_request_seconds", "HTTP request latency", ["method", "route"])
@@ -43,6 +48,12 @@ def _end_message(row) -> str:
     if row["status"] == JobStatus.succeeded.value and row["result"]:
         return json.dumps(row["result"])
     return json.dumps({"type": "end", "job_id": str(row["id"]), "status": row["status"], "error": row["error"]})
+
+
+async def _until_gone(ws: WebSocket) -> None:
+    """Returns when the viewer leaves. Viewers send nothing, so anything else that arrives is ignored."""
+    while (await ws.receive())["type"] != "websocket.disconnect":
+        pass
 
 
 def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> FastAPI:
@@ -131,6 +142,24 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
             raise HTTPException(404, "no such job")
         raise HTTPException(409, f"job already {row['status']}")
 
+    @app.post("/jobs/{job_id}/focus", status_code=202, response_model=JobOut)
+    async def focus(job_id: UUID, req: FocusRequest):
+        """Everyone watching the job sees the new episode. The actor ignores an episode that has already ended."""
+        row = await one(js.GET_JOB, dict(id=job_id))
+        if row is None:
+            raise HTTPException(404, "no such job")
+        if req.episode >= row["episodes"]:
+            raise HTTPException(422, f"this job has {row['episodes']} episodes, numbered from 0")
+        if row["status"] != JobStatus.running.value:
+            raise HTTPException(409, f"only a running job can switch episodes; this one is {row['status']}")
+        await app.state.vk.set(focus_key(job_id), req.episode, ex=settings.key_ttl_s)
+        return await job_out(row)
+
+    @app.get("/config", response_model=Config)
+    async def config():
+        return Config(layouts=list(LIMITS.layouts), min_team=LIMITS.min_team, max_team=LIMITS.max_team,
+                      episode_caps=[EpisodeCap(max_team_size=n, max_episodes=cap) for n, cap in LIMITS.episode_caps])
+
     # ------------------------------------------------------------------ live stream
     @app.websocket("/jobs/{job_id}/stream")
     async def stream(ws: WebSocket, job_id: UUID):
@@ -141,6 +170,7 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
         vk = app.state.vk
         pubsub = vk.pubsub()
         VIEWERS.inc()
+        gone = asyncio.create_task(_until_gone(ws))
         try:
             # Subscribe first, then look for a result: whatever the timing, the viewer gets the result either from
             # the key (it was stored before it was published) or from the channel.
@@ -157,7 +187,7 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
                 await ws.send_text(final if isinstance(final, str) else final.decode())
                 return
             last_check = time.monotonic()
-            while True:
+            while not gone.done():   # a job can wait in the queue for minutes; do not keep a viewer who left
                 msg = await pubsub.get_message(ignore_subscribe_messages=True, timeout=1.0)
                 if msg is not None:
                     text = msg["data"].decode()
@@ -178,11 +208,12 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
             pass
         finally:
             VIEWERS.dec()
+            gone.cancel()
             await pubsub.unsubscribe()
             await pubsub.aclose()
             try:
                 await ws.close()
-            except RuntimeError:   # already closed
+            except (RuntimeError, WebSocketDisconnect):   # already closed
                 pass
 
     # ------------------------------------------------------------------ health and metrics

@@ -8,8 +8,9 @@ A job emits, in order:
           every `status_every`-th frame also carries status: [{episode, state, dist}]
   result  once: success rate, 95% CI, timings and failure counts
 
-One "focus" episode is streamed in full; the others report only their status. When the focus episode ends, focus
-moves to the lowest-numbered episode still running, so the viewer always sees robots moving.
+One "focus" episode is streamed in full; the others report only their status. A viewer can move the focus to any
+episode still running. When the focus episode ends, focus moves to the lowest-numbered episode still running, so the
+viewer always sees robots moving.
 """
 import math
 from typing import List, Optional, Tuple
