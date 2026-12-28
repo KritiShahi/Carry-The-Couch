@@ -56,13 +56,63 @@ jobs:
         run: scripts/ci.sh
 
   images:
-    name: Build the three images
+    name: Build, scan and publish the three images
     if: github.ref == 'refs/heads/main'   # not on pull requests: the Ray image is large
     needs: checks
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 45
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      id-token: write                     # lets the job ask AWS for a short-lived login; no key is stored
     steps:
       - uses: actions/checkout@v7
-      - name: Build (not published)
+      - name: Build
         run: docker compose build
       - run: docker image ls
+
+      # The program itself, not its GitHub action: that action's tags were taken over in March 2026.
+      - name: Install Trivy
+        env:
+          VERSION: "0.76.2"
+          SHA256: ab9d51f86e6a5fb936f605faff6b593ac51bc378fff4d3e8b9d58358b9c367c3
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/trivy.tar.gz" "https://github.com/aquasecurity/trivy/releases/download/v${VERSION}/trivy_${VERSION}_Linux-ARM64.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/trivy.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/trivy" && tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/trivy" trivy
+
+      # Fails on a critical problem that has a fix. Critical ones without a fix are only listed.
+      - name: Scan for known security problems
+        run: |
+          failed=0
+          for image in couch-api couch-frontend couch-ray-sim; do
+            "$RUNNER_TEMP/trivy/trivy" image --scanners vuln --severity CRITICAL --timeout 15m "$image"
+            "$RUNNER_TEMP/trivy/trivy" image --scanners vuln --severity CRITICAL --timeout 15m --quiet \
+              --ignore-unfixed --exit-code 1 --format json --output /dev/null "$image" ||
+              { echo "::error::$image has critical problems that a newer version fixes"; failed=1; }
+          done
+          exit $failed
+
+      # Only once the AWS side exists (deploy/aws/base) and its two values are set as variables on GitHub.
+      - name: Log in to AWS
+        if: vars.AWS_ROLE_ARN != ''
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739   # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Log in to the image registry
+        id: registry
+        if: vars.AWS_ROLE_ARN != ''
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47             # v2.2.1
+      - name: Publish, tagged with the commit
+        if: vars.AWS_ROLE_ARN != ''
+        env:
+          REGISTRY: ${{ steps.registry.outputs.registry }}
+        run: |
+          for image in couch-api couch-frontend couch-ray-sim; do
+            # A tag can't be replaced, so a second run of the same commit leaves the first image in place.
+            if aws ecr describe-images --repository-name "$image" --image-ids "imageTag=$GITHUB_SHA" >/dev/null 2>&1; then
+              echo "$image:$GITHUB_SHA is already published"; continue
+            fi
+            docker tag "$image" "$REGISTRY/$image:$GITHUB_SHA"
+            docker push "$REGISTRY/$image:$GITHUB_SHA"
+          done

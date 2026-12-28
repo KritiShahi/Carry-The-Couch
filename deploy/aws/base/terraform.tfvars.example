@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars stays out of git.
+github_owner      = "your-github-name"
+github_owner_id   = "12345678"
+github_repository = "your-repository"
+# region          = "us-east-1"

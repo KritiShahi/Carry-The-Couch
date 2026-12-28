@@ -14,6 +14,10 @@
 # Checks (they don't touch the cluster):
 #   make ci         lint, all tests, the frontend build and the chart. Needs .venv, node and helm, and Docker running
 #   make ci-images  build all three images
+#
+# AWS (docs/a3_part1_howto.md). Uses your AWS profile "couch"; needs terraform and the aws command:
+#   make aws-base-plan   show the parts that stay between sessions: data bucket, image registry, GitHub's access
+#   make aws-base        create or update them, after asking
 
 CLUSTER   := couch
 NAMESPACE := couch
@@ -22,10 +26,10 @@ KUBERAY   := 1.8.0
 TRAEFIK   := 43.3.0
 PROMSTACK := 96.8.2
 # image:tag on the cluster, as in deploy/helm/sim-platform/values.yaml
-IMAGES    := couch-ray-sim:phase2 couch-api:phase1 couch-frontend:phase1
+IMAGES    := couch-ray-sim:a3 couch-api:a3 couch-frontend:a3
 WORKERS   := $(CLUSTER)-worker,$(CLUSTER)-worker2
 
-.PHONY: cluster images monitoring deploy grafana prometheus smoke load status undeploy destroy ci ci-images
+.PHONY: cluster images monitoring deploy grafana prometheus smoke load status undeploy destroy ci ci-images aws-base-plan aws-base
 
 cluster:
 	@kind get clusters 2>/dev/null | grep -qx $(CLUSTER) || deploy/kind/create_cluster.sh
@@ -75,3 +79,9 @@ ci:
 
 ci-images:
 	docker compose build
+
+aws-base-plan:
+	@deploy/aws/base.sh plan
+
+aws-base:
+	@deploy/aws/base.sh apply

@@ -26,7 +26,9 @@ spec:
         - name: frontend
           image: {{ .Values.images.frontend }}
           imagePullPolicy: {{ .Values.images.ownPullPolicy }}
-          ports: [{name: http, containerPort: 80}]
+          ports: [{name: http, containerPort: 8080}]
+          securityContext: {{- include "sim.locked" . | nindent 12 }}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
           readinessProbe:
             httpGet: {path: /, port: http}
             periodSeconds: 5
@@ -36,3 +38,5 @@ spec:
           resources:
             requests: {cpu: 20m, memory: 32Mi}
             limits: {memory: 128Mi}
+      volumes:
+        - {name: tmp, emptyDir: {}}

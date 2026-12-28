@@ -1,6 +1,8 @@
-# Build context for the api and ray-sim images: only the code they run. Models, data, checkpoints and notes stay out.
+# Build context for the api and ray-sim images: the code they run and the one checkpoint the served policy comes from.
+# Other checkpoints, data and notes stay out.
 *
 !service
 !src
+!checkpoints/mappo_mix_v16_s0/latest.pt
 **/__pycache__
 **/.DS_Store

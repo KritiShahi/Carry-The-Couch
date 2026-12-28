@@ -26,9 +26,14 @@ def main(argv=None):
         ap = argparse.ArgumentParser(prog="simcore export")
         ap.add_argument("--src", default=str(SOURCE_CHECKPOINT))
         ap.add_argument("--dst", default=str(DEFAULT_MODEL_PATH))
+        ap.add_argument("--expect", metavar="FINGERPRINT", help="fail if the policy is not this one")
         a = ap.parse_args(argv[1:])
         dst = export_serving_checkpoint(a.src, a.dst)
-        print(f"wrote {dst} (fingerprint {load_serving_policy(dst).fingerprint})")
+        fingerprint = load_serving_policy(dst).fingerprint
+        print(f"wrote {dst} (fingerprint {fingerprint})")
+        if a.expect and fingerprint != a.expect:
+            print(f"wrong policy: expected fingerprint {a.expect}", file=sys.stderr)
+            return 1
         return 0
 
     ap = argparse.ArgumentParser(prog="simcore")

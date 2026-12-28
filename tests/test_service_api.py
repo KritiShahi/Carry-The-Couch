@@ -1,9 +1,11 @@
 """The FastAPI app against real PostgreSQL and Valkey: validation, the queue limit, reading and listing jobs,
 cancellation, health, metrics and the WebSocket stream. Skipped when Docker is not running."""
 import json
+import socket
 import sys
 import time
 import unittest
+import urllib.request
 import uuid
 from pathlib import Path
 
@@ -26,7 +28,12 @@ class TestAPI(unittest.TestCase):
     def setUpClass(cls):
         from service.api.app import create_app
         cls.db_url, cls.vk_url = infra()
-        cls.settings = ServiceSettings(database_url=cls.db_url, valkey_url=cls.vk_url, max_queue=3)
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            port = s.getsockname()[1]
+        cls.metrics_url = f"http://127.0.0.1:{port}/metrics"
+        cls.settings = ServiceSettings(database_url=cls.db_url, valkey_url=cls.vk_url, max_queue=3,
+                                       api_metrics_port=port, api_metrics_refresh_s=0.1)
         cls.client_cm = TestClient(create_app(cls.settings))
         cls.client = cls.client_cm.__enter__()
         cls.vk = valkey.Valkey.from_url(cls.vk_url)
@@ -37,6 +44,9 @@ class TestAPI(unittest.TestCase):
 
     def setUp(self):
         reset(self.db_url, self.vk_url)
+
+    def metrics(self) -> str:
+        return urllib.request.urlopen(self.metrics_url, timeout=5).read().decode()
 
     def submit(self, body=GOOD):
         return self.client.post("/jobs", json=body)
@@ -135,9 +145,15 @@ class TestAPI(unittest.TestCase):
         self.assertEqual(self.client.get("/healthz").json(), {"ok": True})
         self.assertEqual(self.client.get("/readyz").json(), {"database": "ok", "valkey": "ok"})
         self.submit()
-        text = self.client.get("/metrics").text
+        deadline = time.monotonic() + 5
+        while "sim_queue_length 1.0" not in self.metrics() and time.monotonic() < deadline:
+            time.sleep(0.05)
+        text = self.metrics()
         self.assertIn('sim_queue_length 1.0', text)
         self.assertIn('sim_api_requests_total{method="POST",route="/jobs",status="201"}', text)
+
+    def test_metrics_are_not_on_the_api_port(self):
+        self.assertEqual(self.client.get("/metrics").status_code, 404)
 
     # ------------------------------------------------------------------ WebSocket
     def test_stream_live_frames_then_result(self):
@@ -167,7 +183,7 @@ class TestAPI(unittest.TestCase):
         self.assertEqual((msg["type"], msg["status"]), ("end", "cancelled"))
 
     def test_viewer_who_leaves_a_queued_job_is_released(self):
-        viewers = lambda: next(float(line.split()[1]) for line in self.client.get("/metrics").text.splitlines()
+        viewers = lambda: next(float(line.split()[1]) for line in self.metrics().splitlines()
                                if line.startswith("sim_api_stream_viewers "))
         jid = self.submit().json()["id"]
         before = viewers()

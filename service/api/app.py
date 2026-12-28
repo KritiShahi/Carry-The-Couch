@@ -10,10 +10,13 @@ Endpoints (see service/contracts.md):
     POST /jobs/{id}/focus        choose which episode of a running job is streamed; 202, 404, 409, 422
     GET  /config                 what a job may ask for: layouts, team sizes, episode limits
     WS   /jobs/{id}/stream       start message, live frames, then the result (or an end message)
-    GET  /healthz  /readyz  /metrics
+    GET  /healthz  /readyz
+
+Prometheus metrics are on a port of their own (SIM_API_METRICS_PORT), not on the API's.
 """
 import asyncio
 import json
+import logging
 import secrets
 import time
 from contextlib import asynccontextmanager
@@ -22,7 +25,7 @@ from uuid import UUID
 
 import valkey.asyncio as avalkey
 from fastapi import FastAPI, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
+from prometheus_client import Counter, Gauge, Histogram, start_http_server
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 
@@ -33,6 +36,8 @@ from ..models import (TERMINAL, Config, EpisodeCap, FocusRequest, JobList, JobOu
 from ..settings import (SERVICE, ServiceSettings, cancel_key, channel, focus_key, progress_key, result_key,
                         start_key)
 from ..simcore.config import LIMITS
+
+log = logging.getLogger("uvicorn.error")   # the logger uvicorn prints
 
 REQUESTS = Counter("sim_api_requests_total", "HTTP requests", ["method", "route", "status"])
 LATENCY = Histogram("sim_api_request_seconds", "HTTP request latency", ["method", "route"])
@@ -65,9 +70,18 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
                                              kwargs={"autocommit": True, "row_factory": dict_row})
         await app.state.pool.open()
         app.state.vk = avalkey.Valkey.from_url(settings.valkey_url)
+        server, counting = None, None
+        if settings.api_metrics_port:
+            server, _ = start_http_server(settings.api_metrics_port)
+            counting = asyncio.create_task(count_jobs())
         try:
             yield
         finally:
+            if server is not None:
+                counting.cancel()
+                await asyncio.gather(counting, return_exceptions=True)
+                await asyncio.to_thread(server.shutdown)
+                server.server_close()
             await app.state.pool.close()
             await app.state.vk.aclose()
 
@@ -82,6 +96,23 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
         async with app.state.pool.connection() as conn:
             cur = await conn.execute(sql, params)
             return await cur.fetchall()
+
+    async def count_jobs():
+        """Keep the job gauges current. While the database can't be reached they show no value, not an old one."""
+        reachable = True
+        while True:
+            try:
+                counts = {r["status"]: r["n"] for r in await many(js.COUNT_BY_STATUS, {})}
+                reachable = True
+            except Exception as e:
+                counts = None
+                if reachable:
+                    log.warning("cannot count jobs for the metrics: %s", type(e).__name__)
+                reachable = False
+            for s in JobStatus:
+                JOBS.labels(s.value).set(float("nan") if counts is None else counts.get(s.value, 0))
+            QUEUE.set(float("nan") if counts is None else counts.get("queued", 0))
+            await asyncio.sleep(settings.api_metrics_refresh_s)
 
     async def job_out(row) -> JobOut:
         out = JobOut(**row)
@@ -216,7 +247,7 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
             except (RuntimeError, WebSocketDisconnect):   # already closed
                 pass
 
-    # ------------------------------------------------------------------ health and metrics
+    # ------------------------------------------------------------------ health
     @app.get("/healthz")
     async def healthz():
         return {"ok": True}
@@ -237,14 +268,6 @@ def create_app(settings: ServiceSettings = SERVICE, migrate: bool = True) -> Fas
         if any(v != "ok" for v in checks.values()):
             response.status_code = 503
         return checks
-
-    @app.get("/metrics")
-    async def metrics():
-        counts = {r["status"]: r["n"] for r in await many(js.COUNT_BY_STATUS, {})}
-        for s in JobStatus:
-            JOBS.labels(s.value).set(counts.get(s.value, 0))
-        QUEUE.set(counts.get("queued", 0))
-        return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
 
     return app
 

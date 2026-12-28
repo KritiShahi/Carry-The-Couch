@@ -8,7 +8,7 @@ metadata:
 spec:
   selector:
     matchLabels: {{- include "sim.selector" (dict "part" "api" "root" .) | nindent 6 }}
-  endpoints: [{port: http, path: /metrics}]
+  endpoints: [{port: metrics, path: /metrics}]
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor

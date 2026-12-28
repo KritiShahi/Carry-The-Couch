@@ -25,6 +25,8 @@ class ServiceSettings:
     # Empty: the dispatcher starts a local Ray instance. "auto" or "ray://host:10001": join an existing cluster.
     ray_address: str = os.environ.get("RAY_ADDRESS", "")
     data_dir: Path = Path(os.environ.get("SIM_DATA_DIR", PROJECT_ROOT / "data"))
+    # Empty: replays stay in data_dir/replays. "s3://bucket/folder": finished replays go to S3.
+    replay_store: str = os.environ.get("SIM_REPLAY_STORE", "")
 
     # Queue and job limits
     max_queue: int = _int("SIM_MAX_QUEUE", 100)                  # queued jobs; POST /jobs answers 429 beyond this
@@ -44,6 +46,10 @@ class ServiceSettings:
     poll_s: float = _float("SIM_POLL_S", 0.5)             # how often the dispatcher looks for new jobs when idle
     event_grace_s: float = _float("SIM_EVENT_GRACE_S", 2.0)  # wait this long for a late "started" event
     dispatcher_metrics_port: int = _int("SIM_DISPATCHER_METRICS_PORT", 9101)
+
+    # The API's metrics have a port of their own, so whatever publishes the API never publishes them. 0: no metrics.
+    api_metrics_port: int = _int("SIM_API_METRICS_PORT", 9102)
+    api_metrics_refresh_s: float = _float("SIM_API_METRICS_REFRESH_S", 5.0)   # how often jobs are counted for them
 
     # Valkey keys live this long after a job ends, for late viewers; PostgreSQL keeps the result for good.
     key_ttl_s: int = _int("SIM_KEY_TTL_S", 3600)
