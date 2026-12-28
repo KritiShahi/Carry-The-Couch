@@ -8,7 +8,7 @@ Approved on 2026-12-26. It covers the improvement stages of [production_plan_sim
 |---|---|
 | A1. Finish the page | Done, merged on 2026-12-27 |
 | A2. Page quality | Done, merged with A1. `make ci` passed with the real service on 2026-12-26 |
-| A3 part 1. Images, replay storage, AWS base | Written on 2026-12-27. Not yet run in Docker or on AWS |
+| A3 part 1. Images, replay storage, AWS base | Written on 2026-12-27. `make ci` and Docker Compose tried, AWS base created. Images not published yet |
 | A3 parts 2 and 3, first AWS session, C | Not started |
 
 **Changed on 2026-12-27:** the AWS work is done together with A3, so nothing is built twice. A3 now has three parts:
