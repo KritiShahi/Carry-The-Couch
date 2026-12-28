@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.11"          # locking the state in S3 itself, without DynamoDB
+  required_version = ">= 1.15"          # reads the sign-in of `aws login`, also for the state in S3
   required_providers {
     aws = {
       source  = "hashicorp/aws"

@@ -9,9 +9,12 @@ cd "$(dirname "$0")/base"
 export AWS_PROFILE=${AWS_PROFILE:-couch}
 
 case "${1:-}" in plan|apply|output) ;; *) echo "usage: $0 plan|apply|output" >&2; exit 2 ;; esac
-for tool in aws terraform; do
-    command -v "$tool" >/dev/null || { echo "$tool is not installed" >&2; exit 1; }
+# `aws login` needs version 2. Another Python on the Mac may bring version 1 and come first, so look for Homebrew's too.
+for dir in "" /opt/homebrew/bin: /usr/local/bin:; do
+    if PATH="$dir$PATH" aws --version 2>&1 | grep -q '^aws-cli/2'; then PATH="$dir$PATH"; found_aws=1; break; fi
 done
+[ -n "${found_aws:-}" ] || { echo "the aws command, version 2, is not installed: brew install awscli" >&2; exit 1; }
+command -v terraform >/dev/null || { echo "terraform is not installed" >&2; exit 1; }
 [ -f terraform.tfvars ] || { echo "copy terraform.tfvars.example to terraform.tfvars and fill it in" >&2; exit 1; }
 
 region=$(sed -n 's/^ *region *= *"\([^"]*\)".*/\1/p' terraform.tfvars)

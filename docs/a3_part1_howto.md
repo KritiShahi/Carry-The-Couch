@@ -52,15 +52,23 @@ Leave out `-v`: it would delete the job database.
 
 ## 2. Create the AWS base
 
-You need the AWS command line with a profile called `couch` (not the root user), and Terraform:
+You need the AWS command line (version 2.32 or newer) and Terraform (1.15 or newer):
 
 ```bash
-brew install hashicorp/tap/terraform
+brew install awscli hashicorp/tap/terraform
+```
+
+Sign in with your own IAM user, not root. No key is stored; the sign-in lasts up to 12 hours, then run this again.
+
+```bash
+/opt/homebrew/bin/aws login --profile couch
 ```
 
 ```bash
-aws sts get-caller-identity --profile couch
+/opt/homebrew/bin/aws sts get-caller-identity --profile couch
 ```
+
+The `Arn` should end in `user/` and your user's name.
 
 It creates a private bucket for replays and backups, three image repositories, a role that lets GitHub push images
 from `main`, and a small bucket for Terraform's own record. None of it is charged by the hour. You pay for what is
@@ -82,7 +90,11 @@ make aws-base
 
 At the end it prints `replay_store` and `github_variables`. Commit the new file `deploy/aws/base/.terraform.lock.hcl`.
 
-**Test the bucket** with the `replay_store` value:
+**Test the bucket** with the `replay_store` value. Python needs one more package to use the sign-in:
+
+```bash
+.venv/bin/pip install "botocore[crt]"
+```
 
 ```bash
 AWS_PROFILE=couch AWS_REGION=us-east-1 .venv/bin/python -m service.replay_store s3://couch-data-ACCOUNT/replays
@@ -105,5 +117,5 @@ variables it only builds and scans.
 | `wrong policy: expected fingerprint` in the build | `checkpoints/mappo_mix_v16_s0/latest.pt` is not the v16 policy. If you changed the policy on purpose, change `POLICY_FINGERPRINT` in `service/dispatcher/Dockerfile` |
 | The scan step fails on GitHub | It names the image. Its list shows the package and the version that fixes it. Usually a newer base image is enough |
 | `Not authorized to perform sts:AssumeRoleWithWebIdentity` on GitHub | The names or the id in `terraform.tfvars` don't match GitHub's. Compare them with Settings > Actions > General > OIDC |
-| `this is the root user` | The `couch` profile uses the root account. Make an administrator user or use IAM Identity Center |
+| `this is the root user` | The browser was signed in as root during `aws login`. Sign out there, sign in as your IAM user, and run `aws login` again |
 | A job succeeds but its `replay_path` is empty | The replay couldn't be stored. The Ray worker's log says why |
