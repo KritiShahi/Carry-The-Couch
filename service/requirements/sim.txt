@@ -13,3 +13,4 @@ boto3==1.45.8
 PyJWT==2.15.1
 anyio==4.16.0
 pyarrow==26.0.1
+brotli-libs==1.2.1-r0
