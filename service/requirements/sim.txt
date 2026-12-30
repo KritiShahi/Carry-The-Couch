@@ -8,3 +8,7 @@ vmas==1.5.2
 msgpack==1.2.4
 zstandard==0.26.0
 boto3==1.45.8
+# Not used by our code directly. Ray's base image brings versions with critical security problems
+# (PyJWT 2.12.1: CVE-2026-102268, anyio 4.13.0: CVE-2026-63374). Remove these once the base image has newer ones.
+PyJWT==2.15.1
+anyio==4.16.0
